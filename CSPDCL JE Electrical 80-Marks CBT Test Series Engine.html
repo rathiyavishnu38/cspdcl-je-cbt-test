@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSPDCL JE (Electrical) – 80-Marks CBT Test Series Engine</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — TCS iON / TESTBOOK NAVY & SLATE THEME
+       ========================================================================== */
+    :root {
+      --navy: #1a3c6e;
+      --navy-dark: #1e3a8a;
+      --indigo: #4338ca;
+      --indigo-hover: #3730a3;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --grey-bg: #e2e8f0;
+
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.16);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    button { cursor: pointer; border: none; background: none; transition: all 0.15s ease; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ==========================================================================
+       UTILITIES & BUTTONS
+       ========================================================================== */
+    .hidden { display: none !important; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 16px; width: 100%; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .wrap { flex-wrap: wrap; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.76rem; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .muted { color: var(--text-muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-lg { padding: 12px 22px; font-size: 0.98rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-dark); }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-indigo:hover:not(:disabled) { background: var(--indigo-hover); }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover:not(:disabled) { background: #6d28d9; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); border-color: var(--primary); color: var(--primary); }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover:not(:disabled) { background: var(--border); color: var(--text); }
+    .btn-header { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.25); }
+    .btn-header:hover:not(:disabled) { background: rgba(255,255,255,0.26); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-blue { background: var(--primary-light); color: var(--primary); }
+    .badge-navy { background: #dbeafe; color: var(--navy-dark); }
+    .badge-green { background: var(--green-bg); color: #15803d; }
+    .badge-red { background: var(--red-bg); color: #b91c1c; }
+    .badge-amber { background: var(--amber-bg); color: #b45309; }
+    .badge-purple { background: var(--purple-bg); color: #6d28d9; }
+    .badge-grey { background: var(--grey-bg); color: #475569; }
+
+    /* ==========================================================================
+       HEADER & ANDROID LOCAL PROTOCOL BANNER
+       ========================================================================== */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 55%, var(--indigo) 100%);
+      color: #fff;
+      padding: 12px 0;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+    .brand-sub { font-size: 0.73rem; opacity: 0.88; }
+
+    .protocol-banner {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #92400e;
+      padding: 9px 16px;
+      font-size: 0.82rem;
+    }
+
+    /* ==========================================================================
+       DASHBOARD
+       ========================================================================== */
+    .main-pad { padding: 20px 0 48px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stat-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .stat-val { font-size: 1.38rem; font-weight: 800; line-height: 1.15; }
+    .stat-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+    .action-banner {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .test-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .test-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--primary-border); }
+    .test-card-title { font-size: 1rem; font-weight: 800; color: var(--navy); line-height: 1.3; }
+    .test-card-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+    .test-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+    .test-meta span {
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .test-card-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    /* ==========================================================================
+       INSTRUCTIONS SCREEN
+       ========================================================================== */
+    .inst-card {
+      max-width: 840px;
+      margin: 22px auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .inst-header {
+      background: linear-gradient(135deg, var(--navy), var(--indigo));
+      color: #fff;
+      padding: 20px 22px;
+    }
+    .inst-body { padding: 22px; }
+    .inst-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .inst-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px;
+      text-align: center;
+    }
+    .inst-box .val { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+    .inst-box .lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    .inst-list { margin-left: 18px; margin-bottom: 16px; color: var(--text-muted); font-size: 0.88rem; }
+    .inst-list li { margin-bottom: 7px; }
+    .swatch {
+      width: 22px; height: 22px; border-radius: 5px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; position: relative; flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       CBT EXAM INTERFACE
+       ========================================================================== */
+    .cbt-shell { display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: var(--bg); }
+    .cbt-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    .cbt-title { font-weight: 700; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lang-toggle { display: inline-flex; background: rgba(255,255,255,0.14); border-radius: 6px; padding: 2px; }
+    .lang-btn { color: #e2e8f0; padding: 4px 9px; font-size: 0.76rem; font-weight: 700; border-radius: 4px; }
+    .lang-btn.active { background: #fff; color: var(--navy); }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 11px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.98rem; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .timer-pill.danger { background: var(--red); color: #fff; animation: pulseRed 1s infinite; }
+    @keyframes pulseRed { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+    .cbt-body { display: flex; flex: 1; min-height: 0; position: relative; }
+    .cbt-main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--surface); }
+    .q-topbar {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .q-scroll { flex: 1; overflow-y: auto; padding: 18px 20px; }
+    .q-text-en { font-size: 1.03rem; font-weight: 600; color: var(--text); white-space: pre-line; }
+    .q-text-hi {
+      font-size: 0.98rem; font-weight: 500; color: #334155;
+      margin-top: 8px; padding-left: 10px;
+      border-left: 3px solid var(--primary-border);
+      white-space: pre-line;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 10px; max-width: 780px; margin-top: 18px; }
+    .opt-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .opt-card:hover { border-color: var(--primary-border); background: var(--primary-light); }
+    .opt-card.selected { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 1px var(--primary); }
+    .opt-letter {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.84rem; flex-shrink: 0; color: var(--text-muted); background: #fff;
+    }
+    .opt-card.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .opt-text-en { font-weight: 600; font-size: 0.94rem; color: var(--text); display: block; }
+    .opt-text-hi { font-size: 0.9rem; color: var(--text-muted); margin-top: 3px; display: block; }
+
+    .cbt-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* QUESTION PALETTE */
+    .cbt-palette {
+      width: 300px;
+      border-left: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .palette-header {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .palette-legend {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      font-size: 0.74rem;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-weight: 600; }
+    .palette-grid-wrap { flex: 1; overflow-y: auto; padding: 12px 14px; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .p-btn {
+      height: 36px; border-radius: 6px; font-weight: 700; font-size: 0.82rem;
+      display: flex; align-items: center; justify-content: center; position: relative;
+      border: 2px solid transparent;
+    }
+    .p-btn.current { border-color: #0f172a; box-shadow: 0 0 0 2px rgba(15,23,42,0.2); }
+    .st-not-visited { background: var(--grey-bg); color: #334155; }
+    .st-not-answered { background: var(--red); color: #fff; }
+    .st-answered { background: var(--green); color: #fff; }
+    .st-marked { background: var(--purple); color: #fff; }
+    .st-marked-answered { background: var(--purple); color: #fff; }
+    .st-marked-answered::after {
+      content: ""; position: absolute; bottom: 2px; right: 2px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; border: 1.5px solid #fff;
+    }
+    .palette-footer { padding: 11px 14px; border-top: 1px solid var(--border); background: var(--surface); }
+
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 45; }
+    .drawer-backdrop.open { display: block; }
+    .mobile-palette-btn { display: none; }
+
+    /* ==========================================================================
+       CARDS, TABLES, ANALYSIS, PROGRESS BAR
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 1.02rem; font-weight: 800; color: var(--navy);
+      margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); font-weight: 700; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; }
+    tr:hover td { background: #f8fafc; }
+
+    .weak-alert {
+      background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius);
+      padding: 14px 16px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill-btn {
+      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted);
+    }
+    .pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .sol-card {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 12px; background: var(--surface);
+    }
+    .sol-card.is-correct { border-left: 4px solid var(--green); }
+    .sol-card.is-wrong { border-left: 4px solid var(--red); }
+    .sol-card.is-skipped { border-left: 4px solid var(--text-light); }
+    .formula-box {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      padding: 7px 11px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; margin: 8px 0;
+    }
+    .exp-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: 0.86rem;
+    }
+
+    /* Progress Bar & Batch Pills */
+    .prog-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--green)); transition: width 0.25s ease; }
+    .batch-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      border: 1px solid var(--border-strong); background: #fff; color: var(--text-muted);
+    }
+    .batch-pill.done { background: var(--green-bg); border-color: #86efac; color: #15803d; }
+
+    /* ==========================================================================
+       MODALS & FORMS
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px; z-index: 60; backdrop-filter: blur(2px);
+    }
+    .modal {
+      background: var(--surface); border-radius: var(--radius-lg);
+      width: 100%; max-width: 760px; max-height: 92vh;
+      display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .modal-sm { max-width: 480px; }
+    .modal-header {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; background: var(--surface-2);
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+    .modal-footer {
+      padding: 12px 18px; border-top: 1px solid var(--border);
+      background: var(--surface-2); display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .form-control {
+      width: 100%; padding: 8px 11px; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); background: #fff; color: var(--text); font-size: 0.88rem;
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,0.14); }
+    textarea.form-control { resize: vertical; min-height: 115px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+    .form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .sub-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: var(--surface-2); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
+    .sub-tab { flex: 1; padding: 8px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+    .sub-tab.active { background: var(--navy); color: #fff; }
+
+    .toast-container { position: fixed; bottom: 18px; right: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
+    .toast {
+      background: #0f172a; color: #fff; padding: 11px 15px; border-radius: var(--radius);
+      font-size: 0.84rem; font-weight: 600; box-shadow: var(--shadow-lg);
+      animation: slideIn 0.2s ease;
+    }
+    .toast.success { background: #15803d; }
+    .toast.error { background: #b91c1c; }
+    @keyframes slideIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .inst-grid { grid-template-columns: repeat(2, 1fr); }
+      .mobile-palette-btn { display: inline-flex; }
+      .cbt-palette {
+        position: fixed; top: 0; right: 0; bottom: 0; width: 290px; max-width: 86vw; z-index: 50;
+        transform: translateX(100%); transition: transform 0.22s ease; box-shadow: var(--shadow-lg);
+      }
+      .cbt-palette.open { transform: translateX(0); }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .cbt-title { display: none; }
+      .q-scroll { padding: 14px; }
+      .cbt-footer .btn { padding: 8px 9px; font-size: 0.78rem; flex: 1; }
+      .test-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EMBEDDED USER DATA BLOCK (Populated automatically when using "Download Updated App (.html)") -->
+  <script id="EMBEDDED_USER_DATA" type="application/json">{"customTests":[],"attemptHistory":[]}</script>
+
+  <!-- ======================================================================
+       SCREEN 1: DASHBOARD & APPEND-ONLY TEST LIBRARY
+       ====================================================================== -->
+  <div id="screen-dashboard">
+    <header class="topbar">
+      <div class="container flex items-center justify-between gap-2 wrap">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <div class="brand-title flex items-center gap-2">
+              CSPDCL JE (Electrical) CBT
+              <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;" id="header-lib-count">1 Test</span>
+            </div>
+            <div class="brand-sub">80-Marks Append-Only Test Series • Bilingual (EN + हिन्दी)</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 wrap">
+          <button class="btn btn-sm btn-header" onclick="openBuilderModal('prompt')">Prompt Generator</button>
+          <button class="btn btn-sm btn-header" onclick="openBackupModal()">Backup / Save</button>
+          <button class="btn btn-sm btn-success" onclick="openBuilderModal('build')">+ New 80-Marks Test</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Local Android / File Protocol Warning Banner -->
+    <div id="protocol-banner" class="protocol-banner hidden">
+      <div class="container flex items-center justify-between gap-2 wrap">
+        <div>
+          <strong>Offline Local File Mode Detected:</strong> Android local downloads (<code>content://</code> or <code>file://</code>) may clear browser storage when reopened. After adding a new test, tap <strong>"Save App + All Tests (.html)"</strong> or <strong>"Backup Library (.json)"</strong> so you never lose your tests.
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="btn btn-sm btn-primary" onclick="downloadSelfContainedApp()">Save App + All Tests (.html)</button>
+          <button class="btn btn-sm btn-outline" onclick="document.getElementById('protocol-banner').classList.add('hidden')">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container main-pad">
+      <!-- 4 KPI Stat Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#eff6ff;color:var(--navy);">📚</div>
+          <div>
+            <div class="stat-val" id="stat-total-tests">1</div>
+            <div class="stat-label">Total Full Tests Saved</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#ede9fe;color:var(--purple);">📝</div>
+          <div>
+            <div class="stat-val" id="stat-attempted">0</div>
+            <div class="stat-label">Total Attempts</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dcfce7;color:var(--green);">🏆</div>
+          <div>
+            <div class="stat-val" id="stat-best-score">--</div>
+            <div class="stat-label">Best Score (/80)</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fef3c7;color:var(--amber);">🎯</div>
+          <div>
+            <div class="stat-val" id="stat-avg-acc">--%</div>
+            <div class="stat-label">Avg Accuracy (%)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Banner -->
+      <div class="action-banner">
+        <div>
+          <h2 style="font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:3px;">Append-Only 80-Marks Test Engine (Zero Overwrite)</h2>
+          <p class="text-sm muted">Mock Test #1 (80 Marks) hamesha permanent rahega. Naya test (Mock #2, #3...) add karne par purane tests kabhi delete nahi honge.</p>
+        </div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-primary" onclick="openBuilderModal('build')">+ Create New 80-Marks Test</button>
+          <button class="btn btn-indigo" onclick="openBuilderModal('prompt')">Zero-Repeat Prompt</button>
+          <button class="btn btn-outline" onclick="openBackupModal()">Save / Backup</button>
+        </div>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-btn-library" onclick="switchDashTab('library')">My Test Series Library</button>
+        <button class="tab-btn" id="tab-btn-history" onclick="switchDashTab('history')">Score History & Weak Topics</button>
+      </div>
+
+      <!-- Tab 1: Test Library -->
+      <div id="tab-library">
+        <div class="test-grid" id="test-library-grid"></div>
+      </div>
+
+      <!-- Tab 2: Score History & Aggregated 15-Topic Weaknesses -->
+      <div id="tab-history" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>Aggregated 15-Topic Performance (All Attempts)</span>
+            <button class="btn btn-sm btn-danger" onclick="generateWeakAreaPromptFromHistory()">📋 Generate Weak-Area Revision Prompt</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Official Syllabus Topic</th>
+                  <th>Attempted</th>
+                  <th>Correct</th>
+                  <th>Wrong</th>
+                  <th>Accuracy</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="agg-topic-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Chronological Attempt History</span>
+            <button class="btn btn-sm btn-outline" onclick="confirmClearHistory()">Clear History</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Test Name</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Time Taken</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 2: PRE-TEST INSTRUCTIONS
+       ====================================================================== -->
+  <div id="screen-instructions" class="hidden">
+    <header class="topbar">
+      <div class="container flex items-center justify-between">
+        <div class="brand-title">Exam Instructions — CSPDCL JE (Electrical)</div>
+        <button class="btn btn-sm btn-header" onclick="showScreen('dashboard')">← Back to Library</button>
+      </div>
+    </header>
+    <div class="container">
+      <div class="inst-card">
+        <div class="inst-header">
+          <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;margin-bottom:6px;">CSPDCL JE TECHNICAL CBT</span>
+          <h1 id="inst-title-en" style="font-size:1.3rem;font-weight:800;">Test Title</h1>
+          <div id="inst-title-hi" class="text-sm" style="opacity:0.9;margin-top:2px;"></div>
+        </div>
+        <div class="inst-body">
+          <div class="inst-grid">
+            <div class="inst-box"><div class="val" id="inst-qs">80</div><div class="lbl">Questions</div></div>
+            <div class="inst-box"><div class="val" id="inst-marks">80</div><div class="lbl">Max Marks</div></div>
+            <div class="inst-box"><div class="val" id="inst-dur">90 Min</div><div class="lbl">Duration</div></div>
+            <div class="inst-box"><div class="val" id="inst-mark">+1 / -0.25</div><div class="lbl">Marking</div></div>
+          </div>
+
+          <h3 style="font-size:0.95rem;font-weight:800;color:var(--navy);margin-bottom:8px;">General Instructions / सामान्य निर्देश:</h3>
+          <ul class="inst-list">
+            <li>Each correct answer carries <strong id="inst-pos">+1</strong> mark; each wrong answer deducts <strong id="inst-neg">0.25</strong> mark. Unattempted questions carry 0 marks.</li>
+            <li><strong>No Calculator Allowed:</strong> Solve numericals by hand. Timer runs continuously and auto-submits at 00:00.</li>
+            <li><strong>Answered & Marked for Review</strong> (Purple with green dot) <strong>WILL be evaluated</strong> in final scoring.</li>
+            <li>Switch between <strong>Both</strong>, <strong>English</strong>, and <strong>हिन्दी</strong> anytime. English version is final in case of discrepancy.</li>
+          </ul>
+
+          <div class="flex wrap gap-3" style="padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;margin-bottom:16px;font-size:0.8rem;">
+            <span class="legend-item"><span class="swatch st-answered">1</span> Answered</span>
+            <span class="legend-item"><span class="swatch st-not-answered">2</span> Not Answered</span>
+            <span class="legend-item"><span class="swatch st-marked">3</span> Marked</span>
+            <span class="legend-item"><span class="swatch st-marked-answered">4</span> Answered & Marked</span>
+            <span class="legend-item"><span class="swatch st-not-visited">5</span> Not Visited</span>
+          </div>
+
+          <div class="form-row" style="grid-template-columns:1fr 1fr;margin-bottom:14px;">
+            <div>
+              <label class="form-label" for="inst-cand-name">Candidate Name (Optional)</label>
+              <input type="text" id="inst-cand-name" class="form-control" placeholder="e.g., Vishnu / Aspirant" />
+            </div>
+            <div>
+              <label class="form-label" for="inst-lang">Default Display Language</label>
+              <select id="inst-lang" class="form-control">
+                <option value="both">Both (English + हिन्दी)</option>
+                <option value="en">English Only</option>
+                <option value="hi">हिन्दी Only</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2" style="padding:11px;background:var(--primary-light);border:1px solid var(--primary-border);border-radius:8px;cursor:pointer;margin-bottom:16px;">
+            <input type="checkbox" id="inst-agree" onchange="document.getElementById('btn-start-exam').disabled=!this.checked" style="width:18px;height:18px;" />
+            <span class="text-sm font-semibold">I have read and understood all instructions. / मैंने सभी निर्देश ध्यानपूर्वक पढ़ लिए हैं।</span>
+          </label>
+
+          <div class="flex justify-between items-center wrap gap-2">
+            <button class="btn btn-outline" onclick="showScreen('dashboard')">Cancel</button>
+            <button id="btn-start-exam" class="btn btn-success btn-lg" disabled onclick="startExam(false)">Start Test →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 3: ACTIVE CBT EXAM SCREEN
+       ====================================================================== -->
+  <div id="screen-exam" class="cbt-shell hidden">
+    <header class="cbt-header">
+      <div class="flex items-center gap-2" style="min-width:0;">
+        <button class="btn btn-sm btn-header mobile-palette-btn" onclick="togglePalette(true)" aria-label="Question Palette">☰ Palette</button>
+        <div class="cbt-title" id="cbt-title">CSPDCL JE Mock Test</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="lbtn-both" onclick="setExamLang('both')">Both</button>
+          <button class="lang-btn" id="lbtn-en" onclick="setExamLang('en')">EN</button>
+          <button class="lang-btn" id="lbtn-hi" onclick="setExamLang('hi')">हिन्दी</button>
+        </div>
+        <div class="timer-pill" id="cbt-timer">⏱ <span id="cbt-timer-txt">90:00</span></div>
+        <button class="btn btn-sm btn-danger" onclick="openSubmitModal()">Submit</button>
+      </div>
+    </header>
+
+    <div class="cbt-body">
+      <section class="cbt-main">
+        <div class="q-topbar">
+          <div class="flex items-center gap-2 wrap">
+            <span class="font-bold" style="color:var(--navy);" id="cbt-q-num">Question 1 / 80</span>
+            <span class="badge badge-navy" id="cbt-topic-badge">Topic</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="badge badge-green" id="cbt-pos-b">+1</span>
+            <span class="badge badge-red" id="cbt-neg-b">-0.25</span>
+          </div>
+        </div>
+
+        <div class="q-scroll" id="cbt-q-scroll">
+          <div id="cbt-q-en" class="q-text-en"></div>
+          <div id="cbt-q-hi" class="q-text-hi"></div>
+          <div id="cbt-options" class="options-list"></div>
+        </div>
+
+        <div class="cbt-footer">
+          <div class="flex gap-2 wrap">
+            <button class="btn btn-outline btn-sm" id="btn-prev" onclick="navQ(-1)">← Previous</button>
+            <button class="btn btn-outline btn-sm" onclick="clearResp()">Clear Response</button>
+          </div>
+          <div class="flex gap-2 wrap">
+            <button class="btn btn-purple btn-sm" onclick="markReviewNext()">Mark for Review & Next</button>
+            <button class="btn btn-success btn-sm" id="btn-save-next" onclick="saveAndNext()">Save & Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="drawer-backdrop" id="palette-backdrop" onclick="togglePalette(false)"></div>
+      <aside class="cbt-palette" id="cbt-palette">
+        <div class="palette-header">
+          <div>
+            <div class="font-bold text-sm" id="pal-cand">Candidate</div>
+            <div class="text-xs muted">Question Palette</div>
+          </div>
+          <button class="btn btn-sm btn-ghost mobile-palette-btn" onclick="togglePalette(false)">✕</button>
+        </div>
+        <div class="palette-legend">
+          <div class="legend-item"><span class="swatch st-answered" id="cnt-ans">0</span> Answered</div>
+          <div class="legend-item"><span class="swatch st-not-answered" id="cnt-not-ans">0</span> Not Ans.</div>
+          <div class="legend-item"><span class="swatch st-marked" id="cnt-marked">0</span> Marked</div>
+          <div class="legend-item"><span class="swatch st-not-visited" id="cnt-not-vis">80</span> Not Visited</div>
+          <div class="legend-item" style="grid-column:span 2;"><span class="swatch st-marked-answered" id="cnt-marked-ans">0</span> Answered & Marked (Evaluated)</div>
+        </div>
+        <div class="palette-grid-wrap">
+          <div class="palette-grid" id="palette-grid"></div>
+        </div>
+        <div class="palette-footer">
+          <button class="btn btn-danger w-full" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 4: RESULT & DETAILED ANALYSIS
+       ====================================================================== -->
+  <div id="screen-analysis" class="hidden">
+    <header class="topbar">
+      <div class="container flex items-center justify-between gap-2 wrap">
+        <div class="brand-title" id="an-top-title">Result & Analysis</div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-sm btn-header" onclick="retakeShuffled()">↻ Retake (Shuffled)</button>
+          <button class="btn btn-sm btn-header" onclick="copyWeakPromptFromResult()">📋 Copy Weak-Area Prompt</button>
+          <button class="btn btn-sm" style="background:#fff;color:var(--navy);" onclick="showScreen('dashboard')">Back to Test Library</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-pad">
+      <div class="card">
+        <div class="flex items-center justify-between wrap gap-3" style="margin-bottom:14px;">
+          <div>
+            <span class="badge badge-blue" id="an-meta-badge">Completed</span>
+            <h2 id="an-test-title" style="font-size:1.25rem;font-weight:800;color:var(--navy);margin-top:4px;">Test Name</h2>
+            <div class="text-sm muted" id="an-working"></div>
+          </div>
+          <div id="an-status-badge"></div>
+        </div>
+        <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:0;">
+          <div class="stat-card"><div><div class="stat-val" style="color:var(--navy);" id="an-score">0 / 80</div><div class="stat-label">Final Score</div></div></div>
+          <div class="stat-card"><div><div class="stat-val" style="color:var(--primary);" id="an-att">0</div><div class="stat-label">Attempted</div></div></div>
+          <div class="stat-card"><div><div class="stat-val" style="color:var(--green);" id="an-corr">0</div><div class="stat-label">Correct</div></div></div>
+          <div class="stat-card"><div><div class="stat-val" style="color:var(--red);" id="an-wrong">0</div><div class="stat-label">Wrong</div></div></div>
+          <div class="stat-card"><div><div class="stat-val" id="an-skip">0</div><div class="stat-label">Skipped</div></div></div>
+          <div class="stat-card"><div><div class="stat-val" style="color:var(--indigo);" id="an-acc">0%</div><div class="stat-label">Accuracy</div></div></div>
+          <div class="stat-card"><div><div class="stat-val" id="an-time">00:00</div><div class="stat-label">Time Taken</div></div></div>
+        </div>
+      </div>
+
+      <div id="an-weak-banner" class="weak-alert hidden">
+        <div>
+          <div class="font-bold" style="color:#991b1b;">Weak Topics Detected (&lt; 50% Accuracy)</div>
+          <div class="text-sm" style="color:#7f1d1d;" id="an-weak-list"></div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="copyWeakPromptFromResult()">📋 Copy Weak-Area Prompt</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>15-Topic Subject-Wise Breakdown</span>
+          <span class="text-xs muted">Strong ≥75% • Average 50–74% • Weak &lt;50%</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Topic</th>
+                <th>Total</th>
+                <th>Correct</th>
+                <th>Wrong</th>
+                <th>Skipped</th>
+                <th>Accuracy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="an-topic-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Filterable Bilingual Solution Review</span>
+          <select id="an-topic-filter" class="form-control" style="width:auto;min-width:210px;" onchange="renderSolutions()">
+            <option value="ALL">All 15 Topics</option>
+          </select>
+        </div>
+        <div class="filter-pills" style="margin-bottom:14px;" id="an-filter-pills">
+          <button class="pill-btn active" onclick="setSolFilter('all', this)">All</button>
+          <button class="pill-btn" onclick="setSolFilter('correct', this)">Correct</button>
+          <button class="pill-btn" onclick="setSolFilter('wrong', this)">Wrong</button>
+          <button class="pill-btn" onclick="setSolFilter('skipped', this)">Skipped</button>
+        </div>
+        <div id="an-solutions-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: GUIDED FULL 80-MARKS TEST BUILDER & ZERO-REPEAT PROMPT GENERATOR
+       ====================================================================== -->
+  <div id="modal-builder" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size:1.05rem;font-weight:800;color:var(--navy);">Create New 80-Marks Test (Append-Only)</h3>
+          <p class="text-xs muted">Purane tests safe rahenge • Auto-saved Draft • Automatic Zero-Repeat Exclusion</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-builder')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="btab-prompt" onclick="switchBuilderTab('prompt')">1. Zero-Repeat Prompt Generator</button>
+          <button class="sub-tab" id="btab-build" onclick="switchBuilderTab('build')">2. Paste / Upload & Save (80 Qs)</button>
+        </div>
+
+        <!-- Mode Selector (Shared) -->
+        <div class="form-row" style="grid-template-columns:2fr 1fr;margin-bottom:12px;">
+          <div>
+            <label class="form-label" for="builder-mode">Creation Mode</label>
+            <select id="builder-mode" class="form-control" onchange="onBuilderModeChange()">
+              <option value="4x20">4 × 20 Qs Mode (Recommended for Mobile Copy-Paste)</option>
+              <option value="2x40">2 × 40 Qs Mode (Part 1 + Part 2)</option>
+              <option value="file">Direct Full 80-Q JSON File Upload (.json)</option>
+            </select>
+          </div>
+          <div id="batch-selector-wrap">
+            <label class="form-label" for="builder-batch">Select Batch for Prompt</label>
+            <select id="builder-batch" class="form-control" onchange="updateGeneratedPrompt()"></select>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 1: PROMPT GENERATOR -->
+        <div id="panel-prompt">
+          <div class="form-group">
+            <label class="form-label" for="pg-extra-focus">Optional Focus / Extra Instructions (Leave blank for full 15-topic syllabus)</label>
+            <input type="text" id="pg-extra-focus" class="form-control" placeholder="e.g., Focus more on Transformer & Switchgear numericals" oninput="updateGeneratedPrompt()" />
+          </div>
+          <div class="form-group">
+            <div class="flex items-center justify-between" style="margin-bottom:4px;">
+              <label class="form-label" style="margin-bottom:0;" for="pg-textarea">Strict-JSON Zero-Repeat Prompt (YCT Vol 1–4 + Smart Scan 2026 + CSPDCL PYQ)</label>
+              <span class="badge badge-purple" id="pg-excl-badge">0 Excluded</span>
+            </div>
+            <textarea id="pg-textarea" class="form-control" style="min-height:220px;" readonly></textarea>
+          </div>
+          <div class="flex gap-2 wrap">
+            <button class="btn btn-primary" onclick="copyBuilderPrompt()">📋 Copy Prompt for NotebookLM / Gemini</button>
+            <button class="btn btn-outline" onclick="switchBuilderTab('build')">Next: Paste JSON Output →</button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: MULTI-BATCH DRAFT BUILDER -->
+        <div id="panel-build" class="hidden">
+          <div class="form-group">
+            <label class="form-label" for="draft-title">New Test Title (Auto-numbered)</label>
+            <input type="text" id="draft-title" class="form-control" />
+          </div>
+
+          <!-- Live Progress Tracker -->
+          <div style="background:var(--primary-light);border:1px solid var(--primary-border);border-radius:10px;padding:12px;margin-bottom:12px;">
+            <div class="flex items-center justify-between wrap gap-2">
+              <div class="font-bold" style="color:var(--navy);" id="draft-prog-text">Draft Progress: 0 / 80 Questions</div>
+              <button class="btn btn-sm btn-outline" onclick="confirmClearDraft()">Clear Current Draft</button>
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="draft-prog-bar" style="width:0%;"></div></div>
+            <div class="flex wrap gap-2" style="margin-top:6px;">
+              <span class="batch-pill" id="bpill-1">Q1–20</span>
+              <span class="batch-pill" id="bpill-2">Q21–40</span>
+              <span class="batch-pill" id="bpill-3">Q41–60</span>
+              <span class="batch-pill" id="bpill-4">Q61–80</span>
+            </div>
+          </div>
+
+          <!-- Paste & File Upload -->
+          <div class="form-group">
+            <div class="flex items-center justify-between wrap gap-2" style="margin-bottom:6px;">
+              <label class="form-label" style="margin-bottom:0;" for="draft-json-input">Paste JSON Batch (Auto-cleans ```json & skips duplicates)</label>
+              <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+                📁 Upload .json File(s)
+                <input type="file" id="draft-file-input" accept=".json,application/json" multiple class="hidden" onchange="handleDraftFileUpload(event)" />
+              </label>
+            </div>
+            <textarea id="draft-json-input" class="form-control" placeholder='Paste JSON array [...] or {"titleEn":"...", "questions":[...]} here...'></textarea>
+          </div>
+
+          <div id="draft-feedback" class="text-sm" style="margin-bottom:10px;min-height:20px;"></div>
+
+          <div class="flex items-center justify-between wrap gap-2" style="margin-bottom:12px;">
+            <button class="btn btn-indigo" onclick="appendBatchFromTextarea()">+ Append Batch to Draft</button>
+            <label class="flex items-center gap-2 text-xs muted" style="cursor:pointer;">
+              <input type="checkbox" id="allow-partial-cb" onchange="updateDraftUI()" />
+              Allow saving partial test (&lt; 80 Qs)
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-builder')">Close</button>
+        <button class="btn btn-success" id="btn-save-full-test" onclick="saveDraftToLibrary()" disabled>
+          Add 80 more questions to complete 80 Marks
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: BACKUP / RESTORE / SELF-SAVING HTML APP
+       ====================================================================== -->
+  <div id="modal-backup" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 style="font-size:1rem;font-weight:800;color:var(--navy);">Backup & Offline Self-Save</h3>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-backup')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm muted" style="margin-bottom:14px;">
+          Apne sabhi custom tests aur score history ko permanently safe rakhne ke liye neeche diye options use karein:
+        </p>
+        <div class="flex flex-col gap-3">
+          <div style="padding:12px;border:1px solid var(--primary-border);background:var(--primary-light);border-radius:8px;">
+            <div class="font-bold text-sm" style="color:var(--navy);margin-bottom:4px;">1. Save App + All Tests (.html) — Best for Android</div>
+            <p class="text-xs muted" style="margin-bottom:8px;">Yeh aapke sabhi saved tests ko isi HTML file ke andar embed karke nayi offline file download kar dega.</p>
+            <button class="btn btn-primary btn-sm w-full" onclick="downloadSelfContainedApp()">⬇ Download Updated App (.html)</button>
+          </div>
+
+          <div style="padding:12px;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;">
+            <div class="font-bold text-sm" style="margin-bottom:4px;">2. JSON Library Backup & Merge Restore</div>
+            <p class="text-xs muted" style="margin-bottom:8px;">Restore karne par purane tests delete nahi honge—sirf naye tests merge honge.</p>
+            <div class="flex gap-2">
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="backupLibraryJson()">⬇ Backup (.json)</button>
+              <label class="btn btn-indigo btn-sm" style="flex:1;cursor:pointer;">
+                ⬆ Restore (.json)
+                <input type="file" accept=".json,application/json" class="hidden" onchange="restoreBackupJson(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-backup')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: SUBMIT CONFIRMATION MODAL
+       ====================================================================== -->
+  <div id="modal-submit" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 style="font-size:1rem;font-weight:800;color:var(--navy);">Submit Test Confirmation</h3>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-submit')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm muted" style="margin-bottom:10px;">Are you sure you want to submit your test?</p>
+        <table><tbody id="submit-summary-tbody"></tbody></table>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-submit')">Back to Test</button>
+        <button class="btn btn-success btn-sm" onclick="finalizeExam(false)">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: GENERIC CONFIRM / MANUAL COPY MODAL
+       ====================================================================== -->
+  <div id="modal-generic" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="gen-title" style="font-size:1rem;font-weight:800;color:var(--navy);">Notice</h3>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-generic')">✕</button>
+      </div>
+      <div class="modal-body" id="gen-body"></div>
+      <div class="modal-footer" id="gen-footer"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    /* ========================================================================
+       1. OFFICIAL 15 SYLLABUS TOPICS & PERMANENT BUILT-IN MOCK TEST #1 (80 Qs)
+       ======================================================================== */
+    const TOPICS = [
+      "Basic Electrical Engineering",
+      "Electrical Circuits & Network Analysis",
+      "Electrical Engineering Drawing & Symbols",
+      "Installation, Wiring, Maintenance & Earthing",
+      "Electrical Machines & Transformers",
+      "Switchgear & Protection",
+      "Estimating, Costing & Contracting",
+      "Utilization of Electrical Energy",
+      "Power Electronics",
+      "Electrical Engineering Materials",
+      "Basic & Digital Electronics",
+      "Electrical & Electronic Measurements",
+      "Energy Conservation & Audit",
+      "Generation, Transmission & Distribution",
+      "HVAC & HVDC Transmission"
+    ];
+
+    const BUILT_IN_TESTS = [
+      {
+        id: "builtin_mock_1",
+        titleEn: "CSPDCL JE Mock Test #1 – Full Syllabus (80 Marks)",
+        titleHi: "CSPDCL JE मॉक टेस्ट #1 – पूर्ण पाठ्यक्रम (80 अंक)",
+        durationMin: 90,
+        posMark: 1,
+        negMark: 0.25,
+        isBuiltIn: true,
+        createdAt: "Permanent Built-in",
+        questions: [
+          {"topicIdx":0,"qEn":"A copper wire of resistance 5 Ω is uniformly stretched to three times its original length while keeping its volume constant. What is its new resistance?","qHi":"5 Ω प्रतिरोध वाले एक तांबे के तार को उसका आयतन स्थिर रखते हुए समान रूप से उसकी मूल लंबाई के तीन गुना तक खींचा जाता है। इसका नया प्रतिरोध क्या है?","optsEn":["15 Ω","30 Ω","45 Ω","1.67 Ω"],"optsHi":["15 Ω","30 Ω","45 Ω","1.67 Ω"],"ans":2,"formula":"R' = n² × R","expEn":"When a wire is stretched to n times its original length at constant volume, its cross-sectional area reduces to 1/n. Hence, R' = n² × R = 3² × 5 = 45 Ω.","expHi":"जब किसी तार को स्थिर आयतन पर उसकी मूल लंबाई के n गुना तक खींचा जाता है, तो उसका अनुप्रस्थ काट क्षेत्रफल 1/n हो जाता है। अतः R' = n² × R = 3² × 5 = 45 Ω।"},
+          {"topicIdx":0,"qEn":"A 4-band carbon resistor has color bands in the sequence: Yellow, Violet, Orange, and Gold. What are its resistance value and tolerance?","qHi":"एक 4-बैंड कार्बन प्रतिरोधक में रंग पट्टियों का क्रम पीला (Yellow), बैंगनी (Violet), नारंगी (Orange) और सुनहरा (Gold) है। इसका प्रतिरोध मान और सहनशीलता (tolerance) क्या है?","optsEn":["47 kΩ ± 5%","470 Ω ± 5%","4.7 kΩ ± 10%","37 kΩ ± 5%"],"optsHi":["47 kΩ ± 5%","470 Ω ± 5%","4.7 kΩ ± 10%","37 kΩ ± 5%"],"ans":0,"formula":"R = (AB × 10^C) ± Tolerance","expEn":"Yellow = 4, Violet = 7, Orange multiplier = 10³, Gold tolerance = ±5%. Thus, R = 47 × 10³ Ω ± 5% = 47 kΩ ± 5%.","expHi":"मानक कलर कोडिंग के अनुसार: पीला = 4, बैंगनी = 7, नारंगी = 10³, और सुनहरा = ±5%। अतः R = 47 kΩ ± 5%।"},
+          {"topicIdx":0,"qEn":"If the plate area of an air-filled parallel-plate capacitor is doubled and the distance between the plates is halved, its capacitance becomes:","qHi":"यदि वायु-भरे समानांतर-प्लेट संधारित्र (capacitor) की प्लेटों का क्षेत्रफल दोगुना कर दिया जाए और प्लेटों के बीच की दूरी आधी कर दी जाए, तो इसकी धारिता हो जाएगी:","optsEn":["Unchanged","Half of the original value","Twice the original value","Four times the original value"],"optsHi":["अपरिवर्तित","मूल मान की आधी","मूल मान की दोगुनी","मूल मान की चार गुनी"],"ans":3,"formula":"C = (ε₀ εᵣ A) / d","expEn":"With A' = 2A and d' = d/2, C' = ε₀(2A)/(d/2) = 4C.","expHi":"A' = 2A और d' = d/2 रखने पर नई धारिता C' = 4C हो जाती है।"},
+          {"topicIdx":0,"qEn":"A straight conductor of length 0.5 m carrying a steady current of 10 A is placed perpendicular to a uniform magnetic field of flux density 0.8 T. Calculate the mechanical force exerted on the conductor.","qHi":"0.5 मीटर लंबा एक सीधा चालक जिसमें 10 A की स्थिर धारा प्रवाहित हो रही है, 0.8 T के एकसमान चुंबकीय क्षेत्र के लंबवत रखा गया है। चालक पर लगने वाले यांत्रिक बल की गणना कीजिए।","optsEn":["2 N","4 N","8 N","16 N"],"optsHi":["2 N","4 N","8 N","16 N"],"ans":1,"formula":"F = B × I × l × sin(θ)","expEn":"Since θ = 90°, sin(90°) = 1, so F = 0.8 × 10 × 0.5 = 4 N.","expHi":"चूंकि θ = 90° है, F = 0.8 × 10 × 0.5 = 4 N।"},
+          {"topicIdx":1,"qEn":"Three identical resistors of 18 Ω each are connected in a Delta (Δ) configuration. What is the resistance of each branch in the equivalent Star (Y) network?","qHi":"18 Ω के तीन एकसमान प्रतिरोधक डेल्टा (Δ) संयोजन में जुड़े हैं। समतुल्य स्टार (Y) नेटवर्क की प्रत्येक शाखा का प्रतिरोध कितना होगा?","optsEn":["3 Ω","6 Ω","9 Ω","54 Ω"],"optsHi":["3 Ω","6 Ω","9 Ω","54 Ω"],"ans":1,"formula":"R_Y = R_Δ / 3","expEn":"For equal resistances in Delta, equivalent Star resistance R_Y = R_Δ / 3 = 18 / 3 = 6 Ω.","expHi":"समान प्रतिरोध वाले डेल्टा के लिए समतुल्य स्टार प्रतिरोध R_Y = 18 / 3 = 6 Ω होता है।"},
+          {"topicIdx":1,"qEn":"An alternating voltage is represented by v(t) = 200√2 sin(314.16t) volts. What are its RMS value and supply frequency?","qHi":"एक प्रत्यावर्ती वोल्टेज v(t) = 200√2 sin(314.16t) वोल्ट द्वारा दर्शाया गया है। इसका RMS मान और आवृत्ति क्या है?","optsEn":["282.8 V, 50 Hz","200 V, 60 Hz","141.4 V, 50 Hz","200 V, 50 Hz"],"optsHi":["282.8 V, 50 Hz","200 V, 60 Hz","141.4 V, 50 Hz","200 V, 50 Hz"],"ans":3,"formula":"V_rms = V_m / √2; f = ω / (2π)","expEn":"V_rms = 200√2 / √2 = 200 V and f = 314.16 / (2π) = 50 Hz.","expHi":"V_rms = 200 V और f = 314.16 / (2π) = 50 Hz।"},
+          {"topicIdx":1,"qEn":"Kirchhoff's Current Law (KCL) and Kirchhoff's Voltage Law (KVL) are direct consequences of the laws of conservation of ______ and ______, respectively.","qHi":"किरचॉफ का धारा नियम (KCL) और किरचॉफ का वोल्टेज नियम (KVL) क्रमशः ______ और ______ के संरक्षण के नियमों के प्रत्यक्ष परिणाम हैं।","optsEn":["Charge; Energy","Energy; Charge","Power; Charge","Momentum; Energy"],"optsHi":["आवेश; ऊर्जा","ऊर्जा; आवेश","शक्ति; आवेश","संवेग; ऊर्जा"],"ans":0,"formula":"ΣI = 0 (Node); ΣV = 0 (Loop)","expEn":"KCL reflects conservation of electric charge at a node; KVL reflects conservation of energy around a closed loop.","expHi":"KCL आवेश संरक्षण और KVL ऊर्जा संरक्षण के नियम पर आधारित है।"},
+          {"topicIdx":1,"qEn":"Two resistors of 6 Ω and 12 Ω are connected in parallel, and this combination is in series with a 4 Ω resistor across a 24 V DC source. Find the current through the 6 Ω resistor.","qHi":"6 Ω और 12 Ω के दो प्रतिरोधक समानांतर में जुड़े हैं, और यह संयोजन 24 V DC स्रोत के आर-पार 4 Ω के साथ श्रेणी में जुड़ा है। 6 Ω प्रतिरोधक से प्रवाहित धारा ज्ञात कीजिए।","optsEn":["1 A","1.5 A","2 A","3 A"],"optsHi":["1 A","1.5 A","2 A","3 A"],"ans":2,"formula":"I_6 = I_total × [12 / (6 + 12)]","expEn":"Parallel Req = 4 Ω; Total R = 8 Ω; I_total = 24/8 = 3 A. By current division, I_6 = 3 × (12/18) = 2 A.","expHi":"समानांतर तुल्य = 4 Ω, कुल प्रतिरोध = 8 Ω, कुल धारा = 3 A। अतः 6 Ω में धारा = 3 × (12/18) = 2 A।"},
+          {"topicIdx":1,"qEn":"A series RLC circuit resonates at 1000 Hz and has a Quality factor (Q) of 25. What is its bandwidth (BW)?","qHi":"एक श्रेणी RLC परिपथ 1000 Hz पर अनुनाद करता है और इसका गुणवत्ता कारक (Q) 25 है। इसकी बैंडविड्थ (BW) क्या है?","optsEn":["40 Hz","25 Hz","100 Hz","250 Hz"],"optsHi":["40 Hz","25 Hz","100 Hz","250 Hz"],"ans":0,"formula":"BW = f_r / Q","expEn":"BW = f_r / Q = 1000 / 25 = 40 Hz.","expHi":"बैंडविड्थ BW = 1000 / 25 = 40 Hz।"},
+          {"topicIdx":1,"qEn":"A series RL circuit has R = 20 Ω and L = 0.4 H connected to a DC source. What is its time constant (τ)?","qHi":"एक श्रेणी RL परिपथ में R = 20 Ω और L = 0.4 H है। इसका समय स्थिरांक (τ) क्या है?","optsEn":["8 s","50 ms","20 ms","0.2 s"],"optsHi":["8 s","50 ms","20 ms","0.2 s"],"ans":2,"formula":"τ = L / R","expEn":"τ = L / R = 0.4 / 20 = 0.02 s = 20 ms.","expHi":"τ = L / R = 0.4 / 20 = 0.02 s = 20 ms।"},
+          {"topicIdx":2,"qEn":"In standard electrical installation drawings as per BIS (IS 2032 / IEC 60617), what does a circle containing a cross (×) inside it represent?","qHi":"BIS (IS 2032 / IEC 60617) के अनुसार मानक विद्युत स्थापना आरेखों में, एक वृत्त के अंदर क्रॉस (×) का चिह्न किसे दर्शाता है?","optsEn":["Ceiling fan","General lighting point (Lamp)","Exhaust fan","Two-way switch"],"optsHi":["छत का पंखा","सामान्य प्रकाश बिंदु (लैंप)","एग्जॉस्ट फैन","टू-वे स्विच"],"ans":1,"formula":"","expEn":"Per BIS IS 2032, a circle with a cross (×) inside denotes a general lamp or lighting outlet point.","expHi":"BIS IS 2032 के अनुसार वृत्त के भीतर क्रॉस (×) सामान्य लैंप या लाइटिंग पॉइंट दर्शाता है।"},
+          {"topicIdx":3,"qEn":"According to Rule 54 of the Indian Electricity (IE) Rules, 1956, what is the maximum permissible voltage variation at consumer terminals for low and medium voltage supplies?","qHi":"भारतीय विद्युत नियम, 1956 के नियम 54 के अनुसार, निम्न और मध्यम वोल्टेज आपूर्ति के लिए उपभोक्ता टर्मिनलों पर अधिकतम अनुमेय वोल्टेज परिवर्तन कितना है?","optsEn":["±2%","±3%","±12.5%","±6%"],"optsHi":["±2%","±3%","±12.5%","±6%"],"ans":3,"formula":"","expEn":"Under IE Rule 54, permissible voltage variation is ±6% for low and medium voltages (up to 650 V).","expHi":"नियम 54 के अंतर्गत निम्न व मध्यम वोल्टेज के लिए अनुमेय वोल्टेज परिवर्तन ±6% है।"},
+          {"topicIdx":3,"qEn":"Which internal wiring system provides the highest mechanical protection, durability, and fire safety in industrial workshops and damp locations?","qHi":"औद्योगिक कार्यशालाओं और नमी वाले स्थानों में कौन सी आंतरिक वायरिंग प्रणाली सर्वाधिक यांत्रिक सुरक्षा और अग्नि सुरक्षा प्रदान करती है?","optsEn":["Cleat wiring","PVC batten wiring","Wooden casing and capping wiring","Heavy-gauge steel conduit wiring"],"optsHi":["क्लीट वायरिंग","PVC बैटन वायरिंग","लकड़ी की केसिंग और कैपिंग","हैवी-गेज स्टील कंड्यूट वायरिंग"],"ans":3,"formula":"","expEn":"Heavy-gauge steel conduit wiring encloses cables inside metal pipes, giving maximum mechanical and fire protection.","expHi":"हैवी-गेज स्टील कंड्यूट वायरिंग केबलों को धातु के पाइप में सुरक्षित रखकर सर्वाधिक यांत्रिक व अग्नि सुरक्षा देती है।"},
+          {"topicIdx":3,"qEn":"As per IS 3043 (Code of Practice for Earthing), what is the standard minimum dimension of a Copper earth plate used in plate earthing?","qHi":"IS 3043 के अनुसार, प्लेट अर्थिंग में प्रयुक्त तांबे (Copper) की अर्थ प्लेट का मानक न्यूनतम आयाम क्या होता है?","optsEn":["300 mm × 300 mm × 3.15 mm","600 mm × 600 mm × 3.15 mm","600 mm × 600 mm × 6.3 mm","1000 mm × 1000 mm × 6.3 mm"],"optsHi":["300 mm × 300 mm × 3.15 mm","600 mm × 600 mm × 3.15 mm","600 mm × 600 mm × 6.3 mm","1000 mm × 1000 mm × 6.3 mm"],"ans":1,"formula":"","expEn":"Per IS 3043, copper earth plate minimum size is 600 mm × 600 mm × 3.15 mm (GI plate thickness is 6.3 mm).","expHi":"IS 3043 के अनुसार तांबे की अर्थ प्लेट कम से कम 600 mm × 600 mm × 3.15 mm की होनी चाहिए।"},
+          {"topicIdx":3,"qEn":"What is the primary purpose of conducting a 'Polarity Test' on a newly completed single-phase domestic wiring installation?","qHi":"नवनिर्मित एकल-फेज घरेलू वायरिंग पर 'ध्रुवता परीक्षण' (Polarity Test) करने का मुख्य उद्देश्य क्या है?","optsEn":["To measure earth electrode resistance","To determine total connected load","To verify that all single-pole switches and fuses are connected in the phase (live) wire","To check short-circuit withstand capacity"],"optsHi":["अर्थ इलेक्ट्रोड प्रतिरोध मापना","कुल संयोजित भार ज्ञात करना","यह सत्यापित करना कि सभी सिंगल-पोल स्विच व फ्यूज फेज (लाइव) तार में जुड़े हैं","शॉर्ट-सर्किट क्षमता जांचना"],"ans":2,"formula":"","expEn":"Polarity test ensures single-pole switches and fuses break the live (phase) conductor for user safety.","expHi":"ध्रुवता परीक्षण सुनिश्चित करता है कि सभी सिंगल-पोल स्विच और फ्यूज फेज (लाइव) तार में लगे हों।"},
+          {"topicIdx":3,"qEn":"According to IS 3043 / Indian substation practice, what is the recommended maximum permissible earth resistance for a large power generating station?","qHi":"IS 3043 के अनुसार एक बड़े विद्युत उत्पादन केंद्र (large power station) के लिए अनुशंसित अधिकतम अनुमेय अर्थ प्रतिरोध कितना होता है?","optsEn":["0.5 Ω","2.0 Ω","5.0 Ω","8.0 Ω"],"optsHi":["0.5 Ω","2.0 Ω","5.0 Ω","8.0 Ω"],"ans":0,"formula":"","expEn":"Large power stations = 0.5 Ω, Major substations = 1.0 Ω, Small substations = 2.0 Ω, Domestic = 5–8 Ω.","expHi":"बड़े पावर स्टेशन के लिए अधिकतम अर्थ प्रतिरोध 0.5 Ω होता है।"},
+          {"topicIdx":4,"qEn":"What is the primary function of interpoles (compoles) installed between the main poles of a DC machine?","qHi":"DC मशीन के मुख्य ध्रुवों के बीच लगाए जाने वाले इंटरपोल्स का प्राथमिक कार्य क्या है?","optsEn":["Increase no-load EMF","Neutralize reactance voltage and cross-magnetizing armature reaction in the commutating zone for sparkless commutation","Reduce iron losses","Provide mechanical balance"],"optsHi":["नो-लोड EMF बढ़ाना","स्पार्करहित कम्यूटेशन हेतु कम्यूटेटिंग क्षेत्र में रिएक्टेंस वोल्टेज और क्रॉस-मैग्नेटाइजिंग आर्मेचर प्रतिक्रिया को निष्क्रिय करना","लौह हानि कम करना","यांत्रिक संतुलन देना"],"ans":1,"formula":"","expEn":"Interpoles in series with armature cancel cross-magnetizing flux and reactance voltage in the commutating zone.","expHi":"इंटरपोल्स कम्यूटेशन क्षेत्र में रिएक्टेंस वोल्टेज और आर्मेचर प्रतिक्रिया को निरस्त कर स्पार्करहित कम्यूटेशन देते हैं।"},
+          {"topicIdx":4,"qEn":"Which speed control method of a DC shunt motor is specifically used to obtain speeds ABOVE the rated (base) speed?","qHi":"DC शंट मोटर की कौन सी गति नियंत्रण विधि रेटेड गति से अधिक गति प्राप्त करने के लिए उपयोग की जाती है?","optsEn":["Field flux control method","Armature resistance control method","Series-parallel control method","Voltage reduction control method"],"optsHi":["फील्ड फ्लक्स नियंत्रण विधि","आर्मेचर प्रतिरोध नियंत्रण विधि","सीरीज-पैरेलल नियंत्रण विधि","वोल्टेज कटौती विधि"],"ans":0,"formula":"N ∝ (V - I_a R_a) / Φ","expEn":"Weakening the shunt field flux Φ increases speed above rated speed.","expHi":"फील्ड फ्लक्स Φ को कम करने से गति रेटेड मान से ऊपर बढ़ जाती है।"},
+          {"topicIdx":4,"qEn":"Which indirect no-load test is used to predetermine the efficiency of a DC shunt machine without loading it, and CANNOT be performed on a DC series motor?","qHi":"कौन सा अप्रत्यक्ष नो-लोड परीक्षण बिना भार लगाए DC शंट मशीन की दक्षता ज्ञात करने के लिए किया जाता है, और DC सीरीज मोटर पर नहीं किया जा सकता?","optsEn":["Hopkinson's test","Brake test","Retardation test","Swinburne's test"],"optsHi":["हॉपकिंसन परीक्षण","ब्रेक परीक्षण","रिटार्डेशन परीक्षण","स्विनबर्न परीक्षण"],"ans":3,"formula":"","expEn":"Swinburne's test is a no-load test; DC series motors cannot be run at no-load due to dangerously high speed.","expHi":"स्विनबर्न परीक्षण नो-लोड परीक्षण है, जिसे DC सीरीज मोटर पर नहीं किया जा सकता।"},
+          {"topicIdx":4,"qEn":"For a DC motor operating at a constant supply voltage V, gross mechanical power developed by the armature is maximum when back EMF (E_b) equals:","qHi":"स्थिर वोल्टेज V पर कार्यरत DC मोटर में आर्मेचर द्वारा विकसित कुल यांत्रिक शक्ति अधिकतम होती है जब बैक EMF (E_b) बराबर होता है:","optsEn":["V","0.75 V","V / 2","V / 4"],"optsHi":["V","0.75 V","V / 2","V / 4"],"ans":2,"formula":"E_b = V / 2","expEn":"Setting dP_m/dE_b = 0 for P_m = (VE_b - E_b²)/R_a yields E_b = V/2.","expHi":"अधिकतम यांत्रिक शक्ति की शर्त E_b = V/2 होती है।"},
+          {"topicIdx":4,"qEn":"In a single-phase transformer, Open-Circuit (OC) test and Short-Circuit (SC) test primarily determine which parameters respectively?","qHi":"एकल-फेज ट्रांसफार्मर में ओपन-सर्किट (OC) और शॉर्ट-सर्किट (SC) परीक्षण क्रमशः क्या ज्ञात करते हैं?","optsEn":["Full-load copper loss; Core loss","Efficiency only; Oil dielectric strength","Core loss & shunt parameters; Full-load copper loss & series impedance","Stray loss; Insulation resistance"],"optsHi":["पूर्ण-भार ताम्र हानि; कोर हानि","केवल दक्षता; तेल की परावैद्युत शक्ति","कोर हानि व शंट पैरामीटर; पूर्ण-भार ताम्र हानि व श्रेणी प्रतिबाधा","स्ट्रे हानि; इन्सुलेशन प्रतिरोध"],"ans":2,"formula":"","expEn":"OC test gives iron/core loss & shunt branch (R₀, X₀); SC test gives full-load copper loss & equivalent impedance.","expHi":"OC परीक्षण कोर हानि व शंट पैरामीटर तथा SC परीक्षण पूर्ण-भार ताम्र हानि व श्रेणी प्रतिबाधा देता है।"},
+          {"topicIdx":4,"qEn":"A single-phase step-down auto-transformer steps down 250 V to 200 V. What percentage of copper is saved compared to a two-winding transformer of the same kVA?","qHi":"एक स्टेप-डाउन ऑटो-ट्रांसफार्मर 250 V को 200 V में बदलता है। समान kVA के दो-वाइंडिंग ट्रांसफार्मर की तुलना में कितने प्रतिशत तांबे की बचत होती है?","optsEn":["20%","25%","50%","80%"],"optsHi":["20%","25%","50%","80%"],"ans":3,"formula":"% Copper Saved = (V_L / V_H) × 100%","expEn":"K = 200/250 = 0.8, so copper saved = K × 100% = 80%.","expHi":"तांबे की बचत = (200/250) × 100% = 80%।"},
+          {"topicIdx":4,"qEn":"Which special transformer connection converts a balanced 3-phase AC supply into a balanced 2-phase AC supply (or vice versa)?","qHi":"कौन सा विशेष ट्रांसफार्मर संयोजन 3-फेज AC को 2-फेज AC में (या इसके विपरीत) परिवर्तित करता है?","optsEn":["Scott (T-T) connection","Open-Delta (V-V) connection","Zig-Zag connection","Delta-Delta connection"],"optsHi":["स्कॉट (T-T) संयोजन","ओपन-डेल्टा संयोजन","जिग-जैग संयोजन","डेल्टा-डेल्टा संयोजन"],"ans":0,"formula":"Teaser turns = 0.866 × Main turns","expEn":"Scott (T-T) connection uses a Main and an 86.6%-tapped Teaser transformer for 3-phase to 2-phase conversion.","expHi":"स्कॉट (T-T) संयोजन 3-फेज को 2-फेज में परिवर्तित करने के लिए प्रयुक्त होता है।"},
+          {"topicIdx":4,"qEn":"If V and f of a transformer are varied keeping V/f constant, how do hysteresis loss (P_h) and eddy current loss (P_e) vary with frequency?","qHi":"यदि V/f अनुपात स्थिर रखते हुए ट्रांसफार्मर का वोल्टेज व आवृत्ति बदली जाए, तो हिस्टैरिसीस हानि (P_h) और भंवर धारा हानि (P_e) आवृत्ति के साथ कैसे बदलती हैं?","optsEn":["P_h ∝ f² and P_e ∝ f","P_h ∝ f and P_e ∝ f²","Both remain constant","P_h ∝ 1/f and P_e constant"],"optsHi":["P_h ∝ f² और P_e ∝ f","P_h ∝ f और P_e ∝ f²","दोनों स्थिर रहती हैं","P_h ∝ 1/f और P_e स्थिर"],"ans":1,"formula":"P_h = K_h B_m^1.6 f; P_e = K_e B_m² f²","expEn":"Constant V/f keeps B_m constant, hence P_h ∝ f and P_e ∝ f².","expHi":"V/f स्थिर रहने पर B_m स्थिर रहता है, अतः P_h ∝ f और P_e ∝ f²।"},
+          {"topicIdx":4,"qEn":"A 12-pole, 3-phase synchronous generator must generate 50 Hz voltage. At what speed must its prime mover rotate?","qHi":"एक 12-पोल, 3-फेज अल्टरनेटर को 50 Hz पर वोल्टेज उत्पन्न करना है। इसके प्राइम मूवर की गति कितनी होनी चाहिए?","optsEn":["500 rpm","600 rpm","750 rpm","1000 rpm"],"optsHi":["500 rpm","600 rpm","750 rpm","1000 rpm"],"ans":0,"formula":"N_s = 120f / P","expEn":"N_s = (120 × 50) / 12 = 500 rpm.","expHi":"N_s = (120 × 50) / 12 = 500 rpm।"},
+          {"topicIdx":4,"qEn":"Why is a cylindrical (non-salient pole) rotor preferred in high-speed steam turbine alternators (turbo-alternators)?","qHi":"उच्च-गति भाप टरबाइन अल्टरनेटर (टर्बो-अल्टरनेटर) में बेलनाकार रोटर को प्राथमिकता क्यों दी जाती है?","optsEn":["Accommodates large number of poles","High mechanical strength against centrifugal forces, low windage loss, and quieter operation at 1500/3000 rpm","Larger diameter and shorter length","No DC field needed"],"optsHi":["अधिक ध्रुव समायोजित करता है","1500/3000 rpm पर उच्च यांत्रिक मजबूती, कम विंडेज हानि और शांत संचालन","बड़ा व्यास व छोटी लंबाई","DC फील्ड की आवश्यकता नहीं"],"ans":1,"formula":"","expEn":"Cylindrical rotors withstand high centrifugal stress at 1500/3000 rpm and keep windage losses minimal.","expHi":"बेलनाकार रोटर 1500/3000 rpm पर उच्च अपकेंद्री बल सहन करते हैं और विंडेज हानि कम रखते हैं।"},
+          {"topicIdx":4,"qEn":"A 3-phase induction motor runs at 4% slip with total rotor copper loss of 600 W. Calculate its air-gap power (rotor input power) P_g.","qHi":"एक 3-फेज प्रेरण मोटर 4% स्लिप पर चल रही है और रोटर ताम्र हानि 600 W है। एयर-गैप शक्ति P_g ज्ञात कीजिए।","optsEn":["2.4 kW","12 kW","15 kW","24 kW"],"optsHi":["2.4 kW","12 kW","15 kW","24 kW"],"ans":2,"formula":"P_cu = s × P_g","expEn":"P_g = P_cu / s = 600 / 0.04 = 15,000 W = 15 kW.","expHi":"P_g = 600 / 0.04 = 15,000 W = 15 kW।"},
+          {"topicIdx":4,"qEn":"The maximum (breakdown) torque of a 3-phase induction motor is independent of which parameter?","qHi":"3-फेज प्रेरण मोटर का अधिकतम (ब्रेकडाउन) टॉर्क किस पैरामीटर से स्वतंत्र होता है?","optsEn":["Supply voltage","Supply frequency","Rotor standstill reactance","Rotor resistance"],"optsHi":["आपूर्ति वोल्टेज","आपूर्ति आवृत्ति","रोटर स्थिर प्रतिघात","रोटर प्रतिरोध"],"ans":3,"formula":"T_max ∝ E₂² / (2 X₂₀)","expEn":"T_max is independent of rotor resistance R₂; R₂ only shifts the slip at which T_max occurs.","expHi":"अधिकतम टॉर्क रोटर प्रतिरोध R₂ से पूर्णतः स्वतंत्र होता है।"},
+          {"topicIdx":4,"qEn":"What is the dual purpose of damper (amortisseur) windings in a 3-phase synchronous motor?","qHi":"3-फेज तुल्यकालिक मोटर के पोल फेस में डैम्पर वाइंडिंग का दोहरा उद्देश्य क्या है?","optsEn":["Improve efficiency and cut copper loss","Control voltage and remove harmonics","Prevent overheating and cut eddy loss","Provide starting torque and damp out rotor hunting"],"optsHi":["दक्षता बढ़ाना और ताम्र हानि घटाना","वोल्टेज नियंत्रण व हार्मोनिक्स हटाना","अतितापन रोकना","स्टार्टिंग टॉर्क प्रदान करना और रोटर हंटिंग को दबाना"],"ans":3,"formula":"","expEn":"Damper windings make the motor self-starting and suppress hunting during load transients.","expHi":"डैम्पर वाइंडिंग मोटर को सेल्फ-स्टार्ट बनाती है और लोड बदलाव पर हंटिंग समाप्त करती है।"},
+          {"topicIdx":4,"qEn":"Which fractional-kW motor operates satisfactorily on both AC and DC supplies and is used in portable drills, mixers, and vacuum cleaners?","qHi":"कौन सी फ्रैक्शनल-kW मोटर AC व DC दोनों पर चलती है और ड्रिल, मिक्सर तथा वैक्यूम क्लीनर में प्रयुक्त होती है?","optsEn":["Shaded-pole motor","Hysteresis motor","Universal motor","Capacitor-run motor"],"optsHi":["शेडेड-पोल मोटर","हिस्टैरिसीस मोटर","यूनिवर्सल मोटर","कैपेसिटर-रन मोटर"],"ans":2,"formula":"","expEn":"A universal motor is a laminated AC/DC series motor offering high starting torque and high speed.","expHi":"यूनिवर्सल मोटर AC और DC दोनों पर उच्च स्टार्टिंग टॉर्क व उच्च गति के साथ चलती है।"},
+          {"topicIdx":5,"qEn":"In Merz-Price differential protection of a 3-phase Delta–Star (Δ–Y) transformer, how must the CTs on the Delta and Star sides be connected respectively?","qHi":"3-फेज डेल्टा-स्टार (Δ-Y) ट्रांसफार्मर के मर्ज-प्राइस विभेदक संरक्षण में डेल्टा व स्टार साइड के CT क्रमशः कैसे जुड़े होते हैं?","optsEn":["Delta on Delta; Star on Star","Star on Delta; Delta on Star","Star on both sides","Delta on both sides"],"optsHi":["डेल्टा पर डेल्टा; स्टार पर स्टार","डेल्टा पर स्टार; स्टार पर डेल्टा","दोनों पर स्टार","दोनों पर डेल्टा"],"ans":1,"formula":"","expEn":"CTs are connected in Star on the Delta side and Delta on the Star side to compensate the 30° phase shift.","expHi":"30° फेज शिफ्ट की क्षतिपूर्ति के लिए डेल्टा साइड पर स्टार और स्टार साइड पर डेल्टा CT जोड़ते हैं।"},
+          {"topicIdx":5,"qEn":"A 3-phase circuit breaker has a rated symmetrical breaking current of 10 kA. What is its standard rated making current (peak)?","qHi":"एक 3-फेज सर्किट ब्रेकर की रेटेड सममितीय ब्रेकिंग धारा 10 kA है। इसकी मानक रेटेड मेकिंग धारा (पीक) क्या होगी?","optsEn":["25.5 kA","18.0 kA","14.14 kA","10.0 kA"],"optsHi":["25.5 kA","18.0 kA","14.14 kA","10.0 kA"],"ans":0,"formula":"Making Current = 2.55 × Breaking Current","expEn":"Making current = 1.8 × √2 × 10 kA = 2.55 × 10 kA = 25.5 kA.","expHi":"मेकिंग धारा = 2.55 × 10 kA = 25.5 kA।"},
+          {"topicIdx":5,"qEn":"Which circuit breaker is most widely preferred for medium-voltage (11 kV to 33 kV) distribution substations due to compact size and minimal maintenance?","qHi":"मध्यम-वोल्टेज (11 kV से 33 kV) वितरण सबस्टेशनों के लिए कौन सा सर्किट ब्रेकर सर्वाधिक प्रयुक्त होता है?","optsEn":["Bulk Oil CB (BOCB)","Air Blast CB (ABCB)","Vacuum CB (VCB)","MCB"],"optsHi":["बल्क ऑयल CB","एयर ब्लास्ट CB","वैक्यूम सर्किट ब्रेकर (VCB)","MCB"],"ans":2,"formula":"","expEn":"VCBs offer rapid dielectric recovery, long contact life, and silent operation at 11–33 kV.","expHi":"11–33 kV वितरण सबस्टेशनों के लिए वैक्यूम सर्किट ब्रेकर (VCB) सर्वाधिक उपयुक्त होता है।"},
+          {"topicIdx":5,"qEn":"The 'fusing factor' of a fuse is defined as the ratio of ______ and its value is always ______.","qHi":"फ्यूज का 'फ्यूजिंग फैक्टर' ______ का अनुपात होता है और इसका मान सदैव ______ होता है।","optsEn":["Minimum fusing current to current rating; greater than 1","Current rating to minimum fusing current; less than 1","Prospective current to cut-off current; equal to 1","Cut-off current to rated current; less than 1"],"optsHi":["न्यूनतम फ्यूजिंग धारा और धारा रेटिंग; 1 से अधिक","धारा रेटिंग और न्यूनतम फ्यूजिंग धारा; 1 से कम","संभावित धारा और कट-ऑफ धारा; 1 के बराबर","कट-ऑफ धारा और रेटेड धारा; 1 से कम"],"ans":0,"formula":"Fusing Factor = I_min_fusing / I_rated > 1","expEn":"Minimum fusing current always exceeds current rating, so fusing factor is always > 1.","expHi":"न्यूनतम फ्यूजिंग धारा हमेशा रेटेड धारा से अधिक होती है, अतः फ्यूजिंग फैक्टर सदैव 1 से अधिक होता है।"},
+          {"topicIdx":5,"qEn":"Which lightning arrester uses non-linear Zinc Oxide (ZnO) varistor discs without series spark gaps and is the modern EHV substation standard?","qHi":"कौन सा तड़ित चालक बिना स्पार्क गैप के अरेखीय जिंक ऑक्साइड (ZnO) डिस्क का उपयोग करता है?","optsEn":["Rod-gap arrester","Metal Oxide (Gapless) surge arrester","Expulsion-type arrester","Horn-gap arrester"],"optsHi":["रॉड-गैप अरेस्टर","मेटल ऑक्साइड (गैपलेस) सर्ज अरेस्टर","एक्सपल्शन अरेस्टर","हॉर्न-गैप अरेस्टर"],"ans":1,"formula":"","expEn":"Gapless Metal Oxide (ZnO) surge arresters are standard for modern EHV substations.","expHi":"मेटल ऑक्साइड (ZnO) गैपलेस सर्ज अरेस्टर आधुनिक EHV सबस्टेशनों का मानक है।"},
+          {"topicIdx":5,"qEn":"What is the primary purpose of connecting a Petersen coil (arc suppression coil) between transformer neutral and earth?","qHi":"ट्रांसफार्मर के न्यूट्रल और अर्थ के बीच पीटरसन कॉइल जोड़ने का मुख्य उद्देश्य क्या है?","optsEn":["Boost receiving-end voltage","Limit 3-phase fault current","Improve power factor","Neutralize capacitive earth-fault current and extinguish arcing grounds during transient L-G faults"],"optsHi":["वोल्टेज बढ़ाना","3-फेज फॉल्ट धारा सीमित करना","पावर फैक्टर सुधारना","क्षणिक L-G फॉल्ट के दौरान कैपेसिटिव अर्थ-फॉल्ट धारा को निष्क्रिय कर आर्किंग ग्राउंड बुझाना"],"ans":3,"formula":"L = 1 / (3ω²C)","expEn":"A tuned Petersen coil cancels capacitive fault current during L-G faults to extinguish arcing grounds.","expHi":"पीटरसन कॉइल L-G फॉल्ट में कैपेसिटिव धारा को निरस्त कर आर्किंग ग्राउंड को बुझाता है।"},
+          {"topicIdx":5,"qEn":"Which fault occurs most frequently on overhead 3-phase lines, and how are positive, negative, and zero sequence networks connected for it?","qHi":"ओवरहेड 3-फेज लाइनों पर कौन सा फॉल्ट सबसे अधिक होता है, और इसके लिए तीनों सीक्वेंस नेटवर्क कैसे जुड़ते हैं?","optsEn":["Single Line-to-Ground (L-G) fault; all three sequence networks in series","Line-to-Line fault; all three in parallel","Double Line-to-Ground fault; all three in series","3-phase fault; positive and zero in parallel"],"optsHi":["सिंगल लाइन-टू-ग्राउंड (L-G) फॉल्ट; तीनों श्रेणी में","लाइन-टू-लाइन फॉल्ट; तीनों समानांतर में","डबल L-G फॉल्ट; तीनों श्रेणी में","3-फेज फॉल्ट; पॉजिटिव व जीरो समानांतर में"],"ans":0,"formula":"I_a1 = I_a2 = I_a0","expEn":"L-G faults are ~70–80% of all line faults; all three sequence networks are connected in series.","expHi":"L-G फॉल्ट सबसे अधिक होते हैं और इसमें तीनों सीक्वेंस नेटवर्क श्रेणी में जुड़े होते हैं।"},
+          {"topicIdx":6,"qEn":"According to IS 732 / NEC guidelines, what are the maximum permissible load and max number of 15A/16A power sockets in a single domestic power sub-circuit?","qHi":"IS 732 के अनुसार एकल घरेलू पावर सब-सर्किट में अधिकतम अनुमेय भार और 15A/16A सॉकेट की अधिकतम संख्या कितनी है?","optsEn":["800 W and 10 outlets","1500 W and 4 outlets","2000 W and 3 outlets","3000 W and 2 outlets"],"optsHi":["800 W व 10 आउटलेट","1500 W व 4 आउटलेट","2000 W व 3 आउटलेट","3000 W व 2 आउटलेट"],"ans":3,"formula":"","expEn":"A domestic power sub-circuit allows max 3000 W load and max 2 socket outlets.","expHi":"घरेलू पावर सब-सर्किट में अधिकतम 3000 W भार और 2 पावर सॉकेट की अनुमति होती है।"},
+          {"topicIdx":6,"qEn":"In electrical estimation and costing, why is a 'contingencies' allowance (3%–5%) added to the final estimate?","qHi":"विद्युत प्राक्कलन (estimation) में अंतिम अनुमान में 'आकस्मिक व्यय' (contingencies, 3%–5%) क्यों जोड़ा जाता है?","optsEn":["Pay income tax","Contractor profit exclusively","Cover unforeseen minor expenses, incidental items, and minor price fluctuations","Annual depreciation"],"optsHi":["आयकर भुगतान हेतु","केवल ठेकेदार लाभ हेतु","अप्रत्याशित छोटे खर्चों, फुटकर सामग्री व मामूली मूल्य बदलाव को कवर करने हेतु","वार्षिक मूल्यह्रास हेतु"],"ans":2,"formula":"","expEn":"Contingencies buffer unforeseen minor expenses, consumables, and small price fluctuations.","expHi":"आकस्मिक व्यय अप्रत्याशित छोटे खर्चों और मामूली बाजार भाव परिवर्तन को कवर करने के लिए होता है।"},
+          {"topicIdx":7,"qEn":"A point light source of luminous intensity 400 cd is suspended 2 m directly above a horizontal workbench. What is the illumination directly beneath it?","qHi":"400 cd ज्योति तीव्रता वाला प्रकाश स्रोत कार्य-मेज के ठीक 2 मीटर ऊपर लटका है। इसके ठीक नीचे प्रदीप्ति कितनी होगी?","optsEn":["50 lux","100 lux","200 lux","800 lux"],"optsHi":["50 लक्स","100 लक्स","200 लक्स","800 लक्स"],"ans":1,"formula":"E = I / d²","expEn":"E = I / d² = 400 / 2² = 100 lux.","expHi":"E = 400 / 2² = 100 लक्स।"},
+          {"topicIdx":7,"qEn":"Which electric welding process joins overlapping sheets using low voltage (1–10 V), very high current, and mechanical pressure without filler metal or flux?","qHi":"कौन सी वेल्डिंग प्रक्रिया बिना फिलर धातु या फ्लक्स के, निम्न वोल्टेज, उच्च धारा और दबाव से चादरों को जोड़ती है?","optsEn":["Carbon arc welding","Resistance (Spot) welding","Submerged arc welding","TIG welding"],"optsHi":["कार्बन आर्क वेल्डिंग","प्रतिरोध (स्पॉट) वेल्डिंग","सबमर्ज्ड आर्क वेल्डिंग","TIG वेल्डिंग"],"ans":1,"formula":"H = I²Rt","expEn":"Resistance/spot welding uses Joule heat (I²Rt) and pressure without filler metal.","expHi":"प्रतिरोध (स्पॉट) वेल्डिंग बिना फिलर धातु के I²Rt ऊष्मा और यांत्रिक दबाव से जोड़ बनाती है।"},
+          {"topicIdx":7,"qEn":"What is the standard overhead catenary electric traction supply system adopted on main-line routes of Indian Railways?","qHi":"भारतीय रेलवे के मुख्य मार्गों पर अपनाई गई मानक ओवरहेड विद्युत कर्षण (traction) प्रणाली कौन सी है?","optsEn":["1500 V DC","3-phase, 3.3 kV, 16⅔ Hz AC","Single-phase, 25 kV, 50 Hz AC","Single-phase, 11 kV, 25 Hz AC"],"optsHi":["1500 V DC","3-फेज, 3.3 kV, 16⅔ Hz AC","सिंगल-फेज, 25 kV, 50 Hz AC","सिंगल-फेज, 11 kV, 25 Hz AC"],"ans":2,"formula":"","expEn":"Indian Railways standard main-line traction is single-phase, 25 kV, 50 Hz AC.","expHi":"भारतीय रेलवे की मानक प्रणाली सिंगल-फेज, 25 kV, 50 Hz AC है।"},
+          {"topicIdx":7,"qEn":"In a fully charged lead-acid battery, what are the active materials of the positive and negative plates respectively?","qHi":"पूर्णतः आवेशित लेड-एसिड बैटरी की धनात्मक और ऋणात्मक प्लेट के सक्रिय पदार्थ क्रमशः क्या हैं?","optsEn":["Lead peroxide (PbO₂) and Spongy lead (Pb)","Spongy lead (Pb) and Lead peroxide (PbO₂)","Lead sulphate and Spongy lead","Nickel hydroxide and Cadmium"],"optsHi":["लेड पेरोक्साइड (PbO₂) और स्पंजी लेड (Pb)","स्पंजी लेड और लेड पेरोक्साइड","लेड सल्फेट और स्पंजी लेड","निकेल हाइड्रॉक्साइड और कैडमियम"],"ans":0,"formula":"PbO₂ + Pb + 2H₂SO₄ ⇌ 2PbSO₄ + 2H₂O","expEn":"Positive plate is PbO₂ (chocolate brown); negative plate is spongy Pb (grey).","expHi":"धनात्मक प्लेट PbO₂ और ऋणात्मक प्लेट स्पंजी लेड (Pb) होती है।"},
+          {"topicIdx":8,"qEn":"For a 1-phase full-wave controlled bridge converter with continuous load current (V_o = (2V_m/π)cos α), at what firing angle α does it transition from rectifier to inverter mode?","qHi":"निरंतर लोड धारा वाले 1-फेज पूर्ण-तरंग नियंत्रित ब्रिज कनवर्टर में किस फायरिंग कोण (α) पर रेक्टिफायर से इनवर्टर मोड में परिवर्तन होता है?","optsEn":["30°","45°","60°","90°"],"optsHi":["30°","45°","60°","90°"],"ans":3,"formula":"V_o = (2V_m/π) cos(α)","expEn":"For α < 90°, V_o > 0 (rectifier); for α > 90°, V_o < 0 (inverter). Transition occurs at α = 90°.","expHi":"α = 90° पर V_o = 0 होता है; इससे अधिक कोण पर यह इनवर्टर मोड में कार्य करता है।"},
+          {"topicIdx":8,"qEn":"What is the primary function of an RC snubber network connected in parallel across an SCR?","qHi":"SCR के समानांतर जुड़े RC स्नबर नेटवर्क का प्राथमिक कार्य क्या है?","optsEn":["Protect against high di/dt","Increase latching current","Limit reverse leakage current","Protect against false triggering caused by high forward dv/dt"],"optsHi":["उच्च di/dt से सुरक्षा","लैचिंग धारा बढ़ाना","रिवर्स लीकेज सीमित करना","उच्च अग्र dv/dt से होने वाली अवांछित ट्रिगरिंग से सुरक्षा"],"ans":3,"formula":"i_c = C_j (dv/dt)","expEn":"An RC snubber limits dv/dt across the SCR to prevent false turn-on.","expHi":"RC स्नबर परिपथ उच्च dv/dt को सीमित कर SCR की अवांछित ट्रिगरिंग रोकता है।"},
+          {"topicIdx":8,"qEn":"Which power switching device combines the voltage-controlled high-impedance gate of a MOSFET with the low on-state drop and high current capacity of a BJT?","qHi":"कौन सी पावर स्विचिंग युक्ति MOSFET के उच्च-प्रतिबाधा गेट और BJT के कम ऑन-स्टेट ड्रॉप व उच्च धारा क्षमता को जोड़ती है?","optsEn":["IGBT","GTO","DIAC","UJT"],"optsHi":["IGBT","GTO","DIAC","UJT"],"ans":0,"formula":"","expEn":"IGBT combines MOS gate input with bipolar output conduction.","expHi":"IGBT में MOSFET जैसा गेट और BJT जैसा बाइपोलर आउटपुट होता है।"},
+          {"topicIdx":8,"qEn":"What is the key advantage of connecting a freewheeling diode across an inductive (RL) load in a controlled rectifier?","qHi":"नियंत्रित रेक्टिफायर में प्रेरकीय (RL) लोड के समानांतर फ्रीव्हीलिंग डायोड जोड़ने का मुख्य लाभ क्या है?","optsEn":["Allows regenerative braking","Increases output ripple","Prevents negative output voltage excursions, improves input PF, and maintains continuous load current","Doubles average DC voltage"],"optsHi":["रीजनरेटिव ब्रेकिंग की अनुमति","आउटपुट रिपल बढ़ाना","ऋणात्मक आउटपुट वोल्टेज रोकना, इनपुट पावर फैक्टर सुधारना व निरंतर धारा बनाए रखना","औसत DC वोल्टेज दोगुना करना"],"ans":2,"formula":"","expEn":"Freewheeling diode clamps negative output voltage to zero, improving input PF and keeping load current continuous.","expHi":"फ्रीव्हीलिंग डायोड ऋणात्मक वोल्टेज को रोकता है, पावर फैक्टर सुधारता है और लोड धारा निरंतर रखता है।"},
+          {"topicIdx":9,"qEn":"Which resistance alloy (80% Ni, 20% Cr) is widely used for electric heating elements due to high resistivity and oxidation resistance?","qHi":"उच्च प्रतिरोधकता व ऑक्सीकरण प्रतिरोध के कारण तापन अवयवों में कौन सी मिश्र धातु (80% Ni, 20% Cr) प्रयुक्त होती है?","optsEn":["Manganin","Nichrome","Constantan","Brass"],"optsHi":["मैंगनिन","नाइक्रोम","कॉन्स्टैंटन","पीतल"],"ans":1,"formula":"","expEn":"Nichrome (80% Ni, 20% Cr) withstands up to ~1150°C without oxidizing.","expHi":"नाइक्रोम (80% Ni, 20% Cr) उच्च तापमान पर बिना ऑक्सीकृत हुए कार्य करता है।"},
+          {"topicIdx":9,"qEn":"Why are carbon or graphite brushes preferred over copper brushes in medium and large DC machines?","qHi":"मध्यम व बड़ी DC मशीनों में तांबे के बजाय कार्बन/ग्रेफाइट ब्रश को प्राथमिकता क्यों दी जाती है?","optsEn":["High contact resistance improves commutation and self-lubrication minimizes commutator wear","Lower resistivity than copper","High positive temperature coefficient","Zero brush drop"],"optsHi":["उच्च संपर्क प्रतिरोध कम्यूटेशन सुधारता है व स्व-स्नेहन कम्यूटेटर घिसाव घटाता है","तांबे से कम प्रतिरोधकता","उच्च धनात्मक ताप गुणांक","शून्य ब्रश ड्रॉप"],"ans":0,"formula":"","expEn":"Carbon brushes self-lubricate the commutator and limit short-circuit current during commutation.","expHi":"कार्बन ब्रश स्व-स्नेहक होते हैं और उच्च संपर्क प्रतिरोध से स्पार्किंग घटाते हैं।"},
+          {"topicIdx":9,"qEn":"Which phenomenon occurs when crystals like quartz generate an electric potential upon application of mechanical stress?","qHi":"जब क्वार्ट्ज जैसे क्रिस्टलों पर यांत्रिक प्रतिबल लगाने पर विद्युत विभव उत्पन्न होता है, तो इसे क्या कहते हैं?","optsEn":["Magnetostriction","Piezoelectric effect","Hall effect","Thermionic emission"],"optsHi":["मैग्नेटोस्ट्रिक्शन","पीजोइलेक्ट्रिक प्रभाव","हॉल प्रभाव","थर्मियोनिक उत्सर्जन"],"ans":1,"formula":"","expEn":"Piezoelectric effect converts mechanical stress into electrical voltage in quartz/Rochelle salt.","expHi":"पीजोइलेक्ट्रिक प्रभाव में यांत्रिक दाब से विद्युत वोल्टेज उत्पन्न होता है।"},
+          {"topicIdx":10,"qEn":"When a Zener diode is used as a shunt voltage regulator, in which region of its V–I characteristics does it operate?","qHi":"जब जेनर डायोड शंट वोल्टेज रेगुलेटर के रूप में कार्य करता है, तो वह अपने V–I अभिलक्षण के किस क्षेत्र में चलता है?","optsEn":["Forward conduction","Cut-off","Ohmic saturation","Reverse breakdown region"],"optsHi":["अग्र चालन क्षेत्र","कट-ऑफ क्षेत्र","ओमिक संतृप्ति","पश्च भंजन (Reverse breakdown) क्षेत्र"],"ans":3,"formula":"","expEn":"Zener diodes maintain constant voltage in the reverse breakdown region.","expHi":"जेनर डायोड पश्च भंजन क्षेत्र में स्थिर वोल्टेज बनाए रखता है।"},
+          {"topicIdx":10,"qEn":"Which BJT amplifier configuration has voltage gain ≈ 1, high input impedance, low output impedance, and 0° phase shift?","qHi":"किस BJT एम्प्लीफायर विन्यास का वोल्टेज गेन ≈ 1, उच्च इनपुट प्रतिबाधा, निम्न आउटपुट प्रतिबाधा और 0° फेज शिफ्ट होता है?","optsEn":["Common Base (CB)","Common Emitter (CE)","Common Collector (Emitter Follower)","Darlington CB"],"optsHi":["कॉमन बेस","कॉमन एमिटर","कॉमन कलेक्टर (एमिटर फॉलोअर)","डार्लिंगटन CB"],"ans":2,"formula":"A_v ≈ 1, Phase = 0°","expEn":"Common Collector (Emitter Follower) acts as an impedance-matching buffer with unity voltage gain.","expHi":"कॉमन कलेक्टर (एमिटर फॉलोअर) इकाई वोल्टेज गेन और प्रतिबाधा मिलान प्रदान करता है।"},
+          {"topicIdx":10,"qEn":"An ideal inverting Op-Amp has R₁ = 10 kΩ and R_f = 50 kΩ. For a DC input of +2 V, what is the output voltage?","qHi":"एक आदर्श इनवर्टिंग Op-Amp में R₁ = 10 kΩ और R_f = 50 kΩ है। +2 V इनपुट के लिए आउटपुट वोल्टेज क्या होगा?","optsEn":["+10 V","+12 V","-10 V","-12 V"],"optsHi":["+10 V","+12 V","-10 V","-12 V"],"ans":2,"formula":"V_out = -(R_f / R₁) × V_in","expEn":"V_out = -(50/10) × 2 = -10 V.","expHi":"V_out = -(50/10) × 2 = -10 V।"},
+          {"topicIdx":10,"qEn":"Which power amplifier class conducts for the entire 360° input cycle, giving lowest distortion but poorest efficiency?","qHi":"कौन सा पावर एम्प्लीफायर पूरे 360° चक्र में चालन करता है, जिससे न्यूनतम विरूपण पर सबसे कम दक्षता मिलती है?","optsEn":["Class C","Class B","Class AB","Class A"],"optsHi":["क्लास C","क्लास B","क्लास AB","क्लास A"],"ans":3,"formula":"Conduction angle = 360°","expEn":"Class A conducts for 360°, ensuring highest linearity with lowest power efficiency.","expHi":"क्लास A पूरे 360° में चालन करता है।"},
+          {"topicIdx":10,"qEn":"In a centre-tapped full-wave rectifier with peak secondary voltage V_m across each half, what is the PIV rating of each diode?","qHi":"सेंटर-टैप्ड पूर्ण-तरंग रेक्टिफायर में प्रत्येक आधी वाइंडिंग का शिखर वोल्टेज V_m हो, तो प्रत्येक डायोड की PIV रेटिंग क्या होगी?","optsEn":["V_m","2 V_m","V_m / 2","√2 V_m"],"optsHi":["V_m","2 V_m","V_m / 2","√2 V_m"],"ans":1,"formula":"PIV = 2 V_m","expEn":"Centre-tapped FWR requires PIV = 2V_m per diode (bridge rectifier requires V_m).","expHi":"सेंटर-टैप्ड FWR में प्रत्येक डायोड की PIV रेटिंग 2V_m होती है।"},
+          {"topicIdx":10,"qEn":"Convert the hexadecimal number (2F)₁₆ into its equivalent decimal (base-10) number.","qHi":"हेक्साडेसिमल संख्या (2F)₁₆ को दशमलव (आधार-10) संख्या में परिवर्तित कीजिए।","optsEn":["47","45","31","55"],"optsHi":["47","45","31","55"],"ans":0,"formula":"2×16¹ + 15×16⁰","expEn":"(2F)₁₆ = 32 + 15 = 47.","expHi":"(2F)₁₆ = 2×16 + 15 = 47।"},
+          {"topicIdx":10,"qEn":"In a digital Half-Adder with inputs A and B, which gates produce Sum and Carry respectively?","qHi":"डिजिटल हाफ-एडर में कौन से गेट क्रमशः योग (Sum) और हासिल (Carry) उत्पन्न करते हैं?","optsEn":["AND for Sum; XOR for Carry","XOR for Sum; AND for Carry","OR for Sum; AND for Carry","XNOR for Sum; OR for Carry"],"optsHi":["योग: AND; हासिल: XOR","योग: XOR; हासिल: AND","योग: OR; हासिल: AND","योग: XNOR; हासिल: OR"],"ans":1,"formula":"Sum = A ⊕ B; Carry = A·B","expEn":"Half-adder uses XOR gate for Sum and AND gate for Carry.","expHi":"हाफ-एडर में Sum के लिए XOR और Carry के लिए AND गेट प्रयुक्त होता है।"},
+          {"topicIdx":10,"qEn":"How many select lines are required to build a 16-to-1 (16 × 1) digital Multiplexer (MUX)?","qHi":"16-से-1 डिजिटल मल्टीप्लेक्सर (MUX) के लिए कितनी सेलेक्ट लाइनों की आवश्यकता होती है?","optsEn":["4","3","8","16"],"optsHi":["4","3","8","16"],"ans":0,"formula":"n = log₂(N)","expEn":"Since 2⁴ = 16, a 16:1 MUX needs 4 select lines.","expHi":"2⁴ = 16 होने के कारण 4 सेलेक्ट लाइनों की आवश्यकता होती है।"},
+          {"topicIdx":10,"qEn":"In which sequential circuit does the 'race-around condition' occur and how is it commonly eliminated?","qHi":"किस अनुक्रमिक परिपथ में 'रेस-अराउंड कंडीशन' होती है और इसे कैसे समाप्त किया जाता है?","optsEn":["D flip-flop; inverter","SR flip-flop; NOR latch","Level-triggered JK flip-flop; Master-Slave or edge-triggered JK flip-flop","Shift register; lowering clock"],"optsHi":["D फ्लिप-फ्लॉप; इनवर्टर","SR फ्लिप-फ्लॉप; NOR लैच","लेवल-ट्रिगर्ड JK फ्लिप-फ्लॉप; मास्टर-स्लेव या एज-ट्रिगर्ड JK फ्लिप-फ्लॉप","शिफ्ट रजिस्टर; कम क्लॉक"],"ans":2,"formula":"","expEn":"Race-around occurs in level-triggered JK flip-flops when J=K=1; Master-Slave or edge-triggered designs remove it.","expHi":"लेवल-ट्रिगर्ड JK फ्लिप-फ्लॉप में रेस-अराउंड होता है, जिसे मास्टर-स्लेव या एज-ट्रिगर्ड JK से दूर किया जाता है।"},
+          {"topicIdx":10,"qEn":"Using Boolean algebra, simplify the expression Y = A + A'B.","qHi":"बूलियन बीजगणित से व्यंजक Y = A + A'B को सरल कीजिए।","optsEn":["A","B","A · B","A + B"],"optsHi":["A","B","A · B","A + B"],"ans":3,"formula":"A + A'B = (A + A')(A + B) = A + B","expEn":"By distributive law, A + A'B = (A + A')(A + B) = 1·(A + B) = A + B.","expHi":"वितरण नियम से A + A'B = A + B प्राप्त होता है।"},
+          {"topicIdx":11,"qEn":"Moving Iron (MI) instruments measure both AC and DC because their deflecting torque (T_d) is proportional to:","qHi":"मूविंग आयरन (MI) यंत्र AC व DC दोनों माप सकते हैं क्योंकि उनका विक्षेपण बलाघूर्ण (T_d) समानुपाती होता है:","optsEn":["I","√I","1/I","I²"],"optsHi":["I के","√I के","1/I के","I² के"],"ans":3,"formula":"T_d = ½ I² (dL/dθ)","expEn":"Torque proportional to I² is unidirectional regardless of current direction.","expHi":"T_d ∝ I² होने के कारण धारा की दिशा बदलने पर भी टॉर्क एक ही दिशा में लगता है।"},
+          {"topicIdx":11,"qEn":"A DC voltmeter has R_m = 1 kΩ and range 0–10 V. What series multiplier resistance extends its range to 0–100 V?","qHi":"1 kΩ आंतरिक प्रतिरोध और 0–10 V परास वाले DC वोल्टमीटर को 0–100 V तक बढ़ाने के लिए कितना श्रेणी गुणक प्रतिरोध चाहिए?","optsEn":["10 kΩ","11 kΩ","9 kΩ","90 kΩ"],"optsHi":["10 kΩ","11 kΩ","9 kΩ","90 kΩ"],"ans":2,"formula":"R_se = R_m (m - 1)","expEn":"m = 100/10 = 10; R_se = 1 kΩ × (10 - 1) = 9 kΩ.","expHi":"m = 10, अतः R_se = 1 × (10 - 1) = 9 kΩ।"},
+          {"topicIdx":11,"qEn":"In an electrodynamometer wattmeter, how are the current coil and pressure coil constructed and connected?","qHi":"इलेक्ट्रोडायनामोमीटर वाटमीटर में करंट कॉइल और प्रेशर कॉइल कैसे बनी और जुड़ी होती हैं?","optsEn":["Current coil: thick wire, few turns in series; Pressure coil: thin wire, many turns with high series R across supply","Current coil: thin wire across supply; Pressure coil: thick wire in series","Both thick wire in parallel","Both thin wire in series"],"optsHi":["करंट कॉइल: मोटा तार, कम फेरे श्रेणी में; प्रेशर कॉइल: पतला तार, अधिक फेरे उच्च प्रतिरोध सहित समानांतर में","करंट कॉइल: पतला तार समानांतर में; प्रेशर कॉइल: मोटा तार श्रेणी में","दोनों मोटे तार समानांतर में","दोनों पतले तार श्रेणी में"],"ans":0,"formula":"","expEn":"Fixed current coil is thick wire in series with load; moving pressure coil is thin wire with high series resistance across line.","expHi":"करंट कॉइल मोटे तार की श्रेणी में और प्रेशर कॉइल पतले तार व उच्च प्रतिरोध सहित समानांतर में जुड़ी होती है।"},
+          {"topicIdx":11,"qEn":"Which AC bridge is best suited for measuring the inductance of medium-Q coils (1 < Q < 10) in terms of a standard capacitance?","qHi":"मध्यम-Q कुंडलियों (1 < Q < 10) के प्रेरकत्व मापन के लिए कौन सा AC ब्रिज सर्वाधिक उपयुक्त है?","optsEn":["Hay's bridge","Maxwell's Inductance-Capacitance bridge","De Sauty's bridge","Anderson's bridge"],"optsHi":["हे ब्रिज","मैक्सवेल का प्रेरकत्व-धारिता ब्रिज","डी सौटी ब्रिज","एंडरसन ब्रिज"],"ans":1,"formula":"L_x = R₂ R₃ C₄","expEn":"Maxwell's L-C bridge is best for medium-Q (1 < Q < 10); Hay's is for high-Q (>10).","expHi":"मध्यम-Q कुंडलियों के लिए मैक्सवेल का L-C ब्रिज सर्वोत्तम है।"},
+          {"topicIdx":11,"qEn":"A DC voltmeter has sensitivity 20 kΩ/V. What is its full-scale deflection current (I_fsd)?","qHi":"20 kΩ/V संवेदनशीलता वाले DC वोल्टमीटर की पूर्ण-स्केल विक्षेपण धारा (I_fsd) क्या होगी?","optsEn":["50 μA","20 μA","100 μA","500 μA"],"optsHi":["50 μA","20 μA","100 μA","500 μA"],"ans":0,"formula":"S = 1 / I_fsd","expEn":"I_fsd = 1 / 20,000 = 50 μA.","expHi":"I_fsd = 1 / 20,000 = 50 μA।"},
+          {"topicIdx":11,"qEn":"A 1-phase energy meter has constant 1200 rev/kWh. How many revolutions will its disc make in 10 minutes for a 3 kW resistive load?","qHi":"1200 चक्कर/kWh स्थिरांक वाले ऊर्जा मीटर की डिस्क 3 kW भार पर 10 मिनट में कितने चक्कर लगाएगी?","optsEn":["300","600","900","1200"],"optsHi":["300","600","900","1200"],"ans":1,"formula":"Rev = kWh × Meter Constant","expEn":"Energy = 3 × (10/60) = 0.5 kWh; Revolutions = 0.5 × 1200 = 600.","expHi":"ऊर्जा = 0.5 kWh, अतः चक्कर = 0.5 × 1200 = 600।"},
+          {"topicIdx":11,"qEn":"Which damping systems are employed in PMMC and Moving Iron (MI) instruments respectively?","qHi":"PMMC और मूविंग आयरन (MI) यंत्रों में क्रमशः कौन सी अवमंदन (damping) प्रणालियां प्रयुक्त होती हैं?","optsEn":["Fluid friction and Eddy current","Air friction and Fluid friction","Air friction and Eddy current","Eddy current and Air friction"],"optsHi":["द्रव घर्षण व भंवर धारा","वायु घर्षण व द्रव घर्षण","वायु घर्षण व भंवर धारा","भंवर धारा व वायु घर्षण"],"ans":3,"formula":"","expEn":"PMMC uses eddy current damping; MI uses air friction damping.","expHi":"PMMC में भंवर धारा और MI में वायु घर्षण अवमंदन प्रयुक्त होता है।"},
+          {"topicIdx":11,"qEn":"Which active temperature transducer works on the Seebeck effect without needing an external power supply?","qHi":"कौन सा सक्रिय तापमान ट्रांसड्यूसर बिना बाहरी सप्लाई के सीबेक प्रभाव पर कार्य करता है?","optsEn":["RTD","Thermistor","Thermocouple","Strain gauge"],"optsHi":["RTD","थर्मिस्टर","थर्मोकपल","स्ट्रेन गेज"],"ans":2,"formula":"","expEn":"A thermocouple is self-generating (active) based on the Seebeck effect.","expHi":"थर्मोकपल सीबेक प्रभाव पर आधारित सक्रिय ट्रांसड्यूसर है।"},
+          {"topicIdx":11,"qEn":"Which AC bridge is primarily used to measure audio-range frequencies (100 Hz–100 kHz)?","qHi":"श्रव्य-परास आवृत्तियों को मापने के लिए मुख्य रूप से कौन सा AC ब्रिज प्रयुक्त होता है?","optsEn":["Wheatstone bridge","Owen's bridge","Wien bridge","Carey-Foster bridge"],"optsHi":["व्हीटस्टोन ब्रिज","ओवेन ब्रिज","वीन ब्रिज","केरी-फोस्टर ब्रिज"],"ans":2,"formula":"f = 1 / (2πRC)","expEn":"Wien bridge directly measures audio frequencies via f = 1/(2πRC).","expHi":"वीन ब्रिज का उपयोग ऑडियो आवृत्ति मापने के लिए होता है।"},
+          {"topicIdx":12,"qEn":"Under BEE methodology, which energy audit uses existing bills and quick site inspection to spot immediate low-cost/no-cost savings?","qHi":"BEE कार्यप्रणाली के अंतर्गत कौन सा ऊर्जा ऑडिट उपलब्ध बिलों व त्वरित निरीक्षण से कम-लागत बचत पहचानता है?","optsEn":["Preliminary (Walk-through) Energy Audit","Detailed Investment-Grade Audit","Targeted Process Audit","Statutory Compliance Audit"],"optsHi":["प्रारंभिक (वॉक-थ्रू) ऊर्जा ऑडिट","विस्तृत निवेश-ग्रेड ऑडिट","लक्षित प्रक्रिया ऑडिट","वैधानिक अनुपालन ऑडिट"],"ans":0,"formula":"","expEn":"Preliminary (walk-through) audit rapidly identifies low-cost/no-cost savings using existing utility records.","expHi":"प्रारंभिक (वॉक-थ्रू) ऑडिट उपलब्ध बिलों और त्वरित निरीक्षण से तुरंत बचत के उपाय पहचानता है।"},
+          {"topicIdx":12,"qEn":"A plant invests ₹2,40,000 in a VFD saving ₹80,000 per year. What is the Simple Payback Period (SPP)?","qHi":"एक संयंत्र VFD पर ₹2,40,000 निवेश कर ₹80,000 वार्षिक बचाता है। साधारण अदायगी अवधि (SPP) क्या है?","optsEn":["2.5 years","3.0 years","4.0 years","0.33 years"],"optsHi":["2.5 वर्ष","3.0 वर्ष","4.0 वर्ष","0.33 वर्ष"],"ans":1,"formula":"SPP = Capital Cost / Annual Savings","expEn":"SPP = 2,40,000 / 80,000 = 3.0 years.","expHi":"SPP = 2,40,000 / 80,000 = 3.0 वर्ष।"},
+          {"topicIdx":13,"qEn":"In power system economics, 'Diversity Factor' is the ratio of ______ and is always ______.","qHi":"पावर सिस्टम में 'विविधता कारक' (Diversity Factor) ______ का अनुपात होता है और सदैव ______ होता है।","optsEn":["Average load to max demand; < 1","Max demand to connected load; < 1","Simultaneous max demand to sum of individual max demands; < 1","Sum of individual max demands to simultaneous max demand; > 1"],"optsHi":["औसत लोड व अधिकतम मांग; < 1","अधिकतम मांग व संयोजित भार; < 1","समकालिक अधिकतम मांग व व्यक्तिगत मांगों का योग; < 1","व्यक्तिगत अधिकतम मांगों का योग व समकालिक अधिकतम मांग; > 1"],"ans":3,"formula":"DF = (Σ Individual Max Demands) / Simultaneous Max Demand > 1","expEn":"Diversity factor is always greater than 1 because individual peak demands occur at different times.","expHi":"विविधता कारक सदैव 1 से अधिक होता है।"},
+          {"topicIdx":13,"qEn":"Which hydraulic impulse turbine is specifically suited for very high head (>300 m) and low water discharge?","qHi":"बहुत अधिक शीर्ष (>300 मीटर) और कम जल प्रवाह के लिए कौन सा आवेग टरबाइन उपयुक्त है?","optsEn":["Kaplan turbine","Pelton wheel turbine","Francis turbine","Propeller turbine"],"optsHi":["कप्लान टरबाइन","पेल्टन व्हील टरबाइन","फ्रांसिस टरबाइन","प्रोपेलर टरबाइन"],"ans":1,"formula":"","expEn":"Pelton wheel is an impulse turbine for high head (>300 m) and low discharge.","expHi":"पेल्टन व्हील उच्च शीर्ष (>300 m) और कम प्रवाह के लिए आवेग टरबाइन है।"},
+          {"topicIdx":13,"qEn":"What is the primary function of a 'moderator' (D₂O or graphite) in a thermal nuclear reactor?","qHi":"थर्मल परमाणु रिएक्टर में 'मॉडरेटर' (भारी जल या ग्रेफाइट) का प्राथमिक कार्य क्या है?","optsEn":["Absorb excess neutrons","Transfer core heat to steam generator","Shield gamma rays","Slow down fast fission neutrons to thermal energies to sustain U-235 chain reaction"],"optsHi":["अतिरिक्त न्यूट्रॉन अवशोषित करना","ऊष्मा स्थानांतरण","गामा विकिरण से बचाव","तीव्र विखंडन न्यूट्रॉनों को तापीय ऊर्जा तक धीमा कर U-235 श्रृंखला अभिक्रिया बनाए रखना"],"ans":3,"formula":"","expEn":"Moderators slow fast neutrons to thermal energies; control rods absorb neutrons.","expHi":"मॉडरेटर तीव्र न्यूट्रॉनों को धीमा कर विखंडन श्रृंखला को बनाए रखता है।"},
+          {"topicIdx":13,"qEn":"For an overhead line conductor between level supports, how does maximum sag (S) vary with span length (l) and tension (T)?","qHi":"समान स्तर के खंभों के बीच ओवरहेड चालक का अधिकतम झोल (sag, S) स्पैन लंबाई (l) और तनाव (T) के साथ कैसे बदलता है?","optsEn":["Directly proportional to l² and inversely proportional to T","Directly proportional to l and T","Inversely proportional to l² and directly to T","Directly proportional to l and inversely to T²"],"optsHi":["l² के अनुक्रमानुपाती व T के व्युत्क्रमानुपाती","l व T के अनुक्रमानुपाती","l² के व्युत्क्रमानुपाती व T के अनुक्रमानुपाती","l के अनुक्रमानुपाती व T² के व्युत्क्रमानुपाती"],"ans":0,"formula":"S = wl² / (8T)","expEn":"Since S = wl²/(8T), sag is proportional to l² and inversely proportional to T.","expHi":"S = wl²/(8T) से झोल l² के समानुपाती और T के व्युत्क्रमानुपाती होता है।"},
+          {"topicIdx":13,"qEn":"Under which conditions is corona power loss on an EHV overhead AC line MOST severe?","qHi":"EHV ओवरहेड AC लाइन पर कोरोना शक्ति हानि किन परिस्थितियों में सर्वाधिक गंभीर होती है?","optsEn":["Clear dry weather, smooth large conductor","Low frequency, high air pressure","Stormy/humid weather, rough surface, small conductor diameter, and high frequency","DC transmission with wide spacing"],"optsHi":["शुष्क मौसम, चिकना बड़ा चालक","निम्न आवृत्ति, उच्च दाब","तूफानी/आर्द्र मौसम, खुरदरी सतह, छोटा व्यास और उच्च आवृत्ति","अधिक दूरी वाला DC संचरण"],"ans":2,"formula":"P_c ∝ (f+25)√(r/D)(V_ph - V_d)²","expEn":"Humid/stormy air, rough small conductors, and high frequency maximize corona loss.","expHi":"तूफानी/आर्द्र मौसम, खुरदरी सतह, छोटा व्यास और उच्च आवृत्ति कोरोना हानि बढ़ाते हैं।"},
+          {"topicIdx":13,"qEn":"According to Kelvin's Law for the most economical conductor cross-section, minimum total annual cost occurs when:","qHi":"सबसे किफायती चालक क्षेत्रफल के लिए केल्विन के नियम के अनुसार न्यूनतम कुल वार्षिक लागत तब होती है जब:","optsEn":["Annual interest & depreciation on conductor capital cost equals annual cost of I²R energy losses","Tower cost equals insulator cost","Voltage drop is 10%","Conductor weight is minimum"],"optsHi":["चालक की पूंजीगत लागत पर वार्षिक ब्याज व मूल्यह्रास, I²R हानियों की वार्षिक ऊर्जा लागत के बराबर हो","टावर लागत इंसुलेटर लागत के बराबर हो","वोल्टेज ड्रॉप 10% हो","चालक भार न्यूनतम हो"],"ans":0,"formula":"P₂a = P₃/a","expEn":"Kelvin's Law equates annual variable capital charge on conductor with annual cost of energy lost in resistance.","expHi":"केल्विन के नियम में पूंजीगत लागत का परिवर्ती वार्षिक व्यय I²R हानियों की वार्षिक लागत के बराबर होता है।"},
+          {"topicIdx":13,"qEn":"Why is 'grading' (capacitance or intersheath grading) performed in high-voltage underground cables?","qHi":"उच्च-वोल्टेज भूमिगत केबलों में 'ग्रेडिंग' क्यों की जाती है?","optsEn":["Reduce skin effect","Mechanical protection","Achieve uniform distribution of electric (dielectric) stress across insulation thickness","Increase charging current"],"optsHi":["स्किन इफेक्ट घटाना","यांत्रिक सुरक्षा","इन्सुलेशन मोटाई में विद्युत (परावैद्युत) प्रतिबल का अधिक एकसमान वितरण प्राप्त करना","चार्जिंग धारा बढ़ाना"],"ans":2,"formula":"g_max / g_min = R / r","expEn":"Grading equalizes dielectric stress across the cable insulation thickness.","expHi":"ग्रेडिंग से केबल इन्सुलेशन में विद्युत प्रतिबल एकसमान वितरित होता है।"},
+          {"topicIdx":13,"qEn":"A 3-phase plant draws 120 kW at 0.6 lagging PF. What kVAR of shunt capacitor bank improves PF to 0.8 lagging?","qHi":"एक 3-फेज संयंत्र 0.6 पश्चगामी PF पर 120 kW लेता है। PF को 0.8 पश्चगामी करने हेतु कितने kVAR कैपेसिटर बैंक की आवश्यकता होगी?","optsEn":["50 kVAR","60 kVAR","90 kVAR","70 kVAR"],"optsHi":["50 kVAR","60 kVAR","90 kVAR","70 kVAR"],"ans":3,"formula":"Q_c = P (tan φ₁ - tan φ₂)","expEn":"Q_c = 120 × (4/3 - 3/4) = 120 × (7/12) = 70 kVAR.","expHi":"Q_c = 120 × (4/3 - 3/4) = 70 kVAR।"},
+          {"topicIdx":14,"qEn":"Which HVDC link configuration uses two conductors (+V and −V) and can deliver 50% rated power via ground return if one pole faults?","qHi":"कौन सा HVDC विन्यास दो चालकों (+V और −V) का उपयोग करता है और एक पोल में फॉल्ट होने पर 50% शक्ति जारी रख सकता है?","optsEn":["Monopolar HVDC link","Bipolar HVDC link","Homopolar HVDC link","Back-to-back link"],"optsHi":["मोनोपोलर HVDC लिंक","बाइपोलर HVDC लिंक","होमोपोलर HVDC लिंक","बैक-टू-बैक लिंक"],"ans":1,"formula":"","expEn":"A Bipolar HVDC link (+V and −V) continues operating at 50% power in monopolar mode during a single-pole outage.","expHi":"बाइपोलर HVDC लिंक एक पोल फॉल्ट होने पर भी ग्राउंड रिटर्न से 50% शक्ति संचरित कर सकता है।"}
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       2. DUAL PERSISTENCE LAYER (IndexedDB + localStorage + Embedded HTML Data)
+       ======================================================================== */
+    const LS_PREFIX = "cspdcl_cbt_v3_";
+    const IDB_NAME = "CSPDCL_CBT_DB";
+    const IDB_STORE = "kv";
+    let idbInstance = null;
+
+    function openIDB() {
+      return new Promise(resolve => {
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = e => { idbInstance = e.target.result; resolve(idbInstance); };
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    function idbGet(key) {
+      return new Promise(resolve => {
+        if (!idbInstance) return resolve(null);
+        try {
+          const tx = idbInstance.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    function idbSet(key, val) {
+      return new Promise(resolve => {
+        if (!idbInstance) return resolve(false);
+        try {
+          const tx = idbInstance.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) { resolve(false); }
+      });
+    }
+
+    function lsGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(LS_PREFIX + key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    function lsSet(key, val) {
+      try { localStorage.setItem(LS_PREFIX + key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function persistKey(key, val) {
+      lsSet(key, val);
+      idbSet(key, val);
+    }
+
+    /* ========================================================================
+       3. APPLICATION STATE & INITIALIZATION
+       ======================================================================== */
+    let customTests = [];
+    let attemptHistory = [];
+    let activeDraft = { titleEn: "", questions: [] };
+
+    let activeTest = null;
+    let examState = null;
+    let timerInterval = null;
+    let activeResult = null;
+    let solFilter = "all";
+
+    function getAllTests() {
+      return [...BUILT_IN_TESTS, ...customTests];
+    }
+
+    function getTestById(id) {
+      return getAllTests().find(t => t.id === id) || null;
+    }
+
+    function dedupeById(arr, idKey = "id") {
+      const seen = new Set();
+      const out = [];
+      (arr || []).forEach(item => {
+        if (item && item[idKey] && !seen.has(item[idKey])) {
+          seen.add(item[idKey]);
+          out.push(item);
+        }
+      });
+      return out;
+    }
+
+    async function initApp() {
+      // Detect local file/content protocol on Android
+      const proto = window.location.protocol;
+      if (proto === "file:" || proto === "content:") {
+        document.getElementById("protocol-banner").classList.remove("hidden");
+      }
+
+      // 1. Read embedded user data (from "Download Updated App (.html)")
+      let embedded = { customTests: [], attemptHistory: [] };
+      try {
+        const el = document.getElementById("EMBEDDED_USER_DATA");
+        if (el && el.textContent.trim()) embedded = JSON.parse(el.textContent);
+      } catch (e) {}
+
+      // 2. Read localStorage
+      const lsTests = lsGet("customTests", []);
+      const lsHist = lsGet("attemptHistory", []);
+      const lsDraft = lsGet("activeDraft", { titleEn: "", questions: [] });
+
+      // 3. Read IndexedDB
+      await openIDB();
+      const idbTests = (await idbGet("customTests")) || [];
+      const idbHist = (await idbGet("attemptHistory")) || [];
+      const idbDraft = (await idbGet("activeDraft")) || null;
+
+      // Merge all sources (never lose any test!)
+      customTests = dedupeById([...idbTests, ...lsTests, ...(embedded.customTests || [])], "id");
+      attemptHistory = dedupeById([...idbHist, ...lsHist, ...(embedded.attemptHistory || [])], "attemptId");
+      activeDraft = (idbDraft && Array.isArray(idbDraft.questions) && idbDraft.questions.length >= (lsDraft.questions || []).length)
+        ? idbDraft
+        : (lsDraft && Array.isArray(lsDraft.questions) ? lsDraft : { titleEn: "", questions: [] });
+
+      persistKey("customTests", customTests);
+      persistKey("attemptHistory", attemptHistory);
+      persistKey("activeDraft", activeDraft);
+
+      renderDashboard();
+    }
+
+    /* ========================================================================
+       4. UI NAVIGATION, MODALS & TOASTS
+       ======================================================================== */
+    function showScreen(name) {
+      ["dashboard", "instructions", "exam", "analysis"].forEach(s => {
+        document.getElementById("screen-" + s).classList.toggle("hidden", s !== name);
+      });
+      window.scrollTo(0, 0);
+      if (name === "dashboard") renderDashboard();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    function showToast(msg, type = "info") {
+      const c = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "toast " + type;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s";
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function switchDashTab(tab) {
+      document.getElementById("tab-library").classList.toggle("hidden", tab !== "library");
+      document.getElementById("tab-history").classList.toggle("hidden", tab !== "history");
+      document.getElementById("tab-btn-library").classList.toggle("active", tab === "library");
+      document.getElementById("tab-btn-history").classList.toggle("active", tab === "history");
+      if (tab === "history") renderHistoryTab();
+    }
+
+    /* ========================================================================
+       5. DASHBOARD & HISTORY RENDERING
+       ======================================================================== */
+    function renderDashboard() {
+      const all = getAllTests();
+      document.getElementById("header-lib-count").textContent = `${all.length} ${all.length === 1 ? "Test" : "Tests"}`;
+      document.getElementById("stat-total-tests").textContent = all.length;
+      document.getElementById("stat-attempted").textContent = attemptHistory.length;
+
+      if (attemptHistory.length > 0) {
+        const best = attemptHistory.reduce((a, b) => (b.score > a.score ? b : a), attemptHistory[0]);
+        document.getElementById("stat-best-score").textContent = `${best.score.toFixed(2)}/${best.maxMarks}`;
+        const avgAcc = attemptHistory.reduce((s, r) => s + r.accuracy, 0) / attemptHistory.length;
+        document.getElementById("stat-avg-acc").textContent = avgAcc.toFixed(1) + "%";
+      } else {
+        document.getElementById("stat-best-score").textContent = "--";
+        document.getElementById("stat-avg-acc").textContent = "--%";
+      }
+
+      const grid = document.getElementById("test-library-grid");
+      grid.innerHTML = all.map(t => {
+        const last = attemptHistory.find(h => h.testId === t.id);
+        const typeBadge = t.isBuiltIn
+          ? `<span class="badge badge-navy">Built-in 80 Marks</span>`
+          : `<span class="badge badge-purple">Custom ${t.questions.length} Marks</span>`;
+        const scoreBadge = last
+          ? `<span class="badge badge-green">Best/Last: ${last.score.toFixed(2)}/${last.maxMarks}</span>`
+          : `<span class="badge badge-grey">Not Attempted</span>`;
+
+        return `
+          <div class="test-card">
+            <div>
+              <div class="flex items-center justify-between wrap gap-2" style="margin-bottom:8px;">
+                ${typeBadge}
+                ${scoreBadge}
+              </div>
+              <div class="test-card-title">${escapeHtml(t.titleEn)}</div>
+              ${t.titleHi ? `<div class="test-card-sub">${escapeHtml(t.titleHi)}</div>` : ""}
+              <div class="test-meta">
+                <span>📝 ${t.questions.length} Qs</span>
+                <span>⏱ ${t.durationMin} Min</span>
+                <span>🎯 +${t.posMark} / -${t.negMark}</span>
+              </div>
+            </div>
+            <div class="test-card-actions">
+              <button class="btn btn-primary btn-sm" onclick="openInstructions('${t.id}')">${last ? "Retake Test" : "Start Test"}</button>
+              ${last ? `<button class="btn btn-outline btn-sm" onclick="viewSavedResult('${last.attemptId}')">Review Result</button>` : ""}
+              <button class="btn btn-outline btn-sm" onclick="exportSingleTest('${t.id}')">Export .json</button>
+              ${!t.isBuiltIn ? `<button class="btn btn-ghost btn-sm" style="color:var(--red);" onclick="confirmDeleteTest('${t.id}')">Delete</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHistoryTab() {
+      // Aggregated 15-topic accuracy
+      const agg = TOPICS.map((name, idx) => ({ idx, name, att: 0, corr: 0, wrong: 0 }));
+      attemptHistory.forEach(h => {
+        (h.topicStats || []).forEach(ts => {
+          const t = agg[ts.topicIdx];
+          if (t) {
+            t.att += (ts.correct + ts.wrong);
+            t.corr += ts.correct;
+            t.wrong += ts.wrong;
+          }
+        });
+      });
+
+      document.getElementById("agg-topic-tbody").innerHTML = agg.map(t => {
+        let accStr = "—", badge = `<span class="badge badge-grey">No Data</span>`;
+        if (t.att > 0) {
+          const acc = (t.corr / t.att) * 100;
+          accStr = acc.toFixed(1) + "%";
+          badge = acc >= 75 ? `<span class="badge badge-green">Strong</span>`
+                : (acc >= 50 ? `<span class="badge badge-amber">Average</span>` : `<span class="badge badge-red">Weak</span>`);
+        }
+        return `
+          <tr>
+            <td>${t.idx + 1}</td>
+            <td class="font-semibold">${escapeHtml(t.name)}</td>
+            <td>${t.att}</td>
+            <td style="color:var(--green);font-weight:700;">${t.corr}</td>
+            <td style="color:var(--red);font-weight:700;">${t.wrong}</td>
+            <td>${accStr}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const tbody = document.getElementById("history-tbody");
+      if (attemptHistory.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center muted">No attempts yet. Start Mock Test #1 to track your progress!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = attemptHistory.map(h => `
+        <tr>
+          <td class="text-xs muted">${escapeHtml(h.dateStr)}</td>
+          <td class="font-semibold">${escapeHtml(h.testTitle)}</td>
+          <td class="font-bold" style="color:var(--navy);">${h.score.toFixed(2)} / ${h.maxMarks}</td>
+          <td>${h.accuracy.toFixed(1)}%</td>
+          <td>${formatDuration(h.timeTakenSec)}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="viewSavedResult('${h.attemptId}')">Review</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function confirmDeleteTest(testId) {
+      const t = getTestById(testId);
+      if (!t || t.isBuiltIn) return;
+      document.getElementById("gen-title").textContent = "Delete Custom Test?";
+      document.getElementById("gen-body").innerHTML = `<p class="text-sm">Delete <strong>${escapeHtml(t.titleEn)}</strong> permanently from your library? Other tests will remain safe.</p>`;
+      document.getElementById("gen-footer").innerHTML = `
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-generic')">Cancel</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteTestNow('${testId}')">Yes, Delete</button>
+      `;
+      openModal("modal-generic");
+    }
+
+    function deleteTestNow(testId) {
+      customTests = customTests.filter(t => t.id !== testId);
+      persistKey("customTests", customTests);
+      closeModal("modal-generic");
+      renderDashboard();
+      showToast("Custom test deleted.", "info");
+    }
+
+    function confirmClearHistory() {
+      if (attemptHistory.length === 0) return;
+      document.getElementById("gen-title").textContent = "Clear Attempt History?";
+      document.getElementById("gen-body").innerHTML = `<p class="text-sm">Clear all saved score history? Your tests in the library will NOT be deleted.</p>`;
+      document.getElementById("gen-footer").innerHTML = `
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-generic')">Cancel</button>
+        <button class="btn btn-danger btn-sm" onclick="attemptHistory=[];persistKey('attemptHistory',[]);closeModal('modal-generic');renderHistoryTab();renderDashboard();showToast('History cleared.');">Clear History</button>
+      `;
+      openModal("modal-generic");
+    }
+
+    function exportSingleTest(testId) {
+      const t = getTestById(testId);
+      if (!t) return;
+      downloadFile(
+        JSON.stringify({ titleEn: t.titleEn, titleHi: t.titleHi || "", durationMin: t.durationMin, posMark: t.posMark, negMark: t.negMark, questions: t.questions }, null, 2),
+        t.titleEn.replace(/[^a-z0-9]/gi, "_").toLowerCase() + ".json",
+        "application/json"
+      );
+      showToast("Test JSON exported!", "success");
+    }
+
+    /* ========================================================================
+       6. GUIDED FULL 80-MARKS TEST BUILDER & ZERO-REPEAT PROMPT GENERATOR
+       ======================================================================== */
+    const BATCH_CONFIGS = {
+      "4x20": [
+        { label: "Batch 1 (Q1–Q20) — Basic, Circuits, Drawing, Wiring, Power Elec", count: 20, spec: "0: Basic Electrical Engineering (4 Qs), 1: Electrical Circuits & Network Analysis (6 Qs), 2: Electrical Engineering Drawing & Symbols (1 Q), 3: Installation, Wiring, Maintenance & Earthing (5 Qs), 8: Power Electronics (4 Qs). Total = 20 Qs." },
+        { label: "Batch 2 (Q21–Q40) — Machines, Utilization, Energy Audit", count: 20, spec: "4: Electrical Machines & Transformers (14 Qs), 7: Utilization of Electrical Energy (4 Qs), 12: Energy Conservation & Audit (2 Qs). Total = 20 Qs." },
+        { label: "Batch 3 (Q41–Q60) — Switchgear, Gen/T&D, Materials, Estimating", count: 20, spec: "5: Switchgear & Protection (7 Qs), 13: Generation, Transmission & Distribution (8 Qs), 9: Electrical Engineering Materials (3 Qs), 6: Estimating, Costing & Contracting (2 Qs). Total = 20 Qs." },
+        { label: "Batch 4 (Q61–Q80) — Basic/Digital Elec, Measurements, HVAC/HVDC", count: 20, spec: "10: Basic & Digital Electronics (10 Qs), 11: Electrical & Electronic Measurements (9 Qs), 14: HVAC & HVDC Transmission (1 Q). Total = 20 Qs." }
+      ],
+      "2x40": [
+        { label: "Part 1 (Q1–Q40) — Batch 1 + Batch 2", count: 40, spec: "0: Basic Electrical (4), 1: Circuits (6), 2: Drawing (1), 3: Installation/Wiring/Earthing (5), 4: Electrical Machines & Transformers (14), 7: Utilization (4), 8: Power Electronics (4), 12: Energy Conservation & Audit (2). Total = 40 Qs." },
+        { label: "Part 2 (Q41–Q80) — Batch 3 + Batch 4", count: 40, spec: "5: Switchgear & Protection (7), 6: Estimating & Costing (2), 9: Electrical Materials (3), 10: Basic & Digital Electronics (10), 11: Measurements (9), 13: Generation, T&D (8), 14: HVAC & HVDC (1). Total = 40 Qs." }
+      ],
+      "file": [
+        { label: "Full 80-Marks Mock (All 15 Topics — Q1 to Q80)", count: 80, spec: "0: Basic Electrical (4), 1: Circuits (6), 2: Drawing (1), 3: Wiring/Earthing (5), 4: Machines (14), 5: Switchgear (7), 6: Estimating (2), 7: Utilization (4), 8: Power Electronics (4), 9: Materials (3), 10: Basic & Digital Electronics (10), 11: Measurements (9), 12: Energy Audit (2), 13: Gen/T&D (8), 14: HVAC & HVDC (1). Total = 80 Qs." }
+      ]
+    };
+
+    function openBuilderModal(initialTab = "build", extraFocus = "") {
+      const nextNum = getAllTests().length + 1;
+      if (!activeDraft.titleEn) {
+        activeDraft.titleEn = `CSPDCL JE Mock Test #${nextNum} (80 Marks)`;
+        persistKey("activeDraft", activeDraft);
+      }
+      document.getElementById("draft-title").value = activeDraft.titleEn;
+      if (extraFocus) document.getElementById("pg-extra-focus").value = extraFocus;
+      document.getElementById("allow-partial-cb").checked = false;
+      onBuilderModeChange();
+      updateDraftUI();
+      switchBuilderTab(initialTab);
+      openModal("modal-builder");
+    }
+
+    function switchBuilderTab(tab) {
+      document.getElementById("panel-prompt").classList.toggle("hidden", tab !== "prompt");
+      document.getElementById("panel-build").classList.toggle("hidden", tab !== "build");
+      document.getElementById("btab-prompt").classList.toggle("active", tab === "prompt");
+      document.getElementById("btab-build").classList.toggle("active", tab === "build");
+      if (tab === "prompt") updateGeneratedPrompt();
+    }
+
+    function onBuilderModeChange() {
+      const mode = document.getElementById("builder-mode").value;
+      const sel = document.getElementById("builder-batch");
+      const list = BATCH_CONFIGS[mode];
+      sel.innerHTML = list.map((b, i) => `<option value="${i}">${b.label}</option>`).join("");
+      // Auto-select next batch based on current draft length
+      if (mode === "4x20") sel.value = String(Math.min(3, Math.floor(activeDraft.questions.length / 20)));
+      else if (mode === "2x40") sel.value = String(Math.min(1, Math.floor(activeDraft.questions.length / 40)));
+      updateGeneratedPrompt();
+    }
+
+    function getAllExistingStems() {
+      const stems = [];
+      getAllTests().forEach(t => {
+        (t.questions || []).forEach(q => stems.push(`[T${q.topicIdx}] ${String(q.qEn || "").trim().slice(0, 55)}`));
+      });
+      (activeDraft.questions || []).forEach(q => {
+        stems.push(`[T${q.topicIdx}] ${String(q.qEn || "").trim().slice(0, 55)}`);
+      });
+      return stems;
+    }
+
+    function updateGeneratedPrompt() {
+      const mode = document.getElementById("builder-mode").value;
+      const batchIdx = parseInt(document.getElementById("builder-batch").value, 10) || 0;
+      const cfg = BATCH_CONFIGS[mode][batchIdx] || BATCH_CONFIGS["4x20"][0];
+      const nextNum = getAllTests().length + 1;
+      const extraFocus = document.getElementById("pg-extra-focus").value.trim();
+      const stems = getAllExistingStems();
+
+      document.getElementById("pg-excl-badge").textContent = `${stems.length} Excluded`;
+
+      const exclBlock = stems.map((s, i) => `${i + 1}. ${s}`).join("\n");
+
+      const prompt = `ROLE: CSPDCL (Chhattisgarh) Junior Engineer (Electrical) Exam Paper Setter.
+
+PRIMARY QUESTION SELECTION SOURCES:
+Select concepts, MCQs, and numericals strictly from my uploaded:
+1) YCT Publication Electrical Engineering 476 Solved Papers (Volume 1, Volume 2, Volume 3, Volume 4 — all parts)
+2) YCT Electrical Engineering Smart Scan 2026
+
+EXAM REFERENCE SOURCES (Pattern, Syllabus, Weightage & Difficulty):
+Strictly take reference for official syllabus coverage, exam style, difficulty level (Diploma-to-JE level: ~70-75% conceptual/factual + ~25-30% short 1-3 step formula-based numericals solvable without calculator), and topic weightage from:
+1) CSPDCL JE (Electrical) Official Technical Syllabus (15 topics, 80 Marks, +1 / -0.25)
+2) CSPDCL JE Electrical PYQs (2022 & 2024) + CSPDCL AE (2018) PYQ
+
+FRESHNESS & ZERO-REPEAT RULE:
+Combine all uploaded YCT Vol 1–4 + Smart Scan 2026 sources framed in the exact CSPDCL 2022 & 2024 PYQ style for Mock Test #${nextNum}. Do NOT copy-paste exact PYQs and DO NOT repeat any question or exact numerical pattern already present in previous mock tests.
+${extraFocus ? `EXTRA FOCUS INSTRUCTION: ${extraFocus}\n` : ""}
+TASK — GENERATE EXACTLY ${cfg.count} UNIQUE BILINGUAL MCQs (${cfg.label}):
+Topic Distribution (topicIdx 0 to 14):
+${cfg.spec}
+
+OFFICIAL topicIdx MAPPING:
+0: Basic Electrical | 1: Circuits | 2: Drawing | 3: Wiring/Earthing | 4: Machines & Transformers | 5: Switchgear & Protection | 6: Estimating & Costing | 7: Utilization | 8: Power Electronics | 9: Materials | 10: Basic & Digital Electronics | 11: Measurements | 12: Energy Audit | 13: Generation, T&D | 14: HVAC & HVDC
+
+STRICT OUTPUT FORMAT (RAW VALID JSON ARRAY ONLY — NO MARKDOWN FENCES OR EXTRA TEXT):
+[
+  {
+    "topicIdx": 0,
+    "qEn": "English question text",
+    "qHi": "हिन्दी प्रश्न टेक्स्ट",
+    "optsEn": ["Option A", "Option B", "Option C", "Option D"],
+    "optsHi": ["विकल्प A", "विकल्प B", "विकल्प C", "विकल्प D"],
+    "ans": 0,
+    "formula": "Formula if numerical, else empty string",
+    "expEn": "Concise English explanation",
+    "expHi": "संक्षिप्त हिन्दी व्याख्या"
+  }
+]
+
+DO NOT REPEAT THESE ALREADY-ASKED QUESTIONS / CONCEPTS (${stems.length} items):
+${exclBlock}`;
+
+      document.getElementById("pg-textarea").value = prompt;
+    }
+
+    function copyBuilderPrompt() {
+      copyTextWithFallback(document.getElementById("pg-textarea").value, "Zero-Repeat Prompt copied! Paste into NotebookLM / Gemini.");
+    }
+
+    function normalizeStem(s) {
+      return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 75);
+    }
+
+    function parseAndNormalizeJson(rawText) {
+      let txt = String(rawText || "").trim();
+      // Remove markdown code fences
+      txt = txt.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
+      // Extract from first [ or { to last ] or }
+      const firstArr = txt.indexOf("["), firstObj = txt.indexOf("{");
+      let start = -1, end = -1;
+      if (firstArr !== -1 && (firstObj === -1 || firstArr < firstObj)) {
+        start = firstArr; end = txt.lastIndexOf("]");
+      } else if (firstObj !== -1) {
+        start = firstObj; end = txt.lastIndexOf("}");
+      }
+      if (start === -1 || end === -1 || end <= start) {
+        throw new Error("Valid JSON array [...] or object {...} not found.");
+      }
+      txt = txt.slice(start, end + 1);
+      // Remove trailing commas before } or ]
+      txt = txt.replace(/,\s*([}\]])/g, "$1");
+
+      const parsed = JSON.parse(txt);
+      const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.questions) ? parsed.questions : null);
+      if (!arr) throw new Error("JSON must be an array [...] or an object containing a 'questions' array.");
+
+      const metaTitle = (!Array.isArray(parsed) && (parsed.titleEn || parsed.title)) ? String(parsed.titleEn || parsed.title) : "";
+
+      const out = [];
+      arr.forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const qEn = String(item.qEn || item.q_en || item.question_en || item.question || item.q || "").trim();
+        const qHi = String(item.qHi || item.q_hi || item.question_hi || "").trim();
+        if (!qEn && !qHi) return;
+
+        let optsEn = Array.isArray(item.optsEn) ? item.optsEn
+                   : (Array.isArray(item.options_en) ? item.options_en
+                   : (Array.isArray(item.options) ? item.options : []));
+        let optsHi = Array.isArray(item.optsHi) ? item.optsHi
+                   : (Array.isArray(item.options_hi) ? item.options_hi : []);
+        if (optsEn.length < 4 && optsHi.length >= 4) optsEn = [...optsHi];
+        if (optsEn.length < 4) return;
+
+        // Normalize answer (0-3 or A-D)
+        let ansRaw = item.ans !== undefined ? item.ans : (item.answer !== undefined ? item.answer : item.correct);
+        let ans = 0;
+        if (typeof ansRaw === "number") ans = ansRaw;
+        else if (typeof ansRaw === "string") {
+          const s = ansRaw.trim().toUpperCase();
+          if (["A","B","C","D"].includes(s)) ans = s.charCodeAt(0) - 65;
+          else if (!isNaN(parseInt(s, 10))) ans = parseInt(s, 10);
+        }
+        if (ans < 0 || ans > 3) ans = 0;
+
+        // Normalize topicIdx (0-14)
+        let topicIdx = 0;
+        if (typeof item.topicIdx === "number" && item.topicIdx >= 0 && item.topicIdx <= 14) {
+          topicIdx = item.topicIdx;
+        } else if (typeof item.topic === "number" && item.topic >= 0 && item.topic <= 14) {
+          topicIdx = item.topic;
+        } else if (typeof item.subject === "string" || typeof item.topic === "string") {
+          const str = String(item.subject || item.topic).toLowerCase();
+          const found = TOPICS.findIndex(t => str.includes(t.toLowerCase().slice(0, 12)));
+          topicIdx = found >= 0 ? found : 0;
+        }
+
+        out.push({
+          topicIdx,
+          qEn: qEn || qHi,
+          qHi,
+          optsEn: optsEn.slice(0, 4).map(String),
+          optsHi: optsHi.length >= 4 ? optsHi.slice(0, 4).map(String) : ["", "", "", ""],
+          ans,
+          formula: String(item.formula || "").trim(),
+          expEn: String(item.expEn || item.exp_en || item.explanation_en || item.explanation || "").trim(),
+          expHi: String(item.expHi || item.exp_hi || item.explanation_hi || "").trim()
+        });
+      });
+
+      return { questions: out, metaTitle };
+    }
+
+    function mergeBatchIntoDraft(newQs, metaTitle = "") {
+      // Build global stem set from ALL saved tests + current draft
+      const existing = new Set();
+      getAllTests().forEach(t => (t.questions || []).forEach(q => existing.add(normalizeStem(q.qEn))));
+      activeDraft.questions.forEach(q => existing.add(normalizeStem(q.qEn)));
+
+      let added = 0, skipped = 0;
+      newQs.forEach(q => {
+        const key = normalizeStem(q.qEn);
+        if (existing.has(key)) {
+          skipped++;
+        } else {
+          existing.add(key);
+          activeDraft.questions.push(q);
+          added++;
+        }
+      });
+
+      if (metaTitle && activeDraft.questions.length === added) {
+        activeDraft.titleEn = metaTitle;
+        document.getElementById("draft-title").value = metaTitle;
+      }
+
+      persistKey("activeDraft", activeDraft);
+      updateDraftUI();
+      onBuilderModeChange(); // advance suggested batch
+
+      document.getElementById("draft-feedback").innerHTML =
+        `<span style="color:var(--green);font-weight:700;">✓ Added ${added} fresh questions (Draft: ${activeDraft.questions.length} / 80).</span>` +
+        ` <span class="muted">Skipped ${skipped} duplicate(s).</span>`;
+    }
+
+    function appendBatchFromTextarea() {
+      const raw = document.getElementById("draft-json-input").value;
+      if (!raw.trim()) {
+        document.getElementById("draft-feedback").innerHTML = `<span style="color:var(--red);">Please paste JSON first.</span>`;
+        return;
+      }
+      try {
+        const { questions, metaTitle } = parseAndNormalizeJson(raw);
+        if (questions.length === 0) throw new Error("No valid 4-option MCQs found in JSON.");
+        mergeBatchIntoDraft(questions, metaTitle);
+        document.getElementById("draft-json-input").value = "";
+      } catch (err) {
+        document.getElementById("draft-feedback").innerHTML = `<span style="color:var(--red);font-weight:600;">JSON Error: ${escapeHtml(err.message)}</span>`;
+      }
+    }
+
+    function handleDraftFileUpload(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(f => {
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const { questions, metaTitle } = parseAndNormalizeJson(ev.target.result);
+            if (questions.length === 0) throw new Error("No valid MCQs in file.");
+            mergeBatchIntoDraft(questions, metaTitle);
+          } catch (err) {
+            showToast(`Error in ${f.name}: ${err.message}`, "error");
+          }
+        };
+        r.readAsText(f);
+      });
+      e.target.value = "";
+    }
+
+    function updateDraftUI() {
+      const count = activeDraft.questions.length;
+      const pct = Math.min(100, Math.round((count / 80) * 100));
+      document.getElementById("draft-prog-text").textContent = `Draft Progress: ${count} / 80 Questions`;
+      document.getElementById("draft-prog-bar").style.width = pct + "%";
+
+      document.getElementById("bpill-1").classList.toggle("done", count >= 20);
+      document.getElementById("bpill-2").classList.toggle("done", count >= 40);
+      document.getElementById("bpill-3").classList.toggle("done", count >= 60);
+      document.getElementById("bpill-4").classList.toggle("done", count >= 80);
+
+      const allowPartial = document.getElementById("allow-partial-cb").checked;
+      const saveBtn = document.getElementById("btn-save-full-test");
+      if (count >= 80) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = `Save Full ${count}-Marks Test to Library`;
+      } else if (allowPartial && count > 0) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = `Save Partial Test (${count} Qs) to Library`;
+      } else {
+        saveBtn.disabled = true;
+        saveBtn.textContent = `Add ${80 - count} more questions to complete 80 Marks`;
+      }
+    }
+
+    function confirmClearDraft() {
+      if (activeDraft.questions.length === 0) return;
+      document.getElementById("gen-title").textContent = "Clear Current Draft?";
+      document.getElementById("gen-body").innerHTML = `<p class="text-sm">This clears only your temporary unsaved draft (${activeDraft.questions.length} Qs). All saved tests in your library remain untouched.</p>`;
+      document.getElementById("gen-footer").innerHTML = `
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-generic')">Cancel</button>
+        <button class="btn btn-danger btn-sm" onclick="clearDraftNow()">Clear Draft</button>
+      `;
+      openModal("modal-generic");
+    }
+
+    function clearDraftNow() {
+      activeDraft = { titleEn: `CSPDCL JE Mock Test #${getAllTests().length + 1} (80 Marks)`, questions: [] };
+      persistKey("activeDraft", activeDraft);
+      document.getElementById("draft-title").value = activeDraft.titleEn;
+      document.getElementById("draft-feedback").innerHTML = "";
+      updateDraftUI();
+      closeModal("modal-generic");
+      showToast("Temporary draft cleared.", "info");
+    }
+
+    function saveDraftToLibrary() {
+      const count = activeDraft.questions.length;
+      if (count === 0) return;
+      const titleEn = document.getElementById("draft-title").value.trim() || `CSPDCL JE Mock Test #${getAllTests().length + 1} (${count} Marks)`;
+
+      const newTest = {
+        id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        titleEn,
+        titleHi: "",
+        durationMin: count >= 75 ? 90 : Math.max(10, Math.round(count * 1.125)),
+        posMark: 1,
+        negMark: 0.25,
+        isBuiltIn: false,
+        createdAt: new Date().toLocaleDateString(),
+        questions: [...activeDraft.questions]
+      };
+
+      // APPEND-ONLY: Never overwrite previous tests!
+      customTests.push(newTest);
+      persistKey("customTests", customTests);
+
+      // Reset draft for next test
+      activeDraft = { titleEn: "", questions: [] };
+      persistKey("activeDraft", activeDraft);
+
+      closeModal("modal-builder");
+      renderDashboard();
+      showToast(`Saved "${newTest.titleEn}"! Total tests in library: ${getAllTests().length}`, "success");
+    }
+
+    /* ========================================================================
+       7. SELF-SAVING OFFLINE HTML APP & JSON BACKUP / MERGE RESTORE
+       ======================================================================== */
+    function openBackupModal() { openModal("modal-backup"); }
+
+    function downloadSelfContainedApp() {
+      const payload = JSON.stringify({ customTests, attemptHistory }).replace(/<\/script/gi, "<\\/script");
+      const clone = document.documentElement.cloneNode(true);
+      const dataTag = clone.querySelector("#EMBEDDED_USER_DATA");
+      if (dataTag) dataTag.textContent = payload;
+      const htmlStr = "<!DOCTYPE html>\n" + clone.outerHTML;
+      downloadFile(htmlStr, "CSPDCL_JE_CBT_With_My_Tests.html", "text/html");
+      showToast("Downloaded offline app with all your tests embedded!", "success");
+    }
+
+    function backupLibraryJson() {
+      const data = JSON.stringify({ version: 3, exportedAt: new Date().toISOString(), customTests, attemptHistory }, null, 2);
+      downloadFile(data, `CSPDCL_CBT_Backup_${new Date().toISOString().slice(0,10)}.json`, "application/json");
+      showToast("Library backup (.json) downloaded!", "success");
+    }
+
+    function restoreBackupJson(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const inTests = Array.isArray(parsed.customTests) ? parsed.customTests : [];
+          const inHist = Array.isArray(parsed.attemptHistory) ? parsed.attemptHistory : [];
+          const beforeCount = customTests.length;
+          customTests = dedupeById([...customTests, ...inTests], "id");
+          attemptHistory = dedupeById([...attemptHistory, ...inHist], "attemptId");
+          persistKey("customTests", customTests);
+          persistKey("attemptHistory", attemptHistory);
+          renderDashboard();
+          closeModal("modal-backup");
+          showToast(`Restored & merged ${customTests.length - beforeCount} new test(s)!`, "success");
+        } catch (err) {
+          showToast("Invalid backup JSON file.", "error");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    /* ========================================================================
+       8. CBT EXAM ENGINE (INSTRUCTIONS, TIMER, PALETTE, SCORING)
+       ======================================================================== */
+    function openInstructions(testId) {
+      const t = getTestById(testId);
+      if (!t) return;
+      activeTest = t;
+      document.getElementById("inst-title-en").textContent = t.titleEn;
+      document.getElementById("inst-title-hi").textContent = t.titleHi || "";
+      document.getElementById("inst-qs").textContent = t.questions.length;
+      document.getElementById("inst-marks").textContent = (t.questions.length * t.posMark).toFixed(0);
+      document.getElementById("inst-dur").textContent = `${t.durationMin} Min`;
+      document.getElementById("inst-mark").textContent = `+${t.posMark} / -${t.negMark}`;
+      document.getElementById("inst-pos").textContent = `+${t.posMark}`;
+      document.getElementById("inst-neg").textContent = `${t.negMark}`;
+      document.getElementById("inst-agree").checked = false;
+      document.getElementById("btn-start-exam").disabled = true;
+      showScreen("instructions");
+    }
+
+    function startExam(shuffled = false) {
+      if (!activeTest) return;
+      const cand = document.getElementById("inst-cand-name").value.trim() || "Candidate";
+      const lang = document.getElementById("inst-lang").value || "both";
+
+      let qs = activeTest.questions.map(q => ({
+        ...q,
+        optsEn: [...q.optsEn],
+        optsHi: [...(q.optsHi || ["", "", "", ""])]
+      }));
+
+      if (shuffled) {
+        qs = shuffleArray(qs).map(q => {
+          const order = shuffleArray([0, 1, 2, 3]);
+          return {
+            ...q,
+            optsEn: order.map(i => q.optsEn[i]),
+            optsHi: order.map(i => q.optsHi[i] || ""),
+            ans: order.indexOf(q.ans)
+          };
+        });
+      }
+
+      const durSec = activeTest.durationMin * 60;
+      const now = Date.now();
+      examState = {
+        testId: activeTest.id,
+        testTitle: activeTest.titleEn,
+        posMark: activeTest.posMark,
+        negMark: activeTest.negMark,
+        cand,
+        lang,
+        questions: qs,
+        idx: 0,
+        answers: new Array(qs.length).fill(null),
+        marked: new Array(qs.length).fill(false),
+        visited: new Array(qs.length).fill(false),
+        startTime: now,
+        endTime: now + durSec * 1000,
+        durSec
+      };
+      examState.visited[0] = true;
+
+      document.getElementById("cbt-title").textContent = activeTest.titleEn;
+      document.getElementById("cbt-pos-b").textContent = `+${activeTest.posMark}`;
+      document.getElementById("cbt-neg-b").textContent = `-${activeTest.negMark}`;
+      document.getElementById("pal-cand").textContent = cand;
+
+      setExamLang(lang);
+      showScreen("exam");
+      renderQuestion();
+      renderPalette();
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const pill = document.getElementById("cbt-timer");
+      const txt = document.getElementById("cbt-timer-txt");
+      function tick() {
+        const rem = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+        txt.textContent = formatDuration(rem);
+        pill.classList.toggle("danger", rem <= 300);
+        if (rem <= 0) {
+          clearInterval(timerInterval);
+          finalizeExam(true);
+        }
+      }
+      tick();
+      timerInterval = setInterval(tick, 500);
+    }
+
+    function setExamLang(lang) {
+      if (examState) examState.lang = lang;
+      ["both", "en", "hi"].forEach(l => document.getElementById("lbtn-" + l).classList.toggle("active", l === lang));
+      if (examState) renderQuestion();
+    }
+
+    function renderQuestion() {
+      const i = examState.idx;
+      const q = examState.questions[i];
+      const lang = examState.lang;
+      const sel = examState.answers[i];
+
+      document.getElementById("cbt-q-num").textContent = `Question ${i + 1} / ${examState.questions.length}`;
+      document.getElementById("cbt-topic-badge").textContent = TOPICS[q.topicIdx] || "Technical";
+
+      const enEl = document.getElementById("cbt-q-en");
+      const hiEl = document.getElementById("cbt-q-hi");
+      enEl.textContent = q.qEn;
+      hiEl.textContent = q.qHi || "";
+      enEl.classList.toggle("hidden", lang === "hi" && !!q.qHi);
+      hiEl.classList.toggle("hidden", lang === "en" || !q.qHi);
+
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("cbt-options").innerHTML = q.optsEn.map((oEn, idx) => {
+        const oHi = (q.optsHi && q.optsHi[idx]) ? q.optsHi[idx] : "";
+        const showEn = !(lang === "hi" && oHi);
+        const showHi = (lang !== "en" && oHi);
+        return `
+          <div class="opt-card ${sel === idx ? "selected" : ""}" onclick="selectOpt(${idx})">
+            <div class="opt-letter">${letters[idx]}</div>
+            <div style="flex:1;">
+              ${showEn ? `<span class="opt-text-en">${escapeHtml(oEn)}</span>` : ""}
+              ${showHi ? `<span class="opt-text-hi">${escapeHtml(oHi)}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("btn-prev").disabled = i === 0;
+      document.getElementById("btn-save-next").textContent = i === examState.questions.length - 1 ? "Save" : "Save & Next →";
+      document.getElementById("cbt-q-scroll").scrollTop = 0;
+    }
+
+    function selectOpt(optIdx) {
+      examState.answers[examState.idx] = optIdx;
+      renderQuestion();
+      renderPalette();
+    }
+
+    function clearResp() {
+      examState.answers[examState.idx] = null;
+      examState.marked[examState.idx] = false;
+      renderQuestion();
+      renderPalette();
+    }
+
+    function markReviewNext() {
+      examState.marked[examState.idx] = true;
+      if (examState.idx < examState.questions.length - 1) jumpQ(examState.idx + 1);
+      else renderPalette();
+    }
+
+    function saveAndNext() {
+      if (examState.idx < examState.questions.length - 1) jumpQ(examState.idx + 1);
+      else { renderPalette(); showToast("Last question saved. Click Submit when ready."); }
+    }
+
+    function navQ(delta) {
+      const target = examState.idx + delta;
+      if (target >= 0 && target < examState.questions.length) jumpQ(target);
+    }
+
+    function jumpQ(target) {
+      examState.idx = target;
+      examState.visited[target] = true;
+      renderQuestion();
+      renderPalette();
+      togglePalette(false);
+    }
+
+    function getCounts() {
+      let ans = 0, notAns = 0, marked = 0, markedAns = 0, notVis = 0;
+      for (let i = 0; i < examState.questions.length; i++) {
+        const a = examState.answers[i] !== null, m = examState.marked[i], v = examState.visited[i];
+        if (!v) notVis++;
+        else if (m && a) markedAns++;
+        else if (m) marked++;
+        else if (a) ans++;
+        else notAns++;
+      }
+      return { ans, notAns, marked, markedAns, notVis };
+    }
+
+    function renderPalette() {
+      const c = getCounts();
+      document.getElementById("cnt-ans").textContent = c.ans;
+      document.getElementById("cnt-not-ans").textContent = c.notAns;
+      document.getElementById("cnt-marked").textContent = c.marked;
+      document.getElementById("cnt-marked-ans").textContent = c.markedAns;
+      document.getElementById("cnt-not-vis").textContent = c.notVis;
+
+      document.getElementById("palette-grid").innerHTML = examState.questions.map((_, i) => {
+        const a = examState.answers[i] !== null, m = examState.marked[i], v = examState.visited[i];
+        let cls = "st-not-visited";
+        if (v) cls = (m && a) ? "st-marked-answered" : (m ? "st-marked" : (a ? "st-answered" : "st-not-answered"));
+        return `<button class="p-btn ${cls} ${i === examState.idx ? "current" : ""}" onclick="jumpQ(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function togglePalette(open) {
+      document.getElementById("cbt-palette").classList.toggle("open", open);
+      document.getElementById("palette-backdrop").classList.toggle("open", open);
+    }
+
+    function openSubmitModal() {
+      const c = getCounts();
+      document.getElementById("submit-summary-tbody").innerHTML = `
+        <tr><td>Total Questions</td><td class="font-bold">${examState.questions.length}</td></tr>
+        <tr><td>Answered</td><td class="font-bold" style="color:var(--green);">${c.ans}</td></tr>
+        <tr><td>Answered & Marked (Evaluated)</td><td class="font-bold" style="color:var(--purple);">${c.markedAns}</td></tr>
+        <tr><td>Not Answered</td><td class="font-bold" style="color:var(--red);">${c.notAns}</td></tr>
+        <tr><td>Marked (Unanswered)</td><td class="font-bold" style="color:var(--purple);">${c.marked}</td></tr>
+        <tr><td>Not Visited</td><td class="font-bold muted">${c.notVis}</td></tr>
+      `;
+      openModal("modal-submit");
+    }
+
+    /* ========================================================================
+       9. RESULT & 15-TOPIC ANALYSIS
+       ======================================================================== */
+    function finalizeExam(autoSub = false) {
+      if (timerInterval) clearInterval(timerInterval);
+      closeModal("modal-submit");
+
+      const totalQs = examState.questions.length;
+      const maxMarks = totalQs * examState.posMark;
+      let correct = 0, wrong = 0, skipped = 0;
+
+      const tMap = TOPICS.map((name, topicIdx) => ({ topicIdx, name, total: 0, correct: 0, wrong: 0, skipped: 0 }));
+
+      const details = examState.questions.map((q, i) => {
+        const ua = examState.answers[i];
+        const isC = ua !== null && ua === q.ans;
+        const isW = ua !== null && ua !== q.ans;
+        const isS = ua === null;
+        if (isC) correct++; else if (isW) wrong++; else skipped++;
+
+        const tm = tMap[q.topicIdx] || tMap[0];
+        tm.total++;
+        if (isC) tm.correct++; else if (isW) tm.wrong++; else tm.skipped++;
+
+        return { qNum: i + 1, q, userAns: ua, isC, isW, isS };
+      });
+
+      const attempted = correct + wrong;
+      const score = (correct * examState.posMark) - (wrong * examState.negMark);
+      const scorePct = maxMarks > 0 ? Math.max(0, (score / maxMarks) * 100) : 0;
+      const accuracy = attempted > 0 ? (correct / attempted) * 100 : 0;
+      const timeTakenSec = Math.min(examState.durSec, Math.max(1, Math.round((Date.now() - examState.startTime) / 1000)));
+
+      const res = {
+        attemptId: "att_" + Date.now(),
+        testId: examState.testId,
+        testTitle: examState.testTitle,
+        cand: examState.cand,
+        dateStr: new Date().toLocaleString(),
+        totalQs, maxMarks, posMark: examState.posMark, negMark: examState.negMark,
+        attempted, correct, wrong, skipped, score, scorePct, accuracy, timeTakenSec,
+        topicStats: tMap.filter(t => t.total > 0),
+        details
+      };
+
+      attemptHistory.unshift(res);
+      persistKey("attemptHistory", attemptHistory);
+
+      activeResult = res;
+      renderAnalysis();
+      showScreen("analysis");
+      showToast(autoSub ? "Time over! Test auto-submitted." : "Test submitted successfully!", autoSub ? "error" : "success");
+    }
+
+    function viewSavedResult(attemptId) {
+      const found = attemptHistory.find(h => h.attemptId === attemptId);
+      if (!found) return;
+      activeResult = found;
+      activeTest = getTestById(found.testId);
+      renderAnalysis();
+      showScreen("analysis");
+    }
+
+    function renderAnalysis() {
+      const r = activeResult;
+      document.getElementById("an-top-title").textContent = "Analysis: " + r.testTitle;
+      document.getElementById("an-meta-badge").textContent = `${r.cand} • ${r.dateStr}`;
+      document.getElementById("an-test-title").textContent = r.testTitle;
+      document.getElementById("an-working").textContent =
+        `Score: (${r.correct} × ${r.posMark}) − (${r.wrong} × ${r.negMark}) = ${r.score.toFixed(2)} / ${r.maxMarks} (${r.scorePct.toFixed(1)}%)`;
+
+      document.getElementById("an-score").textContent = `${r.score.toFixed(2)} / ${r.maxMarks}`;
+      document.getElementById("an-att").textContent = r.attempted;
+      document.getElementById("an-corr").textContent = r.correct;
+      document.getElementById("an-wrong").textContent = r.wrong;
+      document.getElementById("an-skip").textContent = r.skipped;
+      document.getElementById("an-acc").textContent = r.accuracy.toFixed(1) + "%";
+      document.getElementById("an-time").textContent = formatDuration(r.timeTakenSec);
+
+      const stBadge = r.scorePct >= 75
+        ? `<span class="badge badge-green" style="font-size:0.85rem;padding:6px 12px;">Selection Zone (${r.scorePct.toFixed(1)}%)</span>`
+        : (r.scorePct >= 55
+          ? `<span class="badge badge-amber" style="font-size:0.85rem;padding:6px 12px;">Borderline (${r.scorePct.toFixed(1)}%)</span>`
+          : `<span class="badge badge-red" style="font-size:0.85rem;padding:6px 12px;">Needs Revision (${r.scorePct.toFixed(1)}%)</span>`);
+      document.getElementById("an-status-badge").innerHTML = stBadge;
+
+      const weakNames = [];
+      document.getElementById("an-topic-tbody").innerHTML = (r.topicStats || []).map(t => {
+        const att = t.correct + t.wrong;
+        let accStr = "—", badge = `<span class="badge badge-grey">Skipped</span>`;
+        if (att > 0) {
+          const acc = (t.correct / att) * 100;
+          accStr = acc.toFixed(1) + "%";
+          if (acc >= 75) badge = `<span class="badge badge-green">Strong</span>`;
+          else if (acc >= 50) badge = `<span class="badge badge-amber">Average</span>`;
+          else { badge = `<span class="badge badge-red">Weak</span>`; weakNames.push(t.name); }
+        }
+        return `
+          <tr>
+            <td class="font-semibold">${escapeHtml(t.name)}</td>
+            <td>${t.total}</td>
+            <td style="color:var(--green);font-weight:700;">${t.correct}</td>
+            <td style="color:var(--red);font-weight:700;">${t.wrong}</td>
+            <td>${t.skipped}</td>
+            <td>${accStr}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const wb = document.getElementById("an-weak-banner");
+      if (weakNames.length > 0) {
+        wb.classList.remove("hidden");
+        document.getElementById("an-weak-list").textContent = weakNames.join(" • ");
+        wb.dataset.weak = weakNames.join(", ");
+      } else {
+        wb.classList.add("hidden");
+        wb.dataset.weak = "";
+      }
+
+      const sel = document.getElementById("an-topic-filter");
+      sel.innerHTML = `<option value="ALL">All Topics (${r.totalQs})</option>` +
+        (r.topicStats || []).map(t => `<option value="${t.topicIdx}">${escapeHtml(t.name)} (${t.total})</option>`).join("");
+
+      solFilter = "all";
+      document.querySelectorAll("#an-filter-pills .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      renderSolutions();
+    }
+
+    function setSolFilter(f, btn) {
+      solFilter = f;
+      document.querySelectorAll("#an-filter-pills .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSolutions();
+    }
+
+    function renderSolutions() {
+      const r = activeResult;
+      const tf = document.getElementById("an-topic-filter").value;
+      const letters = ["A", "B", "C", "D"];
+
+      const list = r.details.filter(d => {
+        if (tf !== "ALL" && String(d.q.topicIdx) !== tf) return false;
+        if (solFilter === "correct") return d.isC;
+        if (solFilter === "wrong") return d.isW;
+        if (solFilter === "skipped") return d.isS;
+        return true;
+      });
+
+      const el = document.getElementById("an-solutions-list");
+      if (list.length === 0) {
+        el.innerHTML = `<div class="text-center muted text-sm" style="padding:20px;">No questions match this filter.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(d => {
+        const q = d.q;
+        const cls = d.isC ? "is-correct" : (d.isW ? "is-wrong" : "is-skipped");
+        const badge = d.isC ? `<span class="badge badge-green">Correct (+${r.posMark})</span>`
+                    : (d.isW ? `<span class="badge badge-red">Wrong (-${r.negMark})</span>` : `<span class="badge badge-grey">Skipped</span>`);
+        const uaTxt = d.userAns !== null ? `${letters[d.userAns]}. ${q.optsEn[d.userAns]}` : "Not Attempted";
+        const caTxt = `${letters[q.ans]}. ${q.optsEn[q.ans]}`;
+
+        return `
+          <div class="sol-card ${cls}">
+            <div class="flex items-center justify-between wrap gap-2" style="margin-bottom:6px;">
+              <div class="flex items-center gap-2 wrap">
+                <span class="font-bold">Q.${d.qNum}</span>
+                <span class="badge badge-navy">${escapeHtml(TOPICS[q.topicIdx] || "Technical")}</span>
+              </div>
+              ${badge}
+            </div>
+            <div class="font-semibold">${escapeHtml(q.qEn)}</div>
+            ${q.qHi ? `<div class="text-sm muted" style="margin:3px 0 8px;">${escapeHtml(q.qHi)}</div>` : ""}
+            <div class="flex gap-3 wrap text-sm" style="margin:6px 0;">
+              <div><strong>Your Answer:</strong> <span style="color:${d.isC ? "var(--green)" : (d.isW ? "var(--red)" : "var(--text-muted)")};">${escapeHtml(uaTxt)}</span></div>
+              <div><strong>Correct Answer:</strong> <span style="color:var(--green);font-weight:700;">${escapeHtml(caTxt)}</span></div>
+            </div>
+            ${q.formula ? `<div class="formula-box"><strong>Formula:</strong> ${escapeHtml(q.formula)}</div>` : ""}
+            <div class="exp-box">
+              <div><strong>Explanation:</strong> ${escapeHtml(q.expEn || "—")}</div>
+              ${q.expHi ? `<div class="muted" style="margin-top:4px;"><strong>व्याख्या:</strong> ${escapeHtml(q.expHi)}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function retakeShuffled() {
+      if (!activeTest && activeResult) activeTest = getTestById(activeResult.testId);
+      if (!activeTest) return;
+      startExam(true);
+      showToast("Retaking test with shuffled questions & options!", "info");
+    }
+
+    function copyWeakPromptFromResult() {
+      const w = document.getElementById("an-weak-banner").dataset.weak || "Weak topics from my last mock test";
+      openBuilderModal("prompt", `Focus extra numericals and conceptual traps on these weak topics: ${w}`);
+      copyBuilderPrompt();
+    }
+
+    function generateWeakAreaPromptFromHistory() {
+      const agg = TOPICS.map((name, idx) => ({ idx, name, att: 0, corr: 0 }));
+      attemptHistory.forEach(h => (h.topicStats || []).forEach(ts => {
+        if (agg[ts.topicIdx]) { agg[ts.topicIdx].att += (ts.correct + ts.wrong); agg[ts.topicIdx].corr += ts.correct; }
+      }));
+      const weak = agg.filter(t => t.att > 0 && (t.corr / t.att) < 0.5).map(t => t.name);
+      openBuilderModal("prompt", weak.length ? `Weak-area revision focus: ${weak.join(", ")}` : "Balanced revision across all 15 topics");
+      copyBuilderPrompt();
+    }
+
+    /* ========================================================================
+       10. HELPERS
+       ======================================================================== */
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function copyTextWithFallback(text, msg) {
+      let ok = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand("copy");
+        ta.remove();
+      } catch (e) { ok = false; }
+
+      if (ok) {
+        showToast(msg, "success");
+      } else {
+        document.getElementById("gen-title").textContent = "Copy Manually";
+        document.getElementById("gen-body").innerHTML = `
+          <p class="text-xs muted" style="margin-bottom:8px;">Select all and copy from the box below:</p>
+          <textarea class="form-control" style="min-height:180px;" onclick="this.select()">${escapeHtml(text)}</textarea>
+        `;
+        document.getElementById("gen-footer").innerHTML = `<button class="btn btn-primary btn-sm" onclick="closeModal('modal-generic')">Done</button>`;
+        openModal("modal-generic");
+      }
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
