@@ -1,0 +1,18 @@
+{
+  "name": "CSPDCL JE (Electrical) CBT Mock Test",
+  "short_name": "CSPDCL CBT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1a3c6e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231a3c6e'/%3E%3Cpath d='M290 80L150 280h95l-30 152 147-208h-98z' fill='%23facc15'/%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
