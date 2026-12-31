@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSPDCL JE (Electrical) — 80-Marks CBT Test Series Engine</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (Offline-ready, Testbook / TCS iON Professional UI)
+       ========================================================================== */
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --indigo: #4338ca;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      /* Exam Palette Status Colors */
+      --ans-green: #16a34a;
+      --ans-green-bg: #dcfce7;
+      --not-ans-red: #dc2626;
+      --not-ans-red-bg: #fee2e2;
+      --review-purple: #7c3aed;
+      --review-purple-bg: #ede9fe;
+      --not-visit-grey: #e2e8f0;
+      --warn-amber: #d97706;
+      --warn-amber-bg: #fef3c7;
+
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       UTILITIES & BUTTONS
+       ========================================================================== */
+    .hidden { display: none !important; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 16px; width: 100%; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .wrap { flex-wrap: wrap; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .muted { color: var(--text-muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    .btn-lg { padding: 12px 22px; font-size: 1rem; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-indigo:hover:not(:disabled) { background: #3730a3; }
+
+    .btn-success { background: var(--ans-green); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+
+    .btn-purple { background: var(--review-purple); color: #fff; }
+    .btn-purple:hover:not(:disabled) { background: #6d28d9; }
+
+    .btn-danger { background: var(--not-ans-red); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); border-color: var(--primary); color: var(--primary); }
+
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover:not(:disabled) { background: var(--border); color: var(--text); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-blue { background: var(--primary-light); color: var(--primary); }
+    .badge-green { background: var(--ans-green-bg); color: #15803d; }
+    .badge-red { background: var(--not-ans-red-bg); color: #b91c1c; }
+    .badge-amber { background: var(--warn-amber-bg); color: #b45309; }
+    .badge-purple { background: var(--review-purple-bg); color: #6d28d9; }
+    .badge-grey { background: #e2e8f0; color: #475569; }
+
+    /* ==========================================================================
+       TOP NAVIGATION (DASHBOARD / ANALYSIS)
+       ========================================================================== */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--indigo) 100%);
+      color: #fff;
+      padding: 14px 0;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+    .brand-sub { font-size: 0.75rem; opacity: 0.86; }
+
+    /* ==========================================================================
+       DASHBOARD LAYOUT
+       ========================================================================== */
+    .main-pad { padding: 22px 0 48px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .stat-val { font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+
+    .action-banner {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .test-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .test-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary-border);
+    }
+    .test-card-title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .test-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .test-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .test-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
+       INSTRUCTIONS SCREEN
+       ========================================================================== */
+    .inst-card {
+      max-width: 820px;
+      margin: 24px auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .inst-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 24px;
+    }
+    .inst-body { padding: 24px; }
+    .inst-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .inst-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-align: center;
+    }
+    .inst-box .val { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+    .inst-box .lbl { font-size: 0.75rem; color: var(--text-muted); }
+    .inst-list {
+      margin-left: 20px;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .inst-list li { margin-bottom: 8px; }
+
+    /* ==========================================================================
+       REAL CBT EXAM INTERFACE (TCS iON / TESTBOOK STYLE)
+       ========================================================================== */
+    .cbt-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .cbt-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    .cbt-title { font-weight: 700; font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 2px;
+    }
+    .lang-btn {
+      color: #cbd5e1;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .timer-pill.danger {
+      background: var(--not-ans-red);
+      color: #fff;
+      animation: pulseRed 1s infinite;
+    }
+    @keyframes pulseRed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.68; }
+    }
+
+    .cbt-body {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+    .cbt-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--surface);
+    }
+    .q-topbar {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .q-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .q-text-en {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+    .q-text-hi {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1e293b;
+      margin-bottom: 18px;
+      padding-left: 10px;
+      border-left: 3px solid var(--primary-border);
+      white-space: pre-line;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 780px;
+    }
+    .opt-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .opt-card:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-light);
+    }
+    .opt-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      background: #fff;
+    }
+    .opt-card.selected .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .opt-text-en { font-weight: 600; font-size: 0.96rem; color: var(--text); }
+    .opt-text-hi { font-size: 0.92rem; color: var(--text-muted); margin-top: 2px; }
+
+    .cbt-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* RIGHT QUESTION PALETTE */
+    .cbt-palette {
+      width: 300px;
+      border-left: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .palette-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .palette-legend {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+    .legend-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .palette-grid-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .p-btn {
+      height: 38px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 2px solid transparent;
+    }
+    .p-btn.current {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.2);
+    }
+    .st-not-visited { background: var(--not-visit-grey); color: #334155; }
+    .st-not-answered { background: var(--not-ans-red); color: #fff; }
+    .st-answered { background: var(--ans-green); color: #fff; }
+    .st-marked { background: var(--review-purple); color: #fff; }
+    .st-marked-answered { background: var(--review-purple); color: #fff; }
+    .st-marked-answered::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 1.5px solid #fff;
+    }
+    .palette-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 45;
+    }
+    .drawer-backdrop.open { display: block; }
+    .mobile-palette-btn { display: none; }
+
+    /* ==========================================================================
+       ANALYSIS & PROGRESS TABLES / CARDS
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); font-weight: 700; color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:hover td { background: #f8fafc; }
+
+    .weak-alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sol-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+    .sol-card.is-correct { border-left: 4px solid var(--ans-green); }
+    .sol-card.is-wrong { border-left: 4px solid var(--not-ans-red); }
+    .sol-card.is-skipped { border-left: 4px solid var(--text-light); }
+
+    .formula-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      margin: 10px 0;
+    }
+    .exp-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    /* Simple Bar Chart for Progress History */
+    .chart-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      height: 190px;
+      padding: 16px 12px 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      overflow-x: auto;
+    }
+    .chart-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 68px;
+      height: 100%;
+      position: relative;
+    }
+    .chart-bar {
+      width: 34px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--primary), var(--indigo));
+      transition: height 0.3s ease;
+      min-height: 6px;
+    }
+    .chart-val { font-size: 0.72rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .chart-lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       MODALS & FORMS
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      backdrop-filter: blur(2px);
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .modal-sm { max-width: 480px; }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    textarea.form-control { resize: vertical; min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+    .form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.2s ease;
+    }
+    .toast.success { background: #15803d; }
+    .toast.error { background: #b91c1c; }
+    @keyframes slideIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Mobile & Tablet)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .inst-grid { grid-template-columns: repeat(2, 1fr); }
+      .mobile-palette-btn { display: inline-flex; }
+      .cbt-palette {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 290px;
+        max-width: 86vw;
+        z-index: 50;
+        transform: translateX(100%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow-lg);
+      }
+      .cbt-palette.open { transform: translateX(0); }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat-card { padding: 12px; gap: 10px; }
+      .stat-val { font-size: 1.2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .cbt-header { padding: 8px 10px; gap: 6px; }
+      .cbt-title { display: none; }
+      .q-scroll { padding: 14px; }
+      .cbt-footer { padding: 10px; }
+      .cbt-footer .btn { padding: 8px 10px; font-size: 0.8rem; flex: 1; }
+      .test-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       SCREEN 1: HOME / TEST SERIES DASHBOARD
+       ====================================================================== -->
+  <div id="screen-dashboard">
+    <header class="topbar">
+      <div class="container flex items-center justify-between gap-3">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">CSPDCL JE (Electrical) CBT Engine</div>
+            <div class="brand-sub">80-Marks Reusable Test Series • Bilingual (EN + हिन्दी)</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;" onclick="openPromptModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Prompt Generator
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-pad">
+      <!-- Top Stats Bar -->
+      <div class="stats-grid" id="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#eff6ff;color:#1d4ed8;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div>
+            <div class="stat-val" id="stat-total-tests">1</div>
+            <div class="stat-label">Saved Tests</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#ede9fe;color:#7c3aed;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <div class="stat-val" id="stat-attempted">0</div>
+            <div class="stat-label">Tests Attempted</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dcfce7;color:#16a34a;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <div>
+            <div class="stat-val" id="stat-best-score">--</div>
+            <div class="stat-label">Best Score</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fef3c7;color:#d97706;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div>
+            <div class="stat-val" id="stat-avg-acc">--%</div>
+            <div class="stat-label">Average Accuracy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Banner -->
+      <div class="action-banner">
+        <div>
+          <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:4px;">Zero-Coding Unlimited 80-Marks Test Engine</h2>
+          <p class="text-sm muted">Prompt Generator se NotebookLM/Gemini par fresh 80-Q JSON banayein aur yahan 1-click me merge karke real CBT exam dein.</p>
+        </div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-primary" onclick="openImportModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Create / Import New 80-Marks Test
+          </button>
+          <button class="btn btn-indigo" onclick="openPromptModal()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Prompt Generator
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-btn-library" onclick="switchDashboardTab('library')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Test Library
+        </button>
+        <button class="tab-btn" id="tab-btn-history" onclick="switchDashboardTab('history')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Progress History
+        </button>
+      </div>
+
+      <!-- Tab Content: Test Library -->
+      <div id="tab-library">
+        <div class="test-grid" id="test-library-grid"></div>
+      </div>
+
+      <!-- Tab Content: Progress History -->
+      <div id="tab-history" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>Score Progression Chart (%)</span>
+            <span class="text-xs muted">All Attempted Tests</span>
+          </div>
+          <div id="history-chart-container"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span>Attempt History Log</span>
+            <button class="btn btn-sm btn-outline" onclick="clearHistoryConfirm()">Clear History</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Test Name</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Time Taken</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 2: PRE-TEST INSTRUCTIONS SCREEN
+       ====================================================================== -->
+  <div id="screen-instructions" class="hidden">
+    <header class="topbar">
+      <div class="container flex items-center justify-between">
+        <div class="brand">
+          <div class="brand-title">Exam Instructions — CSPDCL JE (Electrical)</div>
+        </div>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;" onclick="showScreen('dashboard')">
+          ← Back to Library
+        </button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="inst-card">
+        <div class="inst-header">
+          <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:8px;">SECTION-I TECHNICAL CBT</span>
+          <h1 id="inst-test-title" style="font-size:1.35rem;font-weight:800;">Test Title</h1>
+          <p class="text-sm" style="opacity:0.9;margin-top:4px;">CSPDCL / CSPTCL / CSPGCL Junior Engineer (Electrical) Pattern</p>
+        </div>
+        <div class="inst-body">
+          <div class="inst-grid">
+            <div class="inst-box"><div class="val" id="inst-qs">80</div><div class="lbl">Questions</div></div>
+            <div class="inst-box"><div class="val" id="inst-marks">80</div><div class="lbl">Max Marks</div></div>
+            <div class="inst-box"><div class="val" id="inst-duration">96 min</div><div class="lbl">Duration</div></div>
+            <div class="inst-box"><div class="val" id="inst-marking">+1 / -0.25</div><div class="lbl">Marking Scheme</div></div>
+          </div>
+
+          <h3 style="font-size:0.95rem;font-weight:800;margin-bottom:10px;">General Instructions / सामान्य निर्देश:</h3>
+          <ul class="inst-list">
+            <li>Each correct answer carries <strong id="inst-pos-txt">+1</strong> mark, and each wrong answer deducts <strong id="inst-neg-txt">0.25</strong> mark. Unattempted questions carry 0 marks.</li>
+            <li><strong>No Calculator Allowed:</strong> Do not use any calculator or mobile phone. All numericals are designed for hand calculation. (किसी भी कैलकुलेटर का प्रयोग वर्जित है।)</li>
+            <li>Questions marked as <strong>Answered & Marked for Review</strong> (Purple with Green Dot) <strong>WILL be evaluated</strong> for final scoring.</li>
+            <li>The countdown timer runs continuously and the test will <strong>auto-submit</strong> when the timer reaches 00:00.</li>
+            <li>In case of any discrepancy between English and Hindi text, the <strong>English version</strong> shall be considered final.</li>
+          </ul>
+
+          <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="inst-candidate-name">Candidate Name (Optional)</label>
+              <input type="text" id="inst-candidate-name" class="form-control" placeholder="e.g., Rahul Sharma" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="inst-default-lang">Default Display Language</label>
+              <select id="inst-default-lang" class="form-control">
+                <option value="both">Both (English + हिन्दी)</option>
+                <option value="en">English Only</option>
+                <option value="hi">हिन्दी Only</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2" style="padding:12px;background:var(--primary-light);border:1px solid var(--primary-border);border-radius:8px;cursor:pointer;margin-bottom:18px;">
+            <input type="checkbox" id="inst-agree-cb" onchange="document.getElementById('btn-start-exam').disabled = !this.checked" style="width:18px;height:18px;" />
+            <span class="text-sm font-semibold">I have read and understood all instructions. / मैंने सभी निर्देश ध्यानपूर्वक पढ़ लिए हैं।</span>
+          </label>
+
+          <div class="flex justify-between items-center wrap gap-3">
+            <button class="btn btn-outline" onclick="showScreen('dashboard')">Cancel</button>
+            <button id="btn-start-exam" class="btn btn-success btn-lg" disabled onclick="startExamNow()">
+              Start Exam Now →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 3: REAL CBT EXAM INTERFACE (TCS iON / TESTBOOK STYLE)
+       ====================================================================== -->
+  <div id="screen-exam" class="cbt-shell hidden">
+    <!-- Top Exam Header -->
+    <header class="cbt-header">
+      <div class="flex items-center gap-2" style="min-width:0;">
+        <button class="btn btn-sm mobile-palette-btn" style="background:rgba(255,255,255,0.14);color:#fff;padding:6px 10px;" onclick="toggleMobilePalette(true)" aria-label="Open Question Palette">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+        <div class="cbt-title" id="cbt-exam-title">CSPDCL JE Mock Test</div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="lang-toggle" role="group" aria-label="Language Toggle">
+          <button class="lang-btn active" id="lang-btn-both" onclick="setExamLang('both')">Both</button>
+          <button class="lang-btn" id="lang-btn-en" onclick="setExamLang('en')">EN</button>
+          <button class="lang-btn" id="lang-btn-hi" onclick="setExamLang('hi')">हिन्दी</button>
+        </div>
+
+        <div class="timer-pill" id="cbt-timer" title="Time Remaining">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="cbt-timer-text">00:00</span>
+        </div>
+
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;padding:6px 8px;" onclick="toggleFullscreen()" title="Toggle Fullscreen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+
+        <button class="btn btn-sm btn-danger" onclick="openSubmitConfirm()">Submit</button>
+      </div>
+    </header>
+
+    <!-- Main CBT Body -->
+    <div class="cbt-body">
+      <!-- Left: Question Area -->
+      <section class="cbt-main">
+        <div class="q-topbar">
+          <div class="font-bold" style="font-size:0.98rem;" id="cbt-q-num">Question 1 / 80</div>
+          <div class="flex items-center gap-2">
+            <span class="badge badge-green" id="cbt-pos-badge">+1.00</span>
+            <span class="badge badge-red" id="cbt-neg-badge">-0.25</span>
+          </div>
+        </div>
+
+        <div class="q-scroll" id="cbt-q-scroll">
+          <div id="cbt-q-en" class="q-text-en"></div>
+          <div id="cbt-q-hi" class="q-text-hi"></div>
+          <div class="options-list" id="cbt-options"></div>
+        </div>
+
+        <div class="cbt-footer">
+          <div class="flex gap-2 wrap">
+            <button class="btn btn-purple btn-sm" onclick="markForReviewAndNext()">Mark for Review & Next</button>
+            <button class="btn btn-outline btn-sm" onclick="clearResponse()">Clear Response</button>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-outline btn-sm" id="btn-prev-q" onclick="navigateQuestion(-1)">← Previous</button>
+            <button class="btn btn-primary btn-sm" id="btn-save-next" onclick="saveAndNext()">Save & Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Question Palette -->
+      <div class="drawer-backdrop" id="palette-backdrop" onclick="toggleMobilePalette(false)"></div>
+      <aside class="cbt-palette" id="cbt-palette">
+        <div class="palette-header">
+          <div>
+            <div class="font-bold text-sm" id="palette-candidate">Candidate</div>
+            <div class="text-xs muted">Question Palette</div>
+          </div>
+          <button class="btn btn-sm btn-ghost mobile-palette-btn" onclick="toggleMobilePalette(false)">✕</button>
+        </div>
+
+        <div class="palette-legend">
+          <div class="legend-item"><span class="legend-dot st-answered" id="cnt-ans">0</span> Answered</div>
+          <div class="legend-item"><span class="legend-dot st-not-answered" id="cnt-not-ans">0</span> Not Answered</div>
+          <div class="legend-item"><span class="legend-dot st-marked" id="cnt-marked">0</span> Marked</div>
+          <div class="legend-item"><span class="legend-dot st-not-visited" id="cnt-not-visit">0</span> Not Visited</div>
+          <div class="legend-item" style="grid-column:span 2;"><span class="legend-dot st-marked-answered" id="cnt-marked-ans">0</span> Answered & Marked (Evaluated)</div>
+        </div>
+
+        <div class="palette-grid-wrap">
+          <div class="palette-grid" id="palette-grid"></div>
+        </div>
+
+        <div class="palette-footer">
+          <button class="btn btn-success w-full" onclick="openSubmitConfirm()">Submit Test</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 4: DEEP PERFORMANCE ANALYSIS DASHBOARD
+       ====================================================================== -->
+  <div id="screen-analysis" class="hidden">
+    <header class="topbar">
+      <div class="container flex items-center justify-between gap-2 wrap">
+        <div class="brand">
+          <div class="brand-title" id="an-header-title">Performance Analysis</div>
+        </div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;" onclick="retakeCurrentTestShuffled()">
+            ↻ Retake (Shuffled)
+          </button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;" onclick="copyPerformanceSummary()">
+            📋 Copy Report
+          </button>
+          <button class="btn btn-sm" style="background:#fff;color:var(--primary-dark);" onclick="showScreen('dashboard')">
+            Back to Library
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-pad">
+      <!-- Scorecard Summary -->
+      <div class="card">
+        <div class="flex items-center justify-between wrap gap-3" style="margin-bottom:16px;">
+          <div>
+            <span class="badge badge-blue" id="an-date-badge">Completed</span>
+            <h2 id="an-test-name" style="font-size:1.3rem;font-weight:800;margin-top:4px;">Test Name</h2>
+            <p class="text-sm muted" id="an-formula-text"></p>
+          </div>
+          <div id="an-readiness-badge"></div>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:0;">
+          <div class="stat-card">
+            <div>
+              <div class="stat-val" style="color:var(--primary);" id="an-score">0.00 / 80</div>
+              <div class="stat-label">Final Score</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-val" style="color:var(--ans-green);" id="an-accuracy">0%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-val" id="an-breakdown">0 / 0 / 0</div>
+              <div class="stat-label">Correct / Wrong / Skipped</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-val" id="an-time">00:00</div>
+              <div class="stat-label" id="an-avg-time">Avg: 0s / Q</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weak Areas Alert Box -->
+      <div id="an-weak-box" class="weak-alert hidden">
+        <div>
+          <div class="font-bold" style="color:#991b1b;font-size:0.95rem;">Weak Subjects Detected (&lt; 50% Accuracy)</div>
+          <div class="text-sm" style="color:#7f1d1d;margin-top:2px;" id="an-weak-list"></div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="copyWeakAreaPrompt()">
+          📋 Copy Weak-Area Prompt for Next Test
+        </button>
+      </div>
+
+      <!-- Subject-Wise Performance Table -->
+      <div class="card">
+        <div class="card-title">
+          <span>Subject-Wise Performance Breakdown</span>
+          <span class="text-xs muted">Strong ≥80% • Moderate 50–79% • Weak &lt;50%</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Total Qs</th>
+                <th>Attempted</th>
+                <th>Correct</th>
+                <th>Wrong</th>
+                <th>Marks</th>
+                <th>Accuracy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="an-subject-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detailed Solution Review -->
+      <div class="card">
+        <div class="card-title">
+          <span>Detailed Solution Review</span>
+          <select id="an-subject-filter" class="form-control" style="width:auto;min-width:200px;" onchange="renderSolutionCards()">
+            <option value="ALL">All Subjects</option>
+          </select>
+        </div>
+
+        <div class="filter-pills" style="margin-bottom:16px;" id="an-filter-pills">
+          <button class="pill-btn active" onclick="setSolFilter('all', this)">All</button>
+          <button class="pill-btn" onclick="setSolFilter('wrong', this)">Wrong</button>
+          <button class="pill-btn" onclick="setSolFilter('skipped', this)">Skipped</button>
+          <button class="pill-btn" onclick="setSolFilter('correct', this)">Correct</button>
+          <button class="pill-btn" onclick="setSolFilter('marked', this)">Marked for Review</button>
+        </div>
+
+        <div id="an-solutions-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: SMART IMPORT & MULTI-BATCH MERGER (40 + 40 = 80 Qs)
+       ====================================================================== -->
+  <div id="modal-import" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size:1.05rem;font-weight:800;">Create / Import New 80-Marks Test</h3>
+          <p class="text-xs muted">Paste JSON or Upload .json files • Supports Multi-Batch Merging (e.g., 40 + 40 = 80 Qs)</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-import')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="imp-title">Test Title</label>
+          <input type="text" id="imp-title" class="form-control" placeholder="e.g., CSPDCL JE Full Mock #1" />
+        </div>
+        <div class="form-row" style="margin-bottom:14px;">
+          <div>
+            <label class="form-label" for="imp-duration">Duration (Minutes)</label>
+            <input type="number" id="imp-duration" class="form-control" value="96" min="5" max="240" />
+          </div>
+          <div>
+            <label class="form-label" for="imp-pos">Positive Marks</label>
+            <input type="number" id="imp-pos" class="form-control" value="1" step="0.25" />
+          </div>
+          <div>
+            <label class="form-label" for="imp-neg">Negative Marks</label>
+            <input type="number" id="imp-neg" class="form-control" value="0.25" step="0.05" min="0" />
+          </div>
+        </div>
+
+        <!-- Live Batch Counter -->
+        <div style="background:var(--primary-light);border:1px solid var(--primary-border);border-radius:8px;padding:12px;margin-bottom:14px;">
+          <div class="flex items-center justify-between wrap gap-2">
+            <div>
+              <span class="font-bold" style="color:var(--primary-dark);" id="imp-batch-counter">Added: 0 / 80 Questions</span>
+              <div class="text-xs muted" id="imp-batch-hint">Paste Part 1 (Q1-40), click "Append Batch", then paste Part 2 (Q41-80).</div>
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="resetImportDraft()">Clear Draft</button>
+          </div>
+          <div id="imp-subject-summary" class="flex wrap gap-1" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="form-group">
+          <div class="flex items-center justify-between" style="margin-bottom:6px;">
+            <label class="form-label" style="margin-bottom:0;" for="imp-json-text">Paste JSON Batch (Markdown ```json blocks auto-cleaned)</label>
+            <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+              📁 Upload .json File(s)
+              <input type="file" id="imp-file-input" accept=".json,application/json" multiple class="hidden" onchange="handleJsonFileUpload(event)" />
+            </label>
+          </div>
+          <textarea id="imp-json-text" class="form-control" placeholder='Paste array [...] or object {"title":"...", "questions":[...]} here...'></textarea>
+        </div>
+
+        <div id="imp-feedback" class="text-sm" style="margin-bottom:10px;"></div>
+
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-indigo" onclick="appendJsonBatch()">+ Append Batch to Draft</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-import')">Cancel</button>
+        <button class="btn btn-success" id="btn-save-imported-test" onclick="saveImportedTest()" disabled>
+          Save Test to Library
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: BUILT-IN PROMPT GENERATOR (FOR NOTEBOOKLM / GEMINI)
+       ====================================================================== -->
+  <div id="modal-prompt" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size:1.05rem;font-weight:800;">CSPDCL JE Prompt Generator (Zero-Coding Workflow)</h3>
+          <p class="text-xs muted">Copy this prompt into your NotebookLM / Gemini chat with your YCT & PYQ sources</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-prompt')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row" style="grid-template-columns: 2fr 1fr; margin-bottom:12px;">
+          <div>
+            <label class="form-label" for="pg-mode">Test Generation Mode</label>
+            <select id="pg-mode" class="form-control" onchange="generatePromptText()">
+              <option value="part1">Full 80-Marks Mock — Part 1 (Q1 to Q40)</option>
+              <option value="part2">Full 80-Marks Mock — Part 2 (Q41 to Q80)</option>
+              <option value="mini">Subject-Wise 20-Q Mini Test</option>
+              <option value="weak">Weak-Area Booster Test (20 Qs)</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="pg-seed">Test Number / Seed</label>
+            <input type="text" id="pg-seed" class="form-control" value="Mock #1" oninput="generatePromptText()" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="pg-focus">Focus Subject / Weak Areas / Topics to Avoid (Optional)</label>
+          <input type="text" id="pg-focus" class="form-control" placeholder="e.g., Electrical Machines, Power Electronics (or leave blank for full syllabus)" oninput="generatePromptText()" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="pg-output">Generated Strict-JSON Prompt</label>
+          <textarea id="pg-output" class="form-control" style="min-height:220px;" readonly></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-prompt')">Close</button>
+        <button class="btn btn-primary" onclick="copyGeneratedPrompt()">📋 Copy Prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: SUBMIT CONFIRMATION MODAL
+       ====================================================================== -->
+  <div id="modal-submit" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 style="font-size:1.05rem;font-weight:800;">Submit Test Confirmation</h3>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-submit')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm muted" style="margin-bottom:14px;">Are you sure you want to submit your test? You cannot change your answers after submission.</p>
+        <div class="table-wrap">
+          <table>
+            <tbody id="submit-summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-submit')">Back to Test</button>
+        <button class="btn btn-success" onclick="finalizeExamSubmit(false)">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: FALLBACK COPY / DELETE CONFIRMATION MODAL
+       ====================================================================== -->
+  <div id="modal-generic" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="gen-modal-title" style="font-size:1rem;font-weight:800;">Notice</h3>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-generic')">✕</button>
+      </div>
+      <div class="modal-body" id="gen-modal-body"></div>
+      <div class="modal-footer" id="gen-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    /* ========================================================================
+       1. OFFICIAL CSPDCL JE (ELECTRICAL) 15-SUBJECT SYLLABUS & DEMO TEST DATA
+       ======================================================================== */
+    const OFFICIAL_SUBJECTS = [
+      "1. Fundamentals of Electrical Engineering",
+      "2. Electrical Circuits",
+      "3. Electrical Drawing",
+      "4. Electrical Installation, Maintenance & Testing",
+      "5. Electrical Machines",
+      "6. Power System: Operations, Control & Protection",
+      "7. Electrical Estimation and Costing",
+      "8. Utilization of Electrical Energy",
+      "9. Power Electronics",
+      "10. Electrical Engineering Materials",
+      "11. Basic Electronics",
+      "12. Measurements and Instrumentation",
+      "13. Energy Conservation and Audit",
+      "14. Generation, Transmission and Distribution systems",
+      "15. HVAC and HVDC transmission system"
+    ];
+
+    // 15 authentic, mathematically & factually verified bilingual questions (1 per syllabus subject)
+    const DEMO_TEST = {
+      id: "demo-cspdcl-15",
+      isDemo: true,
+      title: "Demo Mock Test (15 Qs — All 15 Official Syllabus Subjects)",
+      durationMin: 18,
+      posMarks: 1,
+      negMarks: 0.25,
+      createdAt: "Pre-loaded",
+      questions: [
+        {
+          id: 1,
+          subject: "1. Fundamentals of Electrical Engineering",
+          subtopic: "Electrical Energy & Power",
+          type: "Numerical",
+          q_en: "An electric heater rated at 2 kW is operated for 3 hours every day. How much electrical energy will it consume in 10 days?",
+          q_hi: "2 kW रेटिंग वाला एक इलेक्ट्रिक हीटर प्रतिदिन 3 घंटे चलाया जाता है। 10 दिनों में यह कितनी विद्युत ऊर्जा की खपत करेगा?",
+          options_en: ["30 kWh", "60 kWh", "90 kWh", "120 kWh"],
+          options_hi: ["30 kWh", "60 kWh", "90 kWh", "120 kWh"],
+          ans: 1,
+          formula: "Energy (kWh) = Power (kW) × Time (hours/day) × Days",
+          exp_en: "Energy consumed = 2 kW × 3 hours/day × 10 days = 60 kWh (60 units).",
+          exp_hi: "खपत ऊर्जा = 2 kW × 3 घंटे/दिन × 10 दिन = 60 kWh (60 यूनिट)।"
+        },
+        {
+          id: 2,
+          subject: "2. Electrical Circuits",
+          subtopic: "Star-Delta Transformation",
+          type: "Numerical",
+          q_en: "Three equal resistors of 12 Ω each are connected in a Delta (Δ) network. What is the value of each resistor in the equivalent Star (Y) network?",
+          q_hi: "12 Ω के तीन समान प्रतिरोधक एक डेल्टा (Δ) नेटवर्क में जुड़े हैं। समतुल्य स्टार (Y) नेटवर्क में प्रत्येक प्रतिरोधक का मान क्या होगा?",
+          options_en: ["3 Ω", "4 Ω", "6 Ω", "36 Ω"],
+          options_hi: ["3 Ω", "4 Ω", "6 Ω", "36 Ω"],
+          ans: 1,
+          formula: "R_star = R_delta / 3 (for equal resistors)",
+          exp_en: "For a balanced delta network with equal resistances R, each equivalent star resistance is R/3 = 12 / 3 = 4 Ω.",
+          exp_hi: "समान प्रतिरोध वाले संतुलित डेल्टा नेटवर्क के लिए समतुल्य स्टार प्रतिरोध R/3 = 12 / 3 = 4 Ω होता है।"
+        },
+        {
+          id: 3,
+          subject: "3. Electrical Drawing",
+          subtopic: "Standard BIS Electrical Symbols",
+          type: "Concept",
+          q_en: "In standard BIS electrical wiring diagrams, a circle with a cross (×) inside represents which component?",
+          q_hi: "मानक BIS विद्युत वायरिंग आरेखों में, एक वृत्त के अंदर क्रॉस (×) का चिह्न किस घटक को दर्शाता है?",
+          options_en: ["Ceiling Fan", "Lamp / Light Outlet", "Main Switch", "Circuit Breaker"],
+          options_hi: ["सीलिंग फैन", "लैंप / लाइट आउटलेट", "मेन स्विच", "सर्किट ब्रेकर"],
+          ans: 1,
+          formula: "",
+          exp_en: "According to BIS (IS 2032) graphical symbols for electrical drawings, a circle with a cross (⊗) denotes a general lamp or light point.",
+          exp_hi: "BIS मानक प्रतीकों के अनुसार, वृत्त के अंदर क्रॉस (⊗) एक सामान्य लैंप या लाइट पॉइंट को दर्शाता है।"
+        },
+        {
+          id: 4,
+          subject: "4. Electrical Installation, Maintenance & Testing",
+          subtopic: "Earthing Practices",
+          type: "Concept",
+          q_en: "What is the standard dimension of a Galvanized Iron (GI) plate used in plate earthing as per Indian Standards?",
+          q_hi: "भारतीय मानकों के अनुसार प्लेट अर्थिंग में प्रयुक्त गैल्वेनाइज्ड आयरन (GI) प्लेट का मानक आकार क्या होता है?",
+          options_en: ["30 cm × 30 cm × 3.15 mm", "60 cm × 60 cm × 6.35 mm", "90 cm × 90 cm × 10 mm", "60 cm × 60 cm × 1.5 mm"],
+          options_hi: ["30 cm × 30 cm × 3.15 mm", "60 cm × 60 cm × 6.35 mm", "90 cm × 90 cm × 10 mm", "60 cm × 60 cm × 1.5 mm"],
+          ans: 1,
+          formula: "",
+          exp_en: "Standard GI earthing plate size is 60 cm × 60 cm × 6.35 mm, whereas for a Copper plate it is 60 cm × 60 cm × 3.18 mm.",
+          exp_hi: "मानक GI अर्थिंग प्लेट का आकार 60 cm × 60 cm × 6.35 mm होता है, जबकि तांबे की प्लेट के लिए 60 cm × 60 cm × 3.18 mm होता है।"
+        },
+        {
+          id: 5,
+          subject: "5. Electrical Machines",
+          subtopic: "3-Phase Induction Motor Slip",
+          type: "Numerical",
+          q_en: "A 4-pole, 50 Hz, 3-phase induction motor runs at a speed of 1440 rpm. Calculate its percentage slip.",
+          q_hi: "एक 4-पोल, 50 Hz, 3-फेज प्रेरण मोटर 1440 rpm की गति से चलती है। इसकी प्रतिशत स्लिप की गणना करें।",
+          options_en: ["2%", "3%", "4%", "5%"],
+          options_hi: ["2%", "3%", "4%", "5%"],
+          ans: 2,
+          formula: "Ns = 120f / P;  %s = [(Ns - N) / Ns] × 100",
+          exp_en: "Synchronous speed Ns = (120 × 50) / 4 = 1500 rpm. Percentage slip = [(1500 - 1440) / 1500] × 100 = (60 / 1500) × 100 = 4%.",
+          exp_hi: "तुल्यकालिक गति Ns = (120 × 50) / 4 = 1500 rpm। प्रतिशत स्लिप = [(1500 - 1440) / 1500] × 100 = 4%।"
+        },
+        {
+          id: 6,
+          subject: "6. Power System: Operations, Control & Protection",
+          subtopic: "Transformer Protection",
+          type: "Concept",
+          q_en: "A Buchholz relay is installed between the main tank and the conservator of an oil-immersed transformer to protect against:",
+          q_hi: "तेल में डूबे ट्रांसफॉर्मर के मुख्य टैंक और कंजर्वेटर के बीच बुखोल्ज़ रिले किसके विरुद्ध सुरक्षा के लिए लगाया जाता है?",
+          options_en: ["External line-to-ground faults", "Internal incipient faults", "Lightning surges on HV lines", "Over-frequency conditions"],
+          options_hi: ["बाहरी लाइन-टू-ग्राउंड दोष", "आंतरिक प्रारंभिक दोष (Internal faults)", "HV लाइन पर आकाशीय बिजली", "अति-आवृत्ति की स्थिति"],
+          ans: 1,
+          formula: "",
+          exp_en: "Buchholz relay is a gas-actuated relay that detects gas generated by oil decomposition during internal faults in oil-immersed transformers.",
+          exp_hi: "बुखोल्ज़ रिले एक गैस-चालित रिले है जो ट्रांसफॉर्मर के आंतरिक दोषों के दौरान तेल के विघटन से उत्पन्न गैस का पता लगाता है।"
+        },
+        {
+          id: 7,
+          subject: "7. Electrical Estimation and Costing",
+          subtopic: "Domestic Wiring Rules",
+          type: "Concept",
+          q_en: "As per Indian Electricity (IE) Rules, what is the maximum permissible load and number of points in a single light and fan sub-circuit?",
+          q_hi: "भारतीय विद्युत (IE) नियमों के अनुसार, एक सिंगल लाइट और फैन सब-सर्किट में अधिकतम अनुमेय भार और पॉइंट्स की संख्या कितनी होती है?",
+          options_en: ["800 W and 10 points", "1000 W and 12 points", "3000 W and 2 points", "500 W and 8 points"],
+          options_hi: ["800 W और 10 पॉइंट्स", "1000 W और 12 पॉइंट्स", "3000 W और 2 पॉइंट्स", "500 W और 8 पॉइंट्स"],
+          ans: 0,
+          formula: "",
+          exp_en: "For domestic lighting/fan sub-circuits, IE rules specify a maximum load of 800 W and not more than 10 points (for power sub-circuits: 3000 W and 2 points).",
+          exp_hi: "घरेलू लाइट/फैन सब-सर्किट के लिए IE नियम अधिकतम 800 W भार और 10 पॉइंट्स निर्धारित करते हैं (पावर सब-सर्किट के लिए 3000 W और 2 पॉइंट्स)।"
+        },
+        {
+          id: 8,
+          subject: "8. Utilization of Electrical Energy",
+          subtopic: "Illumination Units",
+          type: "Concept",
+          q_en: "Which of the following is the SI unit of luminous flux?",
+          q_hi: "निम्नलिखित में से कौन सी ज्योति फ्लक्स (Luminous Flux) की SI इकाई है?",
+          options_en: ["Candela", "Lux", "Lumen", "Steradian"],
+          options_hi: ["कैंडेला", "लक्स", "ल्यूमेन", "स्टेरेडियन"],
+          ans: 2,
+          formula: "",
+          exp_en: "Lumen (lm) is the SI unit of luminous flux. Candela is for luminous intensity, and Lux (lm/m²) is for illuminance.",
+          exp_hi: "ल्यूमेन (lm) ज्योति फ्लक्स की SI इकाई है। कैंडेला ज्योति तीव्रता की और लक्स प्रदीप्ति (Illuminance) की इकाई है।"
+        },
+        {
+          id: 9,
+          subject: "9. Power Electronics",
+          subtopic: "Thyristor Family (SCR)",
+          type: "Concept",
+          q_en: "A Silicon Controlled Rectifier (SCR) is a semiconductor switching device consisting of:",
+          q_hi: "सिलिकॉन कंट्रोल्ड रेक्टिफायर (SCR) एक अर्धचालक स्विचिंग युक्ति है जिसमें होते हैं:",
+          options_en: ["3 layers and 2 junctions", "4 layers and 3 junctions", "4 layers and 2 junctions", "2 layers and 1 junction"],
+          options_hi: ["3 परतें और 2 संधियाँ", "4 परतें और 3 संधियाँ", "4 परतें और 2 संधियाँ", "2 परतें और 1 संधि"],
+          ans: 1,
+          formula: "",
+          exp_en: "An SCR is a 4-layer (P-N-P-N), 3-junction (J1, J2, J3), 3-terminal (Anode, Cathode, Gate) unidirectional thyristor.",
+          exp_hi: "SCR एक 4-परत (P-N-P-N), 3-संधि (J1, J2, J3) और 3-टर्मिनल (एनोड, कैथोड, गेट) वाला एकदिशीय थाइरिस्टर है।"
+        },
+        {
+          id: 10,
+          subject: "10. Electrical Engineering Materials",
+          subtopic: "Magnetic Materials",
+          type: "Concept",
+          q_en: "Which magnetic material is most commonly used for power transformer cores to minimize hysteresis loss?",
+          q_hi: "हिस्टैरिसीस हानि को कम करने के लिए पावर ट्रांसफॉर्मर के कोर में सबसे अधिक किस चुंबकीय पदार्थ का उपयोग किया जाता है?",
+          options_en: ["Cast Iron", "Hard Steel", "CRGO Silicon Steel", "Alnico"],
+          options_hi: ["ढलवाँ लोहा (Cast Iron)", "कठोर स्टील", "CRGO सिलिकॉन स्टील", "अलनिको (Alnico)"],
+          ans: 2,
+          formula: "",
+          exp_en: "Cold Rolled Grain Oriented (CRGO) silicon steel has high permeability and a very narrow hysteresis loop, minimizing core losses.",
+          exp_hi: "कोल्ड रोल्ड ग्रेन ओरिएंटेड (CRGO) सिलिकॉन स्टील में उच्च पारगम्यता और संकीर्ण हिस्टैरिसीस लूप होता है, जिससे कोर हानि कम होती है।"
+        },
+        {
+          id: 11,
+          subject: "11. Basic Electronics",
+          subtopic: "Special Purpose Diodes",
+          type: "Concept",
+          q_en: "A Zener diode is primarily used as a voltage regulator when operated in the:",
+          q_hi: "ज़ेनर डायोड का उपयोग मुख्य रूप से वोल्टेज रेगुलेटर के रूप में तब किया जाता है जब यह संचालित होता है:",
+          options_en: ["Forward bias region", "Reverse breakdown region", "Zero bias region", "Cut-off region only"],
+          options_hi: ["अग्र अभिनति क्षेत्र में", "पश्च भंजन (Reverse breakdown) क्षेत्र में", "शून्य अभिनति क्षेत्र में", "केवल कट-ऑफ क्षेत्र में"],
+          ans: 1,
+          formula: "",
+          exp_en: "In the reverse breakdown region, a Zener diode maintains a nearly constant voltage across its terminals despite variations in current.",
+          exp_hi: "पश्च भंजन क्षेत्र में ज़ेनर डायोड धारा में परिवर्तन के बावजूद अपने टर्मिनलों पर लगभग स्थिर वोल्टेज बनाए रखता है।"
+        },
+        {
+          id: 12,
+          subject: "12. Measurements and Instrumentation",
+          subtopic: "Indicating Instruments",
+          type: "Concept",
+          q_en: "Which of the following instruments has the same calibration for both AC and DC measurements and is used as a transfer instrument?",
+          q_hi: "निम्नलिखित में से किस उपकरण का AC और DC दोनों मापन के लिए समान अंशांकन (Calibration) होता है और इसे ट्रांसफर इंस्ट्रूमेंट के रूप में उपयोग किया जाता है?",
+          options_en: ["PMMC type", "Induction type", "Electro-dynamometer type", "Thermocouple only"],
+          options_hi: ["PMMC प्रकार", "प्रेरण (Induction) प्रकार", "इलेक्ट्रो-डायनेमोमीटर प्रकार", "केवल थर्मोकपल"],
+          ans: 2,
+          formula: "",
+          exp_en: "Electro-dynamometer instruments have identical calibration on both AC (RMS) and DC, making them standard transfer instruments.",
+          exp_hi: "इलेक्ट्रो-डायनेमोमीटर उपकरणों का AC (RMS) और DC दोनों पर समान अंशांकन होता है, इसलिए इन्हें ट्रांसफर इंस्ट्रूमेंट कहा जाता है।"
+        },
+        {
+          id: 13,
+          subject: "13. Energy Conservation and Audit",
+          subtopic: "Lighting Energy Saving",
+          type: "Numerical",
+          q_en: "If a 100 W incandescent bulb is replaced by a 20 W LED lamp operating 10 hours per day, how much energy is saved in 30 days?",
+          q_hi: "यदि 100 W के बल्ब को प्रतिदिन 10 घंटे चलने वाले 20 W के LED लैंप से बदल दिया जाए, तो 30 दिनों में कितनी ऊर्जा की बचत होगी?",
+          options_en: ["18 kWh", "24 kWh", "30 kWh", "60 kWh"],
+          options_hi: ["18 kWh", "24 kWh", "30 kWh", "60 kWh"],
+          ans: 1,
+          formula: "Energy Saved = (P_old - P_new) × Hours × Days / 1000",
+          exp_en: "Power saved = 100 W - 20 W = 80 W = 0.08 kW. Energy saved in 30 days = 0.08 × 10 × 30 = 24 kWh.",
+          exp_hi: "शक्ति बचत = 100 W - 20 W = 80 W = 0.08 kW। 30 दिनों में ऊर्जा बचत = 0.08 × 10 × 30 = 24 kWh।"
+        },
+        {
+          id: 14,
+          subject: "14. Generation, Transmission and Distribution systems",
+          subtopic: "Economics of Power Generation",
+          type: "Numerical",
+          q_en: "A generating station has a maximum demand of 50 MW and an average load of 30 MW. What is its Load Factor?",
+          q_hi: "एक विद्युत उत्पादन केंद्र की अधिकतम मांग 50 MW और औसत भार 30 MW है। इसका लोड फैक्टर (भार गुणांक) क्या होगा?",
+          options_en: ["40%", "50%", "60%", "80%"],
+          options_hi: ["40%", "50%", "60%", "80%"],
+          ans: 2,
+          formula: "Load Factor = (Average Load / Maximum Demand) × 100",
+          exp_en: "Load Factor = (30 MW / 50 MW) × 100 = 0.60 × 100 = 60%.",
+          exp_hi: "लोड फैक्टर = (30 MW / 50 MW) × 100 = 60%।"
+        },
+        {
+          id: 15,
+          subject: "15. HVAC and HVDC transmission system",
+          subtopic: "HVDC Advantages",
+          type: "Concept",
+          q_en: "Which of the following is a major technical advantage of HVDC transmission over HVAC transmission for very long distances?",
+          q_hi: "बहुत लंबी दूरी के लिए HVAC संचरण की तुलना में HVDC संचरण का एक प्रमुख तकनीकी लाभ निम्नलिखित में से कौन सा है?",
+          options_en: ["Easy voltage step-up using transformers", "Absence of skin effect and charging current", "Cheaper circuit breakers", "Higher reactive power requirement"],
+          options_hi: ["ट्रांसफॉर्मर से आसान वोल्टेज स्टेप-अप", "स्किन इफेक्ट और चार्जिंग करंट की अनुपस्थिति", "सस्ते सर्किट ब्रेकर", "अधिक रिएक्टिव पावर की आवश्यकता"],
+          ans: 1,
+          formula: "",
+          exp_en: "In HVDC (frequency = 0 Hz), there is no skin effect, no line reactance drop, and no continuous charging current, making long-distance bulk power transfer highly efficient.",
+          exp_hi: "HVDC (आवृत्ति = 0 Hz) में कोई स्किन इफेक्ट नहीं होता और न ही निरंतर चार्जिंग करंट होता है, जिससे लंबी दूरी का संचरण अत्यधिक दक्ष होता है।"
+        }
+      ]
+    };
+
+    /* ========================================================================
+       2. SAFE STORAGE LAYER (localStorage with automatic in-memory fallback)
+       ======================================================================== */
+    const STORAGE_KEYS = {
+      TESTS: "cspdcl_je_custom_tests_v1",
+      HISTORY: "cspdcl_je_attempt_history_v1"
+    };
+
+    const memoryStore = {};
+    let storageAvailable = true;
+
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        storageAvailable = false;
+        return memoryStore[key] !== undefined ? memoryStore[key] : fallback;
+      }
+    }
+
+    function safeSet(key, val) {
+      memoryStore[key] = val;
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        storageAvailable = false;
+      }
+    }
+
+    /* ========================================================================
+       3. APPLICATION STATE
+       ======================================================================== */
+    let customTests = safeGet(STORAGE_KEYS.TESTS, []);
+    let attemptHistory = safeGet(STORAGE_KEYS.HISTORY, []);
+
+    // Import draft state
+    let importDraftQuestions = [];
+
+    // Active Exam State
+    let activeTest = null;
+    let examState = null;
+    let timerInterval = null;
+
+    // Active Analysis State
+    let activeResult = null;
+    let solFilter = "all";
+
+    function getAllTests() {
+      return [DEMO_TEST, ...customTests];
+    }
+
+    function getTestById(id) {
+      return getAllTests().find(t => t.id === id) || null;
+    }
+
+    /* ========================================================================
+       4. UI NAVIGATION & TOASTS
+       ======================================================================== */
+    function showScreen(name) {
+      ["dashboard", "instructions", "exam", "analysis"].forEach(s => {
+        document.getElementById("screen-" + s).classList.toggle("hidden", s !== name);
+      });
+      window.scrollTo(0, 0);
+      if (name === "dashboard") {
+        renderDashboard();
+      }
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "toast " + type;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.3s";
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    function switchDashboardTab(tab) {
+      document.getElementById("tab-library").classList.toggle("hidden", tab !== "library");
+      document.getElementById("tab-history").classList.toggle("hidden", tab !== "history");
+      document.getElementById("tab-btn-library").classList.toggle("active", tab === "library");
+      document.getElementById("tab-btn-history").classList.toggle("active", tab === "history");
+      if (tab === "history") renderHistoryTab();
+    }
+
+    /* ========================================================================
+       5. DASHBOARD RENDERING
+       ======================================================================== */
+    function renderDashboard() {
+      const allTests = getAllTests();
+      document.getElementById("stat-total-tests").textContent = allTests.length;
+      document.getElementById("stat-attempted").textContent = attemptHistory.length;
+
+      if (attemptHistory.length > 0) {
+        const best = attemptHistory.reduce((acc, cur) => (cur.scorePct > acc.scorePct ? cur : acc), attemptHistory[0]);
+        document.getElementById("stat-best-score").textContent = `${best.score.toFixed(2)}/${best.maxMarks}`;
+        const avgAcc = attemptHistory.reduce((s, r) => s + r.accuracy, 0) / attemptHistory.length;
+        document.getElementById("stat-avg-acc").textContent = avgAcc.toFixed(1) + "%";
+      } else {
+        document.getElementById("stat-best-score").textContent = "--";
+        document.getElementById("stat-avg-acc").textContent = "--%";
+      }
+
+      const grid = document.getElementById("test-library-grid");
+      grid.innerHTML = "";
+
+      allTests.forEach(test => {
+        const lastAttempt = attemptHistory.find(h => h.testId === test.id);
+        const card = document.createElement("div");
+        card.className = "test-card";
+
+        const badgeHtml = test.isDemo
+          ? `<span class="badge badge-purple">Pre-loaded Demo</span>`
+          : `<span class="badge badge-blue">Custom Test</span>`;
+
+        const statusHtml = lastAttempt
+          ? `<span class="badge badge-green">Last: ${lastAttempt.score.toFixed(2)}/${lastAttempt.maxMarks} (${lastAttempt.accuracy.toFixed(0)}%)</span>`
+          : `<span class="badge badge-grey">Not Attempted</span>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 wrap" style="margin-bottom:8px;">
+              ${badgeHtml}
+              ${statusHtml}
+            </div>
+            <div class="test-card-title">${escapeHtml(test.title)}</div>
+            <div class="test-meta" style="margin-top:10px;">
+              <span>📝 ${test.questions.length} Qs</span>
+              <span>⏱ ${test.durationMin} mins</span>
+              <span>🎯 +${test.posMarks} / -${test.negMarks}</span>
+            </div>
+          </div>
+          <div class="test-card-actions">
+            <button class="btn btn-primary btn-sm" onclick="openInstructions('${test.id}')">
+              ${lastAttempt ? "Reattempt" : "Start Test"}
+            </button>
+            ${lastAttempt ? `<button class="btn btn-outline btn-sm" onclick="viewSavedResult('${lastAttempt.attemptId}')">View Analysis</button>` : ""}
+            <button class="btn btn-outline btn-sm" onclick="exportTestJson('${test.id}')" title="Export JSON">Export</button>
+            ${!test.isDemo ? `<button class="btn btn-ghost btn-sm" style="color:var(--not-ans-red);" onclick="confirmDeleteTest('${test.id}')">Delete</button>` : ""}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderHistoryTab() {
+      const chartBox = document.getElementById("history-chart-container");
+      const tbody = document.getElementById("history-table-body");
+
+      if (attemptHistory.length === 0) {
+        chartBox.innerHTML = `<div class="text-center muted text-sm" style="padding:28px;">No tests attempted yet. Start the Demo Test or import an 80-Marks test to track your progress!</div>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center muted">No attempts recorded yet.</td></tr>`;
+        return;
+      }
+
+      // Visual Bar Chart (oldest to newest, up to last 12)
+      const recent = [...attemptHistory].reverse().slice(-12);
+      let barsHtml = `<div class="chart-box">`;
+      recent.forEach((h, i) => {
+        const pct = Math.max(4, Math.min(100, Math.round(h.scorePct)));
+        barsHtml += `
+          <div class="chart-bar-col" title="${escapeHtml(h.testTitle)}: ${h.score.toFixed(2)}/${h.maxMarks} (${h.scorePct.toFixed(1)}%)">
+            <div class="chart-val">${h.scorePct.toFixed(0)}%</div>
+            <div class="chart-bar" style="height:${pct}%;"></div>
+            <div class="chart-lbl">#${i + 1} ${escapeHtml(h.testTitle.slice(0, 10))}</div>
+          </div>
+        `;
+      });
+      barsHtml += `</div>`;
+      chartBox.innerHTML = barsHtml;
+
+      tbody.innerHTML = attemptHistory.map(h => `
+        <tr>
+          <td class="text-xs muted">${escapeHtml(h.dateStr)}</td>
+          <td class="font-semibold">${escapeHtml(h.testTitle)}</td>
+          <td class="font-bold" style="color:var(--primary);">${h.score.toFixed(2)} / ${h.maxMarks}</td>
+          <td>${h.accuracy.toFixed(1)}%</td>
+          <td>${formatDuration(h.timeTakenSec)}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="viewSavedResult('${h.attemptId}')">Analysis</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function confirmDeleteTest(testId) {
+      const t = getTestById(testId);
+      if (!t) return;
+      document.getElementById("gen-modal-title").textContent = "Delete Test?";
+      document.getElementById("gen-modal-body").innerHTML = `<p class="text-sm">Are you sure you want to delete <strong>${escapeHtml(t.title)}</strong>? This cannot be undone.</p>`;
+      document.getElementById("gen-modal-footer").innerHTML = `
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-generic')">Cancel</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteTestNow('${testId}')">Yes, Delete</button>
+      `;
+      openModal("modal-generic");
+    }
+
+    function deleteTestNow(testId) {
+      customTests = customTests.filter(t => t.id !== testId);
+      safeSet(STORAGE_KEYS.TESTS, customTests);
+      closeModal("modal-generic");
+      renderDashboard();
+      showToast("Test deleted from library.", "info");
+    }
+
+    function clearHistoryConfirm() {
+      if (attemptHistory.length === 0) return;
+      document.getElementById("gen-modal-title").textContent = "Clear Progress History?";
+      document.getElementById("gen-modal-body").innerHTML = `<p class="text-sm">This will clear all saved attempt records from your Progress History.</p>`;
+      document.getElementById("gen-modal-footer").innerHTML = `
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-generic')">Cancel</button>
+        <button class="btn btn-danger btn-sm" onclick="attemptHistory=[];safeSet(STORAGE_KEYS.HISTORY,[]);closeModal('modal-generic');renderHistoryTab();renderDashboard();showToast('History cleared.');">Clear All</button>
+      `;
+      openModal("modal-generic");
+    }
+
+    function exportTestJson(testId) {
+      const t = getTestById(testId);
+      if (!t) return;
+      const dataStr = JSON.stringify({
+        title: t.title,
+        durationMin: t.durationMin,
+        posMarks: t.posMarks,
+        negMarks: t.negMarks,
+        questions: t.questions
+      }, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = t.title.replace(/[^a-z0-9]/gi, "_").toLowerCase() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("JSON file exported!", "success");
+    }
+
+    /* ========================================================================
+       6. SMART IMPORT & MULTI-BATCH MERGER
+       ======================================================================== */
+    function openImportModal() {
+      resetImportDraft();
+      document.getElementById("imp-title").value = `CSPDCL JE Full Mock #${customTests.length + 1}`;
+      document.getElementById("imp-duration").value = 96;
+      document.getElementById("imp-pos").value = 1;
+      document.getElementById("imp-neg").value = 0.25;
+      openModal("modal-import");
+    }
+
+    function resetImportDraft() {
+      importDraftQuestions = [];
+      document.getElementById("imp-json-text").value = "";
+      document.getElementById("imp-feedback").innerHTML = "";
+      updateImportDraftUI();
+    }
+
+    function cleanAndParseJson(rawText) {
+      let txt = rawText.trim();
+      // Strip markdown code fences if present
+      txt = txt.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      // If there's extra text before [ or {, try extracting the JSON block
+      const firstBracket = txt.indexOf("[");
+      const firstBrace = txt.indexOf("{");
+      let startIdx = -1;
+      if (firstBracket !== -1 && (firstBrace === -1 || firstBracket < firstBrace)) startIdx = firstBracket;
+      else if (firstBrace !== -1) startIdx = firstBrace;
+      if (startIdx > 0) txt = txt.slice(startIdx);
+
+      const parsed = JSON.parse(txt);
+      let arr = [];
+      let meta = {};
+      if (Array.isArray(parsed)) {
+        arr = parsed;
+      } else if (parsed && Array.isArray(parsed.questions)) {
+        arr = parsed.questions;
+        meta = parsed;
+      } else {
+        throw new Error("JSON must be an array of questions [...] or an object with a 'questions' array.");
+      }
+
+      const normalized = [];
+      arr.forEach((item, idx) => {
+        if (!item) return;
+        const qEn = String(item.q_en || item.question_en || item.question || "").trim();
+        const qHi = String(item.q_hi || item.question_hi || "").trim();
+        if (!qEn && !qHi) return;
+
+        let optEn = Array.isArray(item.options_en) ? item.options_en : (Array.isArray(item.options) ? item.options : []);
+        let optHi = Array.isArray(item.options_hi) ? item.options_hi : [];
+        if (optEn.length < 4 && optHi.length >= 4) optEn = [...optHi];
+        if (optEn.length < 4) return;
+
+        // Normalize answer index (accepts 0-3 or "A"-"D")
+        let ansIdx = 0;
+        if (typeof item.ans === "number") ansIdx = item.ans;
+        else if (typeof item.ans === "string") {
+          const s = item.ans.trim().toUpperCase();
+          if (["A", "B", "C", "D"].includes(s)) ansIdx = s.charCodeAt(0) - 65;
+          else if (!isNaN(parseInt(s, 10))) ansIdx = parseInt(s, 10);
+        }
+        if (ansIdx < 0 || ansIdx > 3) ansIdx = 0;
+
+        normalized.push({
+          id: item.id || (idx + 1),
+          subject: String(item.subject || "General Electrical").trim(),
+          subtopic: String(item.subtopic || "General").trim(),
+          type: String(item.type || "Concept").trim(),
+          q_en: qEn || qHi,
+          q_hi: qHi,
+          options_en: optEn.slice(0, 4).map(String),
+          options_hi: optHi.length >= 4 ? optHi.slice(0, 4).map(String) : ["", "", "", ""],
+          ans: ansIdx,
+          formula: String(item.formula || "").trim(),
+          exp_en: String(item.exp_en || item.explanation_en || item.explanation || "").trim(),
+          exp_hi: String(item.exp_hi || item.explanation_hi || "").trim()
+        });
+      });
+
+      return { questions: normalized, meta };
+    }
+
+    function mergeIntoDraft(newQuestions, meta = {}) {
+      if (meta.title && importDraftQuestions.length === 0) {
+        document.getElementById("imp-title").value = meta.title;
+      }
+      if (meta.durationMin && importDraftQuestions.length === 0) {
+        document.getElementById("imp-duration").value = meta.durationMin;
+      }
+
+      const existingKeys = new Set(importDraftQuestions.map(q => q.q_en.toLowerCase().slice(0, 80)));
+      let added = 0, skippedDup = 0;
+
+      newQuestions.forEach(q => {
+        const key = q.q_en.toLowerCase().slice(0, 80);
+        if (existingKeys.has(key)) {
+          skippedDup++;
+        } else {
+          existingKeys.add(key);
+          importDraftQuestions.push({ ...q, id: importDraftQuestions.length + 1 });
+          added++;
+        }
+      });
+
+      // Auto-adjust duration for 20-Q vs 80-Q tests
+      const total = importDraftQuestions.length;
+      if (total <= 25 && document.getElementById("imp-duration").value == 96) {
+        document.getElementById("imp-duration").value = Math.round(total * 1.2);
+      } else if (total >= 70) {
+        document.getElementById("imp-duration").value = 96;
+      }
+
+      updateImportDraftUI();
+      document.getElementById("imp-feedback").innerHTML =
+        `<span style="color:var(--ans-green);font-weight:700;">✓ Added ${added} questions.</span>` +
+        (skippedDup > 0 ? ` <span class="muted">(${skippedDup} duplicate skipped)</span>` : "");
+    }
+
+    function appendJsonBatch() {
+      const raw = document.getElementById("imp-json-text").value;
+      if (!raw.trim()) {
+        document.getElementById("imp-feedback").innerHTML = `<span style="color:var(--not-ans-red);">Please paste JSON first.</span>`;
+        return;
+      }
+      try {
+        const { questions, meta } = cleanAndParseJson(raw);
+        if (questions.length === 0) throw new Error("No valid MCQs found in the pasted JSON.");
+        mergeIntoDraft(questions, meta);
+        document.getElementById("imp-json-text").value = "";
+      } catch (err) {
+        document.getElementById("imp-feedback").innerHTML = `<span style="color:var(--not-ans-red);font-weight:600;">Parse Error: ${escapeHtml(err.message)}</span>`;
+      }
+    }
+
+    function handleJsonFileUpload(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const { questions, meta } = cleanAndParseJson(ev.target.result);
+            mergeIntoDraft(questions, meta);
+          } catch (err) {
+            showToast(`Error in ${file.name}: ${err.message}`, "error");
+          }
+        };
+        reader.readAsText(file);
+      });
+      e.target.value = "";
+    }
+
+    function updateImportDraftUI() {
+      const count = importDraftQuestions.length;
+      document.getElementById("imp-batch-counter").textContent = `Added: ${count} / 80 Questions`;
+      document.getElementById("btn-save-imported-test").disabled = count === 0;
+
+      // Subject-wise count pills
+      const subjCounts = {};
+      importDraftQuestions.forEach(q => {
+        subjCounts[q.subject] = (subjCounts[q.subject] || 0) + 1;
+      });
+      const summaryEl = document.getElementById("imp-subject-summary");
+      summaryEl.innerHTML = Object.entries(subjCounts)
+        .map(([s, c]) => `<span class="badge badge-blue">${escapeHtml(s.length > 26 ? s.slice(0, 26) + "…" : s)}: ${c}</span>`)
+        .join("");
+    }
+
+    function saveImportedTest() {
+      if (importDraftQuestions.length === 0) return;
+      const title = document.getElementById("imp-title").value.trim() || `CSPDCL JE Mock #${customTests.length + 1}`;
+      const durationMin = Math.max(1, parseInt(document.getElementById("imp-duration").value, 10) || 96);
+      const posMarks = parseFloat(document.getElementById("imp-pos").value) || 1;
+      const negMarks = Math.max(0, parseFloat(document.getElementById("imp-neg").value) || 0);
+
+      const newTest = {
+        id: "test-" + Date.now(),
+        isDemo: false,
+        title,
+        durationMin,
+        posMarks,
+        negMarks,
+        createdAt: new Date().toLocaleDateString(),
+        questions: importDraftQuestions
+      };
+
+      customTests.unshift(newTest);
+      safeSet(STORAGE_KEYS.TESTS, customTests);
+      closeModal("modal-import");
+      renderDashboard();
+      showToast(`Saved "${title}" (${newTest.questions.length} Qs) to Test Library!`, "success");
+    }
+
+    /* ========================================================================
+       7. BUILT-IN PROMPT GENERATOR
+       ======================================================================== */
+    function openPromptModal(prefillMode = null, prefillFocus = "") {
+      if (prefillMode) document.getElementById("pg-mode").value = prefillMode;
+      if (prefillFocus) document.getElementById("pg-focus").value = prefillFocus;
+      generatePromptText();
+      openModal("modal-prompt");
+    }
+
+    function generatePromptText() {
+      const mode = document.getElementById("pg-mode").value;
+      const seed = document.getElementById("pg-seed").value.trim() || "Mock #1";
+      const focus = document.getElementById("pg-focus").value.trim();
+
+      let scopeText = "";
+      let qCount = 40;
+
+      if (mode === "part1") {
+        qCount = 40;
+        scopeText = `Generate PART 1 (Questions 1 to 40) of an 80-Marks CSPDCL JE (Electrical) Section-I Full Mock Test (${seed}).
+Cover Official Syllabus Subjects 1 to 7 evenly:
+1. Fundamentals of Electrical Engineering (6 Qs)
+2. Electrical Circuits (6 Qs)
+3. Electrical Drawing (4 Qs)
+4. Electrical Installation, Maintenance & Testing (6 Qs)
+5. Electrical Machines (8 Qs)
+6. Power System: Operations, Control & Protection (6 Qs)
+7. Electrical Estimation and Costing (4 Qs)`;
+      } else if (mode === "part2") {
+        qCount = 40;
+        scopeText = `Generate PART 2 (Questions 41 to 80) of an 80-Marks CSPDCL JE (Electrical) Section-I Full Mock Test (${seed}).
+Cover Official Syllabus Subjects 8 to 15 evenly:
+8. Utilization of Electrical Energy (5 Qs)
+9. Power Electronics (6 Qs)
+10. Electrical Engineering Materials (4 Qs)
+11. Basic Electronics (6 Qs)
+12. Measurements and Instrumentation (6 Qs)
+13. Energy Conservation and Audit (4 Qs)
+14. Generation, Transmission and Distribution systems (6 Qs)
+15. HVAC and HVDC transmission system (3 Qs)`;
+      } else if (mode === "mini") {
+        qCount = 20;
+        scopeText = `Generate a 20-Question Subject-Wise Mini Mock Test (${seed}) strictly focused on: ${focus || "Electrical Machines & Power Systems"}.`;
+      } else {
+        qCount = 20;
+        scopeText = `Generate a 20-Question Weak-Area Booster Test (${seed}) targeting these weak subjects/topics: ${focus || "My weak areas from previous tests"}.`;
+      }
+
+      const prompt = `ROLE: CSPDCL (Chhattisgarh) Junior Engineer (Electrical) Exam Paper Setter.
+SOURCES: Use my uploaded CSPDCL JE Official Syllabus, CSPDCL PYQs (2018, 2022, 2024), YCT 476 Solved Papers (Vol 1–4), and Smart Scan 2026 strictly for exam style, topic weightage, and difficulty level. Do NOT copy-paste exact PYQs—create fresh, unique questions for "${seed}".
+${focus && (mode === "part1" || mode === "part2") ? `SPECIAL INSTRUCTION / AVOID TOPICS: ${focus}\n` : ""}
+TASK:
+${scopeText}
+
+EXAM QUALITY RULES:
+- Total Questions in this output: EXACTLY ${qCount} MCQs.
+- Difficulty: Exact CSPDCL JE 2022/2024 level (70% conceptual/factual + 30% short 1-3 step numericals solvable without calculator).
+- Bilingual: Every question, all 4 options, and the 2-line explanation MUST be in both English and natural technical Hindi (Devanagari).
+- Verify every numerical step-by-step. Exactly ONE correct answer (ans: 0 for A, 1 for B, 2 for C, 3 for D).
+
+OUTPUT FORMAT (STRICT JSON ONLY — NO EXTRA TEXT OUTSIDE JSON):
+Return ONLY a valid JSON array of ${qCount} objects using this exact schema:
+[
+  {
+    "id": 1,
+    "subject": "5. Electrical Machines",
+    "subtopic": "Transformer Losses",
+    "type": "Numerical",
+    "q_en": "Question in English...",
+    "q_hi": "प्रश्न हिंदी में...",
+    "options_en": ["Option A", "Option B", "Option C", "Option D"],
+    "options_hi": ["विकल्प A", "विकल्प B", "विकल्प C", "विकल्प D"],
+    "ans": 0,
+    "formula": "Formula if numerical, else empty string",
+    "exp_en": "Short 2-line explanation in English.",
+    "exp_hi": "हिंदी में संक्षिप्त 2-लाइन व्याख्या।"
+  }
+]`;
+
+      document.getElementById("pg-output").value = prompt;
+    }
+
+    function copyGeneratedPrompt() {
+      const text = document.getElementById("pg-output").value;
+      copyTextWithFallback(text, "Prompt copied! Paste it into NotebookLM / Gemini.");
+    }
+
+    /* ========================================================================
+       8. PRE-TEST INSTRUCTIONS & EXAM INITIALIZATION
+       ======================================================================== */
+    function openInstructions(testId) {
+      const t = getTestById(testId);
+      if (!t) return;
+      activeTest = t;
+      document.getElementById("inst-test-title").textContent = t.title;
+      document.getElementById("inst-qs").textContent = t.questions.length;
+      document.getElementById("inst-marks").textContent = (t.questions.length * t.posMarks).toFixed(0);
+      document.getElementById("inst-duration").textContent = `${t.durationMin} min`;
+      document.getElementById("inst-marking").textContent = `+${t.posMarks} / -${t.negMarks}`;
+      document.getElementById("inst-pos-txt").textContent = `+${t.posMarks}`;
+      document.getElementById("inst-neg-txt").textContent = `${t.negMarks}`;
+      document.getElementById("inst-agree-cb").checked = false;
+      document.getElementById("btn-start-exam").disabled = true;
+      showScreen("instructions");
+    }
+
+    function startExamNow(shuffleMode = false) {
+      if (!activeTest) return;
+      const candName = document.getElementById("inst-candidate-name").value.trim() || "Candidate";
+      const defaultLang = document.getElementById("inst-default-lang").value || "both";
+
+      // Prepare questions (optionally shuffled for Retake)
+      let qList = activeTest.questions.map(q => ({
+        ...q,
+        options_en: [...q.options_en],
+        options_hi: [...(q.options_hi || ["", "", "", ""])]
+      }));
+
+      if (shuffleMode) {
+        qList = shuffleArray(qList).map(q => {
+          const indices = shuffleArray([0, 1, 2, 3]);
+          const newOptEn = indices.map(i => q.options_en[i]);
+          const newOptHi = indices.map(i => q.options_hi[i] || "");
+          const newAns = indices.indexOf(q.ans);
+          return { ...q, options_en: newOptEn, options_hi: newOptHi, ans: newAns };
+        });
+      }
+
+      const durationSec = activeTest.durationMin * 60;
+      const now = Date.now();
+
+      examState = {
+        testId: activeTest.id,
+        testTitle: activeTest.title,
+        posMarks: activeTest.posMarks,
+        negMarks: activeTest.negMarks,
+        candidateName: candName,
+        lang: defaultLang,
+        questions: qList,
+        currentIndex: 0,
+        answers: new Array(qList.length).fill(null),
+        marked: new Array(qList.length).fill(false),
+        visited: new Array(qList.length).fill(false),
+        timeSpent: new Array(qList.length).fill(0),
+        qEnterTime: now,
+        startTime: now,
+        endTime: now + durationSec * 1000,
+        durationSec
+      };
+      examState.visited[0] = true;
+
+      document.getElementById("cbt-exam-title").textContent = activeTest.title;
+      document.getElementById("cbt-pos-badge").textContent = `+${activeTest.posMarks}`;
+      document.getElementById("cbt-neg-badge").textContent = `-${activeTest.negMarks}`;
+      document.getElementById("palette-candidate").textContent = candName;
+
+      setExamLang(defaultLang);
+      showScreen("exam");
+      renderExamQuestion();
+      renderPalette();
+      startExamTimer();
+    }
+
+    /* ========================================================================
+       9. REAL CBT EXAM ENGINE (TIMER, NAVIGATION, PALETTE)
+       ======================================================================== */
+    function startExamTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const timerEl = document.getElementById("cbt-timer");
+      const textEl = document.getElementById("cbt-timer-text");
+
+      function tick() {
+        const remMs = examState.endTime - Date.now();
+        const remSec = Math.max(0, Math.ceil(remMs / 1000));
+        const m = Math.floor(remSec / 60);
+        const s = remSec % 60;
+        textEl.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+
+        // Danger pulse in last 10 mins (or last 20% for shorter tests)
+        const warnThreshold = Math.min(600, Math.floor(examState.durationSec * 0.2));
+        timerEl.classList.toggle("danger", remSec <= warnThreshold);
+
+        if (remSec <= 0) {
+          clearInterval(timerInterval);
+          finalizeExamSubmit(true);
+        }
+      }
+      tick();
+      timerInterval = setInterval(tick, 500);
+    }
+
+    function recordTimeOnCurrentQ() {
+      if (!examState) return;
+      const now = Date.now();
+      const deltaSec = Math.max(0, Math.round((now - examState.qEnterTime) / 1000));
+      examState.timeSpent[examState.currentIndex] += deltaSec;
+      examState.qEnterTime = now;
+    }
+
+    function setExamLang(lang) {
+      if (examState) examState.lang = lang;
+      ["both", "en", "hi"].forEach(l => {
+        document.getElementById("lang-btn-" + l).classList.toggle("active", l === lang);
+      });
+      if (examState) renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      const idx = examState.currentIndex;
+      const q = examState.questions[idx];
+      const lang = examState.lang;
+      const selected = examState.answers[idx];
+
+      document.getElementById("cbt-q-num").textContent = `Question ${idx + 1} / ${examState.questions.length}`;
+
+      const enEl = document.getElementById("cbt-q-en");
+      const hiEl = document.getElementById("cbt-q-hi");
+
+      enEl.textContent = q.q_en;
+      hiEl.textContent = q.q_hi || "";
+      enEl.classList.toggle("hidden", lang === "hi" && q.q_hi);
+      hiEl.classList.toggle("hidden", lang === "en" || !q.q_hi);
+
+      const letters = ["A", "B", "C", "D"];
+      const optsHtml = q.options_en.map((optEn, i) => {
+        const optHi = (q.options_hi && q.options_hi[i]) ? q.options_hi[i] : "";
+        const showEn = !(lang === "hi" && optHi);
+        const showHi = (lang !== "en" && optHi);
+        return `
+          <div class="opt-card ${selected === i ? "selected" : ""}" onclick="selectOption(${i})" role="radio" aria-checked="${selected === i}">
+            <div class="opt-letter">${letters[i]}</div>
+            <div style="flex:1;">
+              ${showEn ? `<div class="opt-text-en">${escapeHtml(optEn)}</div>` : ""}
+              ${showHi ? `<div class="opt-text-hi">${escapeHtml(optHi)}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cbt-options").innerHTML = optsHtml;
+      document.getElementById("btn-prev-q").disabled = idx === 0;
+      document.getElementById("btn-save-next").textContent = idx === examState.questions.length - 1 ? "Save" : "Save & Next →";
+      document.getElementById("cbt-q-scroll").scrollTop = 0;
+    }
+
+    function selectOption(optIdx) {
+      examState.answers[examState.currentIndex] = optIdx;
+      renderExamQuestion();
+      renderPalette();
+    }
+
+    function clearResponse() {
+      examState.answers[examState.currentIndex] = null;
+      examState.marked[examState.currentIndex] = false;
+      renderExamQuestion();
+      renderPalette();
+    }
+
+    function markForReviewAndNext() {
+      examState.marked[examState.currentIndex] = true;
+      if (examState.currentIndex < examState.questions.length - 1) {
+        jumpToQuestion(examState.currentIndex + 1);
+      } else {
+        renderPalette();
+      }
+    }
+
+    function saveAndNext() {
+      if (examState.currentIndex < examState.questions.length - 1) {
+        jumpToQuestion(examState.currentIndex + 1);
+      } else {
+        renderPalette();
+        showToast("Last question saved. Click Submit when ready.", "info");
+      }
+    }
+
+    function navigateQuestion(delta) {
+      const target = examState.currentIndex + delta;
+      if (target >= 0 && target < examState.questions.length) {
+        jumpToQuestion(target);
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      recordTimeOnCurrentQ();
+      examState.currentIndex = idx;
+      examState.visited[idx] = true;
+      renderExamQuestion();
+      renderPalette();
+      toggleMobilePalette(false);
+    }
+
+    function getStatusCounts() {
+      let ans = 0, notAns = 0, marked = 0, markedAns = 0, notVisit = 0;
+      for (let i = 0; i < examState.questions.length; i++) {
+        const hasAns = examState.answers[i] !== null;
+        const isMarked = examState.marked[i];
+        const isVisited = examState.visited[i];
+        if (!isVisited) notVisit++;
+        else if (isMarked && hasAns) markedAns++;
+        else if (isMarked) marked++;
+        else if (hasAns) ans++;
+        else notAns++;
+      }
+      return { ans, notAns, marked, markedAns, notVisit };
+    }
+
+    function renderPalette() {
+      const counts = getStatusCounts();
+      document.getElementById("cnt-ans").textContent = counts.ans;
+      document.getElementById("cnt-not-ans").textContent = counts.notAns;
+      document.getElementById("cnt-marked").textContent = counts.marked;
+      document.getElementById("cnt-marked-ans").textContent = counts.markedAns;
+      document.getElementById("cnt-not-visit").textContent = counts.notVisit;
+
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = examState.questions.map((_, i) => {
+        const hasAns = examState.answers[i] !== null;
+        const isMarked = examState.marked[i];
+        const isVisited = examState.visited[i];
+        let cls = "st-not-visited";
+        if (isVisited) {
+          if (isMarked && hasAns) cls = "st-marked-answered";
+          else if (isMarked) cls = "st-marked";
+          else if (hasAns) cls = "st-answered";
+          else cls = "st-not-answered";
+        }
+        const cur = i === examState.currentIndex ? "current" : "";
+        return `<button class="p-btn ${cls} ${cur}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function toggleMobilePalette(open) {
+      document.getElementById("cbt-palette").classList.toggle("open", open);
+      document.getElementById("palette-backdrop").classList.toggle("open", open);
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      } catch (e) {
+        showToast("Fullscreen not supported in this browser view.", "info");
+      }
+    }
+
+    function openSubmitConfirm() {
+      const c = getStatusCounts();
+      const total = examState.questions.length;
+      document.getElementById("submit-summary-tbody").innerHTML = `
+        <tr><td>Total Questions</td><td class="font-bold">${total}</td></tr>
+        <tr><td>Answered</td><td class="font-bold" style="color:var(--ans-green);">${c.ans}</td></tr>
+        <tr><td>Answered & Marked for Review (Evaluated)</td><td class="font-bold" style="color:var(--review-purple);">${c.markedAns}</td></tr>
+        <tr><td>Not Answered (Visited)</td><td class="font-bold" style="color:var(--not-ans-red);">${c.notAns}</td></tr>
+        <tr><td>Marked for Review (Unanswered)</td><td class="font-bold" style="color:var(--review-purple);">${c.marked}</td></tr>
+        <tr><td>Not Visited</td><td class="font-bold muted">${c.notVisit}</td></tr>
+      `;
+      openModal("modal-submit");
+    }
+
+    /* ========================================================================
+       10. SCORING & DEEP PERFORMANCE ANALYSIS
+       ======================================================================== */
+    function finalizeExamSubmit(autoSubmitted = false) {
+      if (timerInterval) clearInterval(timerInterval);
+      closeModal("modal-submit");
+      recordTimeOnCurrentQ();
+
+      const totalQs = examState.questions.length;
+      const maxMarks = totalQs * examState.posMarks;
+      let correct = 0, wrong = 0, skipped = 0;
+
+      const subjectMap = {};
+      const details = examState.questions.map((q, i) => {
+        const userAns = examState.answers[i];
+        const isCorrect = userAns !== null && userAns === q.ans;
+        const isWrong = userAns !== null && userAns !== q.ans;
+        const isSkipped = userAns === null;
+
+        if (isCorrect) correct++;
+        else if (isWrong) wrong++;
+        else skipped++;
+
+        if (!subjectMap[q.subject]) {
+          subjectMap[q.subject] = { subject: q.subject, total: 0, attempted: 0, correct: 0, wrong: 0, marks: 0 };
+        }
+        const s = subjectMap[q.subject];
+        s.total++;
+        if (!isSkipped) s.attempted++;
+        if (isCorrect) { s.correct++; s.marks += examState.posMarks; }
+        if (isWrong) { s.wrong++; s.marks -= examState.negMarks; }
+
+        return {
+          qNum: i + 1,
+          question: q,
+          userAns,
+          isCorrect,
+          isWrong,
+          isSkipped,
+          marked: examState.marked[i],
+          timeSpent: examState.timeSpent[i]
+        };
+      });
+
+      const attempted = correct + wrong;
+      const score = (correct * examState.posMarks) - (wrong * examState.negMarks);
+      const scorePct = maxMarks > 0 ? Math.max(0, (score / maxMarks) * 100) : 0;
+      const accuracy = attempted > 0 ? (correct / attempted) * 100 : 0;
+      const timeTakenSec = Math.min(examState.durationSec, Math.max(1, Math.round((Date.now() - examState.startTime) / 1000)));
+
+      const resultObj = {
+        attemptId: "att-" + Date.now(),
+        testId: examState.testId,
+        testTitle: examState.testTitle,
+        candidateName: examState.candidateName,
+        dateStr: new Date().toLocaleString(),
+        totalQs,
+        maxMarks,
+        posMarks: examState.posMarks,
+        negMarks: examState.negMarks,
+        attempted,
+        correct,
+        wrong,
+        skipped,
+        score,
+        scorePct,
+        accuracy,
+        timeTakenSec,
+        subjects: Object.values(subjectMap),
+        details
+      };
+
+      attemptHistory.unshift(resultObj);
+      safeSet(STORAGE_KEYS.HISTORY, attemptHistory);
+
+      activeResult = resultObj;
+      renderAnalysisScreen();
+      showScreen("analysis");
+
+      if (autoSubmitted) {
+        showToast("Time is over! Your test was auto-submitted.", "error");
+      } else {
+        showToast("Test submitted! Viewing Performance Analysis.", "success");
+      }
+    }
+
+    function viewSavedResult(attemptId) {
+      const found = attemptHistory.find(h => h.attemptId === attemptId);
+      if (!found) return;
+      activeResult = found;
+      activeTest = getTestById(found.testId);
+      renderAnalysisScreen();
+      showScreen("analysis");
+    }
+
+    function renderAnalysisScreen() {
+      const r = activeResult;
+      document.getElementById("an-header-title").textContent = "Analysis: " + r.testTitle;
+      document.getElementById("an-date-badge").textContent = `${r.candidateName} • ${r.dateStr}`;
+      document.getElementById("an-test-name").textContent = r.testTitle;
+      document.getElementById("an-formula-text").textContent =
+        `Score Calculation: (${r.correct} × ${r.posMarks}) − (${r.wrong} × ${r.negMarks}) = ${r.score.toFixed(2)} / ${r.maxMarks}`;
+
+      document.getElementById("an-score").textContent = `${r.score.toFixed(2)} / ${r.maxMarks}`;
+      document.getElementById("an-accuracy").textContent = `${r.accuracy.toFixed(1)}%`;
+      document.getElementById("an-breakdown").textContent = `${r.correct} / ${r.wrong} / ${r.skipped}`;
+      document.getElementById("an-time").textContent = formatDuration(r.timeTakenSec);
+      document.getElementById("an-avg-time").textContent = `Avg: ${Math.round(r.timeTakenSec / r.totalQs)}s / Q`;
+
+      // Readiness Badge
+      let badgeHtml = `<span class="badge badge-red" style="font-size:0.85rem;padding:6px 12px;">Needs Revision (${r.scorePct.toFixed(1)}%)</span>`;
+      if (r.scorePct >= 75) badgeHtml = `<span class="badge badge-green" style="font-size:0.85rem;padding:6px 12px;">Exam Ready — Selection Zone (${r.scorePct.toFixed(1)}%)</span>`;
+      else if (r.scorePct >= 55) badgeHtml = `<span class="badge badge-amber" style="font-size:0.85rem;padding:6px 12px;">Borderline — Push Accuracy (${r.scorePct.toFixed(1)}%)</span>`;
+      document.getElementById("an-readiness-badge").innerHTML = badgeHtml;
+
+      // Subject-wise Table
+      const weakSubjects = [];
+      const tbody = document.getElementById("an-subject-tbody");
+      tbody.innerHTML = r.subjects.map(s => {
+        let accTxt = "Not attempted";
+        let statusBadge = `<span class="badge badge-grey">Not Attempted</span>`;
+        if (s.attempted > 0) {
+          const acc = (s.correct / s.attempted) * 100;
+          accTxt = acc.toFixed(1) + "%";
+          if (acc >= 80) statusBadge = `<span class="badge badge-green">Strong</span>`;
+          else if (acc >= 50) statusBadge = `<span class="badge badge-amber">Moderate</span>`;
+          else {
+            statusBadge = `<span class="badge badge-red">Weak</span>`;
+            weakSubjects.push(s.subject);
+          }
+        }
+        return `
+          <tr>
+            <td class="font-semibold">${escapeHtml(s.subject)}</td>
+            <td>${s.total}</td>
+            <td>${s.attempted}</td>
+            <td style="color:var(--ans-green);font-weight:700;">${s.correct}</td>
+            <td style="color:var(--not-ans-red);font-weight:700;">${s.wrong}</td>
+            <td class="font-bold">${s.marks.toFixed(2)}</td>
+            <td>${accTxt}</td>
+            <td>${statusBadge}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // Weak Areas Alert Box
+      const weakBox = document.getElementById("an-weak-box");
+      if (weakSubjects.length > 0) {
+        weakBox.classList.remove("hidden");
+        document.getElementById("an-weak-list").textContent = weakSubjects.join(" • ");
+        weakBox.dataset.weak = weakSubjects.join(", ");
+      } else {
+        weakBox.classList.add("hidden");
+      }
+
+      // Subject Filter Dropdown
+      const subjSelect = document.getElementById("an-subject-filter");
+      subjSelect.innerHTML = `<option value="ALL">All Subjects (${r.totalQs})</option>` +
+        r.subjects.map(s => `<option value="${escapeHtml(s.subject)}">${escapeHtml(s.subject)} (${s.total})</option>`).join("");
+
+      solFilter = "all";
+      document.querySelectorAll("#an-filter-pills .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      renderSolutionCards();
+    }
+
+    function setSolFilter(filter, btnEl) {
+      solFilter = filter;
+      document.querySelectorAll("#an-filter-pills .pill-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderSolutionCards();
+    }
+
+    function renderSolutionCards() {
+      const r = activeResult;
+      const subjFilter = document.getElementById("an-subject-filter").value;
+      const letters = ["A", "B", "C", "D"];
+
+      const filtered = r.details.filter(d => {
+        if (subjFilter !== "ALL" && d.question.subject !== subjFilter) return false;
+        if (solFilter === "wrong") return d.isWrong;
+        if (solFilter === "skipped") return d.isSkipped;
+        if (solFilter === "correct") return d.isCorrect;
+        if (solFilter === "marked") return d.marked;
+        return true;
+      });
+
+      const listEl = document.getElementById("an-solutions-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center muted text-sm" style="padding:24px;">No questions match this filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(d => {
+        const q = d.question;
+        const statusCls = d.isCorrect ? "is-correct" : (d.isWrong ? "is-wrong" : "is-skipped");
+        const statusBadge = d.isCorrect
+          ? `<span class="badge badge-green">Correct (+${r.posMarks})</span>`
+          : (d.isWrong ? `<span class="badge badge-red">Wrong (-${r.negMarks})</span>` : `<span class="badge badge-grey">Skipped (0)</span>`);
+
+        const yourAnsTxt = d.userAns !== null ? `${letters[d.userAns]}. ${q.options_en[d.userAns]}` : "Not Attempted";
+        const corrAnsTxt = `${letters[q.ans]}. ${q.options_en[q.ans]}`;
+
+        return `
+          <div class="sol-card ${statusCls}">
+            <div class="flex items-center justify-between wrap gap-2" style="margin-bottom:8px;">
+              <div class="flex items-center gap-2 wrap">
+                <span class="font-bold">Q.${d.qNum}</span>
+                <span class="badge badge-blue">${escapeHtml(q.subject)}</span>
+                <span class="badge badge-grey">${escapeHtml(q.subtopic || q.type)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs muted">⏱ ${d.timeSpent}s</span>
+                ${statusBadge}
+              </div>
+            </div>
+
+            <div class="font-semibold" style="margin-bottom:4px;">${escapeHtml(q.q_en)}</div>
+            ${q.q_hi ? `<div class="text-sm muted" style="margin-bottom:10px;">${escapeHtml(q.q_hi)}</div>` : ""}
+
+            <div class="flex gap-3 wrap text-sm" style="margin-bottom:8px;">
+              <div><strong>Your Answer:</strong> <span style="color:${d.isCorrect ? "var(--ans-green)" : (d.isWrong ? "var(--not-ans-red)" : "var(--text-muted)")};">${escapeHtml(yourAnsTxt)}</span></div>
+              <div><strong>Correct Answer:</strong> <span style="color:var(--ans-green);font-weight:700;">${escapeHtml(corrAnsTxt)}</span></div>
+            </div>
+
+            ${q.formula ? `<div class="formula-box"><strong>Formula:</strong> ${escapeHtml(q.formula)}</div>` : ""}
+
+            <div class="exp-box">
+              <div><strong>Explanation:</strong> ${escapeHtml(q.exp_en || "—")}</div>
+              ${q.exp_hi ? `<div class="muted" style="margin-top:4px;"><strong>व्याख्या:</strong> ${escapeHtml(q.exp_hi)}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function retakeCurrentTestShuffled() {
+      if (!activeTest && activeResult) activeTest = getTestById(activeResult.testId);
+      if (!activeTest) return;
+      startExamNow(true);
+      showToast("Retaking test with shuffled questions & options!", "info");
+    }
+
+    function copyWeakAreaPrompt() {
+      const weakStr = document.getElementById("an-weak-box").dataset.weak || "";
+      openPromptModal("weak", weakStr);
+      copyGeneratedPrompt();
+    }
+
+    function copyPerformanceSummary() {
+      const r = activeResult;
+      if (!r) return;
+      const lines = [
+        `=== CSPDCL JE (Electrical) CBT Performance Report ===`,
+        `Test: ${r.testTitle}`,
+        `Date: ${r.dateStr}`,
+        `Final Score: ${r.score.toFixed(2)} / ${r.maxMarks} (${r.scorePct.toFixed(1)}%)`,
+        `Attempted: ${r.attempted}/${r.totalQs} | Correct: ${r.correct} | Wrong: ${r.wrong} | Skipped: ${r.skipped}`,
+        `Accuracy: ${r.accuracy.toFixed(1)}% | Time Taken: ${formatDuration(r.timeTakenSec)}`,
+        ``,
+        `--- Subject-Wise Breakdown ---`
+      ];
+      const weakList = [];
+      r.subjects.forEach(s => {
+        const acc = s.attempted > 0 ? ((s.correct / s.attempted) * 100).toFixed(1) + "%" : "N/A";
+        const st = s.attempted === 0 ? "Not Attempted" : ((s.correct / s.attempted) * 100 >= 80 ? "Strong" : ((s.correct / s.attempted) * 100 >= 50 ? "Moderate" : "Weak"));
+        if (st === "Weak") weakList.push(s.subject);
+        lines.push(`${s.subject}: ${s.correct}/${s.total} correct | Marks: ${s.marks.toFixed(2)} | Acc: ${acc} [${st}]`);
+      });
+      if (weakList.length) {
+        lines.push(``, `Weak Subjects to Revise: ${weakList.join(", ")}`);
+      }
+      copyTextWithFallback(lines.join("\n"), "Performance summary copied to clipboard!");
+    }
+
+    /* ========================================================================
+       11. HELPERS (CLIPBOARD WITH FALLBACK, SHUFFLE, ESCAPE, FORMAT)
+       ======================================================================== */
+    function copyTextWithFallback(text, successMsg) {
+      let copied = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand("copy");
+        ta.remove();
+      } catch (e) {
+        copied = false;
+      }
+
+      if (copied) {
+        showToast(successMsg, "success");
+      } else {
+        document.getElementById("gen-modal-title").textContent = "Copy Manually";
+        document.getElementById("gen-modal-body").innerHTML = `
+          <p class="text-xs muted" style="margin-bottom:8px;">Clipboard access was blocked. Select all and copy from the box below:</p>
+          <textarea class="form-control" style="min-height:180px;" onclick="this.select()">${escapeHtml(text)}</textarea>
+        `;
+        document.getElementById("gen-modal-footer").innerHTML = `<button class="btn btn-primary btn-sm" onclick="closeModal('modal-generic')">Done</button>`;
+        openModal("modal-generic");
+      }
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Initialize App on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
